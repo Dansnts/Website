@@ -821,18 +821,14 @@
                     <!-- About -->
                     <div class="tldr" data-anim="up">
                         <p data-i18n="about-text">
-                            Ingénieur DevOps, Cloud &amp; Fiabilité (SRE).
-                            Diplômé d'un Bachelor en Réseaux &amp; Systèmes
-                            (HEIG-VD) et CFC d'informaticien d'entreprise
-                            ICT, je conçois, automatise et sécurise des
-                            environnements de production de bout en bout,
-                            de l'infrastructure as code (IaC) aux
-                            architectures cloud-native. Passionné par les
-                            technologies open-source et l'automatisation,
-                            je cherche à bâtir des systèmes robustes là où
-                            le logiciel rencontre le terrain. En dehors du
-                            code : basketball, photographie et JRPGs
-                            classiques.
+                            Ingénieur Infrastructure &amp; DevOps. Je suis
+                            diplômé de la HEIG-VD (Bachelor en informatique
+                            et systèmes de communication) et j'ai un CFC
+                            d'informaticien. J'ai géré seul l'IT d'une PME,
+                            monté un cluster GPU pour un projet de recherche
+                            et travaille sur la réplication de
+                            données à la BCV. En dehors du travail :
+                            basketball, photographie et JRPGs classiques.
                         </p>
                     </div>
 
@@ -938,10 +934,45 @@
                             <div
                                 class="timeline-item"
                                 data-anim="up"
+                                data-delay="0"
+                            >
+                                <div class="timeline-date">
+                                    2026
+                                </div>
+                                <div class="timeline-body">
+                                    <div
+                                        class="timeline-title"
+                                        data-i18n="job-bcv"
+                                    >
+                                        Platform Engineer Oracle GoldenGate
+                                    </div>
+                                    <div class="timeline-company">
+                                        <a
+                                            href="https://www.bcv.ch/"
+                                            target="_blank"
+                                            rel="noopener"
+                                            >BCV</a
+                                        >
+                                    </div>
+                                    <div class="timeline-content">
+                                        <ul>
+                                            <li data-i18n="bcv-task">Gestion de la réplication de données entre bases avec GoldenGate</li>
+                                            <li data-i18n="bcv-task">Chargements initiaux depuis IBM Db2, puis relance de la réplication</li>
+                                            <li data-i18n="bcv-task">Surveillance avec Oracle Enterprise Manager, correction des incidents</li>
+                                            <li data-i18n="bcv-task">Patchs et mises à jour, automatisation avec Ansible et Git</li>
+                                            <li data-i18n="bcv-task">Support de niveau 3 et documentation des procédures</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="timeline-item"
+                                data-anim="up"
                                 data-delay="50"
                             >
                                 <div class="timeline-date">
-                                    2026<br><span data-i18n="mlops-duration">(6 mois)</span>
+                                    2026<br><span data-i18n="mlops-duration">(7 mois)</span>
                                     <img
                                         class="timeline-logo"
                                         src="/img/logos/heig-vd.png"
@@ -966,38 +997,10 @@
                                     </div>
                                     <div class="timeline-content">
                                         <ul>
-                                            <li data-i18n="mlops-task">
-                                                Conception et déploiement
-                                                d'une <strong>pipeline GPU
-                                                distribuée</strong> (Ray /
-                                                KubeRay, SAM3) pour
-                                                l'annotation automatique
-                                                d'images géospatiales à
-                                                grande échelle
-                                            </li>
-                                            <li data-i18n="mlops-task">
-                                                Run de production sur
-                                                <strong>21'819 images
-                                                réelles</strong>, jusqu'à
-                                                34h17 de traitement continu,
-                                                analyse de performance et de
-                                                goulots d'étranglement
-                                            </li>
-                                            <li data-i18n="mlops-task">
-                                                Stack d'<strong>observabilité
-                                                complète</strong> (Prometheus,
-                                                Grafana, Loki, DCGM) pour le
-                                                suivi temps réel des
-                                                workloads GPU
-                                            </li>
-                                            <li data-i18n="mlops-task">
-                                                <strong>Hardening des
-                                                pods</strong> (conteneurs
-                                                non-root) et gestion des
-                                                secrets et identités
-                                                versionnée et chiffrée
-                                                (SOPS + age)
-                                            </li>
+                                            <li data-i18n="mlops-task">Pipeline sur des GPU en parallèle pour annoter automatiquement des images de routes, avec Ray et Kubernetes</li>
+                                            <li data-i18n="mlops-task">Lancement réel sur <strong>21'819 images</strong> (34h de calcul), puis analyse de ce qui limitait la vitesse</li>
+                                            <li data-i18n="mlops-task">Suivi des GPU et des logs avec Prometheus, Grafana et Loki</li>
+                                            <li data-i18n="mlops-task">Conteneurs sans droits root et secrets chiffrés dans Git (SOPS)</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -1625,69 +1628,6 @@
                     <div class="qa-list" data-anim="up">
                         <div class="qa-item is-open" data-anim="up">
                             <button class="qa-question" aria-expanded="true">
-                                <span data-i18n="qa-q1"
-                                    >Quand es-tu disponible ?</span
-                                >
-                                <svg
-                                    class="qa-chevron"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                >
-                                    <polyline
-                                        points="6 9 12 15 18 9"
-                                    ></polyline>
-                                </svg>
-                            </button>
-                            <div class="qa-answer">
-                                <p data-i18n="qa-a1">
-                                    Mon Bachelor HES-SO se termine en août
-                                    2026. Je suis disponible à cette date pour
-                                    un poste à temps plein.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="qa-item is-open" data-anim="up">
-                            <button class="qa-question" aria-expanded="true">
-                                <span data-i18n="qa-q2"
-                                    >Quel type de poste recherches-tu ?</span
-                                >
-                                <svg
-                                    class="qa-chevron"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                >
-                                    <polyline
-                                        points="6 9 12 15 18 9"
-                                    ></polyline>
-                                </svg>
-                            </button>
-                            <div class="qa-answer">
-                                <p data-i18n="qa-a2">
-                                    Un poste DevOps / sysadmin où je peux
-                                    continuer à apprendre aux côtés d'experts
-                                    du domaine, sur des systèmes réels que je
-                                    peux suivre dans la durée.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="qa-item" data-anim="up">
-                            <button class="qa-question" aria-expanded="false">
                                 <span data-i18n="qa-q3"
                                     >As-tu une expérience professionnelle en
                                     dehors des projets scolaires ?</span
@@ -1711,18 +1651,14 @@
                             </button>
                             <div class="qa-answer">
                                 <p data-i18n="qa-a3">
-                                    Oui, 2 ans et 6 mois d'expérience
-                                    professionnelle. Un an comme seul
-                                    responsable IT chez eeproperty
-                                    (infrastructure, réseau, identités, audit
-                                    ISO 27001), 12 mois comme Analyste
-                                    Systèmes &amp; Automatisation chez Nestlé,
-                                    et 6 mois comme MLOps Engineer sur un
-                                    projet réel pour l'institut IICT de la
-                                    HEIG-VD. Mes projets personnels (homelab,
-                                    pipeline de données) tournent en
-                                    production en parallèle depuis plusieurs
-                                    années.
+                                    Oui. Depuis octobre 2026, je travaille à la
+                                    BCV sur la réplication de données Oracle
+                                    GoldenGate. Avant, j'ai été seul
+                                    responsable IT chez eeproperty pendant un
+                                    an, analyste chez Nestlé pendant un an, et
+                                    ingénieur MLOps à la HEIG-VD pendant sept
+                                    mois. Mon homelab tourne en parallèle
+                                    depuis plusieurs années.
                                 </p>
                             </div>
                         </div>
@@ -1751,9 +1687,8 @@
                             </button>
                             <div class="qa-answer">
                                 <p data-i18n="qa-a4">
-                                    Oui, permis de conduire catégorie B.
-                                    J'habite en région lausannoise et je suis
-                                    mobile en Suisse romande.
+                                    Oui, j'ai le permis B. J'habite dans la région lausannoise
+                                    et je peux me déplacer en Suisse romande.
                                 </p>
                             </div>
                         </div>
@@ -1783,10 +1718,7 @@
                             </button>
                             <div class="qa-answer">
                                 <p data-i18n="qa-a5">
-                                    Les deux fonctionnent pour moi. Je
-                                    travaille aussi bien en autonomie
-                                    complète, sans supervision directe, qu'en
-                                    équipe.
+                                    Les deux me vont. Je travaille aussi bien seul qu'en équipe.
                                 </p>
                             </div>
                         </div>
@@ -1816,10 +1748,8 @@
                             </button>
                             <div class="qa-answer">
                                 <p data-i18n="qa-a6">
-                                    Parce que je voulais un CV que je contrôle
-                                    de bout en bout, hébergé sur mon
-                                    infrastructure, sans dépendre d'un outil
-                                    tiers.
+                                    Je voulais un CV que je contrôle, hébergé sur mon propre
+                                    serveur.
                                 </p>
                             </div>
                         </div>
@@ -1848,11 +1778,9 @@
                             </button>
                             <div class="qa-answer">
                                 <p data-i18n="qa-a7">
-                                    Être seul en charge de l'IT chez
-                                    eeproperty (PME de 30 personnes), avec un
-                                    budget de départ très limité et une
-                                    infrastructure qui devait rester en
-                                    production sans interruption.
+                                    Être le seul responsable IT d'une PME de 30 personnes chez
+                                    eeproperty, avec très peu de budget et un réseau qui ne
+                                    devait jamais s'arrêter.
                                 </p>
                             </div>
                         </div>
@@ -1882,11 +1810,10 @@
                             </button>
                             <div class="qa-answer">
                                 <p data-i18n="qa-a8">
-                                    Mon travail de Bachelor : une pipeline GPU
-                                    distribuée pour l'annotation d'images
-                                    géospatiales, avec un run de production
-                                    réel sur 21'819 images et une vraie
-                                    analyse de performance derrière.
+                                    Mon travail de Bachelor : un système qui répartit le travail
+                                    d'annotation d'images sur plusieurs GPU. Il a tourné pour de
+                                    vrai sur 21'819 images, et j'ai mesuré où il perdait du
+                                    temps.
                                 </p>
                             </div>
                         </div>

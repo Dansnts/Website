@@ -32,7 +32,7 @@ const pageTranslations = {
   index: {
     fr: {
       'hero-subtitle': 'Ingénieur Infrastructure & DevOps',
-      'hero-intro': "Passionné par l'infrastructure, la sécurité et l'automatisation. Je conçois et déploie des systèmes robustes et scalables.",
+      'hero-intro': "Infrastructure, réseau et automatisation.",
       'stack-title': 'Stack principal',
       'card-infra-title': 'Infrastructure',
       'card-network-title': 'Réseau',
@@ -48,7 +48,7 @@ const pageTranslations = {
       'skillval-auto': 'Ansible, Terraform/OpenTofu, CI/CD (GitLab CI, ArgoCD), Traefik, Cert-Manager',
       'skillval-dev': 'Go, Python, Bash, PowerShell, JavaScript/TypeScript, APIs',
       'skillval-sec': 'Vault, Keycloak (OIDC/SAML), Bitwarden, Hardening (SELinux, AppArmor, GPO), Audit, Cyber-Safe',
-      'mlops-duration': '(6 mois)',
+      'mlops-duration': '(7 mois)',
       'date-present': 'présent',
       'and-more': 'Voir une sélection de projets \u2192',
       'link-projects': 'Voir mes projets',
@@ -59,26 +59,22 @@ const pageTranslations = {
       'contact-email-value': 'M\'envoyer un message',
       'qa-title': 'Questions fréquentes',
       'qa-intro': 'Quelques réponses aux questions qu\'on me pose le plus souvent, pour gagner du temps.',
-      'qa-q1': 'Quand es-tu disponible ?',
-      'qa-a1': 'Mon Bachelor HES-SO se termine en août 2026. Je suis disponible à cette date pour un poste à temps plein.',
-      'qa-q2': 'Quel type de poste recherches-tu ?',
-      'qa-a2': 'Un poste DevOps / sysadmin où je peux continuer à apprendre aux côtés d\'experts du domaine, sur des systèmes réels que je peux suivre dans la durée.',
       'qa-q3': 'As-tu une expérience professionnelle en dehors des projets scolaires ?',
-      'qa-a3': 'Oui, 2 ans et 6 mois d\'expérience professionnelle. Un an comme seul responsable IT chez eeproperty (infrastructure, réseau, identités, audit ISO 27001), 12 mois comme Analyste Systèmes & Automatisation chez Nestlé, et 6 mois comme MLOps Engineer sur un projet réel pour l\'institut IICT de la HEIG-VD. Mes projets personnels (homelab, pipeline de données) tournent en production en parallèle depuis plusieurs années.',
+      'qa-a3': 'Oui. Depuis octobre 2026, je travaille à la BCV sur la réplication de données Oracle GoldenGate. Avant, j\'ai été seul responsable IT chez eeproperty pendant un an, analyste chez Nestlé pendant un an, et ingénieur MLOps à la HEIG-VD pendant sept mois. Mon homelab tourne en parallèle depuis plusieurs années.',
       'qa-q4': 'Es-tu mobile pour te déplacer ?',
-      'qa-a4': 'Oui, permis de conduire catégorie B. J\'habite en région lausannoise et je suis mobile en Suisse romande.',
+      'qa-a4': 'Oui, j\'ai le permis B. J\'habite dans la région lausannoise et je peux me déplacer en Suisse romande.',
       'qa-q5': 'Travailles-tu mieux sur site ou à distance ?',
-      'qa-a5': 'Les deux fonctionnent pour moi. Je travaille aussi bien en autonomie complète, sans supervision directe, qu\'en équipe.',
+      'qa-a5': 'Les deux me vont. Je travaille aussi bien seul qu\'en équipe.',
       'qa-q6': 'Pourquoi un site plutôt qu\'un CV classique ?',
-      'qa-a6': 'Parce que je voulais un CV que je contrôle de bout en bout, hébergé sur mon infrastructure, sans dépendre d\'un outil tiers.',
+      'qa-a6': 'Je voulais un CV que je contrôle, hébergé sur mon propre serveur.',
       'qa-q7': 'Quel a été ton plus gros problème ?',
-      'qa-a7': 'Être seul en charge de l\'IT chez eeproperty (PME de 30 personnes), avec un budget de départ très limité et une infrastructure qui devait rester en production sans interruption.',
+      'qa-a7': 'Être le seul responsable IT d\'une PME de 30 personnes chez eeproperty, avec très peu de budget et un réseau qui ne devait jamais s\'arrêter.',
       'qa-q8': 'Quel est ton projet dont tu es le plus fier ?',
-      'qa-a8': 'Mon travail de Bachelor : une pipeline GPU distribuée pour l\'annotation d\'images géospatiales, avec un run de production réel sur 21\'819 images et une vraie analyse de performance derrière.'
+      'qa-a8': 'Mon travail de Bachelor : un système qui répartit le travail d\'annotation d\'images sur plusieurs GPU. Il a tourné pour de vrai sur 21\'819 images, et j\'ai mesuré où il perdait du temps.'
     },
     en: {
       'hero-subtitle': 'Infrastructure & DevOps Engineer',
-      'hero-intro': 'Passionate about infrastructure, security and automation. I design and deploy robust and scalable systems.',
+      'hero-intro': 'Infrastructure, networking and automation.',
       'stack-title': 'Main Stack',
       'card-infra-title': 'Infrastructure',
       'card-network-title': 'Network',
@@ -91,7 +87,7 @@ const pageTranslations = {
       'skillval-auto': 'Ansible, Terraform/OpenTofu, CI/CD (GitLab CI, ArgoCD), Traefik, Cert-Manager',
       'skillval-dev': 'Go, Python, Bash, PowerShell, JavaScript/TypeScript, APIs',
       'skillval-sec': 'Vault, Keycloak (OIDC/SAML), Bitwarden, Hardening (SELinux, AppArmor, GPO), Audit, Cyber-Safe',
-      'mlops-duration': '(6 months)',
+      'mlops-duration': '(7 months)',
       'date-present': 'present',
       'and-more': 'View a selection of projects \u2192',
       'link-projects': 'View my projects',
@@ -105,22 +101,18 @@ const pageTranslations = {
       'contact-email-value': 'Send me a message',
       'qa-title': 'Frequently Asked Questions',
       'qa-intro': 'A few answers to the questions I get asked most often, to save everyone some time.',
-      'qa-q1': 'When are you available?',
-      'qa-a1': 'My HES-SO Bachelor\'s ends in August 2026. I\'m available from that date for a full-time position.',
-      'qa-q2': 'What type of role are you looking for?',
-      'qa-a2': 'A DevOps / sysadmin role where I can keep learning alongside domain experts, on real systems I can follow over time.',
       'qa-q3': 'Do you have professional experience outside of school projects?',
-      'qa-a3': 'Yes, 2 years and 6 months of professional experience. One year as sole IT manager at eeproperty (infrastructure, network, identities, ISO 27001 audit), 12 months as a Systems & Automation Analyst at Nestlé, and 6 months as an MLOps Engineer on a real project for the IICT institute at HEIG-VD. My personal projects (homelab, data pipeline) have been running in production in parallel for several years.',
+      'qa-a3': 'Yes. Since October 2026 I work at BCV on Oracle GoldenGate data replication. Before that I was the only IT person at eeproperty for a year, an analyst at Nestlé for a year, and an MLOps engineer at HEIG-VD for seven months. My homelab has been running alongside for several years.',
       'qa-q4': 'Can you travel for the role?',
-      'qa-a4': 'Yes, category B driving license. I live in the Lausanne area and I\'m mobile across French-speaking Switzerland.',
+      'qa-a4': 'Yes, I have a category B driving licence. I live near Lausanne and can travel across French-speaking Switzerland.',
       'qa-q5': 'Do you work better on-site or remote?',
-      'qa-a5': 'Both work for me. I work just as well in full autonomy, without direct supervision, as I do in a team.',
+      'qa-a5': 'Both work for me. I work as well alone as in a team.',
       'qa-q6': 'Why a website instead of a standard resume?',
-      'qa-a6': 'Because I wanted a resume I control end to end, hosted on my own infrastructure, without depending on a third-party tool.',
+      'qa-a6': 'I wanted a CV I control, hosted on my own server.',
       'qa-q7': 'What was your biggest challenge?',
-      'qa-a7': 'Being solely responsible for IT at eeproperty (a 30-person SME), with a very limited starting budget and infrastructure that had to stay in production without interruption.',
+      'qa-a7': 'Being the only IT person for a 30-person company at eeproperty, with very little budget and a network that could not go down.',
       'qa-q8': 'What project are you most proud of?',
-      'qa-a8': 'My Bachelor\'s thesis: a distributed GPU pipeline for geospatial image annotation, with a real production run on 21,819 images and genuine performance analysis behind it.'
+      'qa-a8': 'My Bachelor\'s thesis: a system that spreads image annotation across several GPUs. It ran for real on 21,819 images, and I measured where it lost time.'
     }
   },
   // Projects listing page
@@ -214,7 +206,7 @@ const pageTranslations = {
       'title': 'Curriculum Vitae',
       'intro': 'Mon parcours professionnel et académique.',
       'export-pdf': 'Exporter PDF',
-      'about-text': "Ingénieur Infrastructure & DevOps. Diplômé d'un Bachelor en Réseaux & Systèmes (HEIG-VD) et CFC d'informaticien d'entreprise ICT, je conçois, automatise et sécurise des environnements de production de bout en bout, de l'infrastructure as code (IaC) aux architectures cloud-native. Passionné par les technologies open-source et l'automatisation, je cherche à bâtir des systèmes robustes là où le logiciel rencontre le terrain. En dehors du code : basketball, photographie et JRPGs classiques.",
+      'about-text': "Ingénieur Infrastructure & DevOps. Je suis diplômé de la HEIG-VD (Bachelor en informatique et systèmes de communication) et j'ai un CFC d'informaticien. J'ai géré seul l'IT d'une PME, monté un cluster GPU pour un projet de recherche et je travaille sur la réplication de données à la BCV. En dehors du travail : basketball, photographie et JRPGs classiques.",
       'about-study': '',
       'experience': 'Expérience professionnelle',
       'education': 'Formation',
@@ -272,7 +264,7 @@ const pageTranslations = {
       'title': 'Resume',
       'intro': 'My professional and academic background.',
       'export-pdf': 'Export PDF',
-      'about-text': "Infrastructure & DevOps Engineer. Graduate of a Bachelor's in Networks & Systems (HEIG-VD) and a Federal VET Diploma (CFC) in ICT, I design, automate and secure production environments end to end, from infrastructure as code (IaC) to cloud-native architectures. Passionate about open-source technologies and automation, I aim to build robust systems where software meets the field. Outside of code: basketball, photography and classic JRPGs.",
+      'about-text': "Infrastructure & DevOps Engineer. I graduated from HEIG-VD (Bachelor in computer science and communication systems) and hold a Federal VET Diploma (CFC) in IT. I ran the IT of a small company on my own, built a GPU cluster for a research project, and now work on data replication at BCV. Outside work: basketball, photography and classic JRPGs.",
       'about-study': '',
       'experience': 'Professional Experience',
       'education': 'Education',
@@ -1473,13 +1465,23 @@ const pageTranslations = {
 // Job translations (CV specific)
 const jobTranslations = {
   fr: {
+    bcv: {
+      title: 'Platform Engineer Oracle GoldenGate',
+      tasks: [
+        'Gestion de la réplication de données entre bases avec GoldenGate',
+        'Chargements initiaux depuis IBM Db2, puis relance de la réplication',
+        'Surveillance avec Oracle Enterprise Manager, correction des incidents',
+        'Patchs et mises à jour, automatisation avec Ansible et Git',
+        'Support de niveau 3 et documentation des procédures'
+      ]
+    },
     mlops: {
       title: 'MLOps Engineer',
       tasks: [
-        'Conception et déploiement d\'une <strong>pipeline GPU distribuée</strong> (Ray / KubeRay, SAM3) pour l\'annotation automatique d\'images géospatiales à grande échelle',
-        'Run de production sur <strong>21\'819 images réelles</strong>, jusqu\'à 34h17 de traitement continu, analyse de performance et de goulots d\'étranglement',
-        'Stack d\'<strong>observabilité complète</strong> (Prometheus, Grafana, Loki, DCGM) pour le suivi temps réel des workloads GPU',
-        '<strong>Hardening des pods</strong> (conteneurs non-root) et gestion des secrets et identités versionnée et chiffrée (SOPS + age)'
+        'Pipeline sur des GPU en parallèle pour annoter automatiquement des images de routes, avec Ray et Kubernetes',
+        'Lancement réel sur <strong>21\'819 images</strong> (34h de calcul), puis analyse de ce qui limitait la vitesse',
+        'Suivi des GPU et des logs avec Prometheus, Grafana et Loki',
+        'Conteneurs sans droits root et secrets chiffrés dans Git (SOPS)'
       ]
     },
     sysadmin: {
@@ -1506,13 +1508,23 @@ const jobTranslations = {
     }
   },
   en: {
+    bcv: {
+      title: 'Oracle GoldenGate Platform Engineer',
+      tasks: [
+        'Managing data replication between databases with GoldenGate',
+        'Initial loads from IBM Db2, then restarting replication',
+        'Monitoring with Oracle Enterprise Manager, fixing incidents',
+        'Patching and upgrades, automation with Ansible and Git',
+        'Level 3 support and procedure documentation'
+      ]
+    },
     mlops: {
       title: 'MLOps Engineer',
       tasks: [
-        'Designed and deployed a <strong>distributed GPU pipeline</strong> (Ray / KubeRay, SAM3) for large-scale automatic geospatial image annotation',
-        'Production run on <strong>21,819 real images</strong>, up to 34h17 of continuous processing, performance and bottleneck analysis',
-        'Full <strong>observability stack</strong> (Prometheus, Grafana, Loki, DCGM) for real-time GPU workload monitoring',
-        '<strong>Pod hardening</strong> (non-root containers) and secrets &amp; identity management, versioned and encrypted (SOPS + age)'
+        'GPU pipeline running in parallel to automatically annotate road images, with Ray and Kubernetes',
+        'Real run on <strong>21,819 images</strong> (34h of compute), then analysis of what limited the speed',
+        'GPU and log monitoring with Prometheus, Grafana and Loki',
+        'Containers without root rights and secrets encrypted in Git (SOPS)'
       ]
     },
     sysadmin: {
@@ -1859,6 +1871,15 @@ function applyTranslations(lang, pageName) {
   // CV-specific translations
   if (pageName === 'cv' || pageName === 'index') {
     // Jobs
+    const bcvTitle = document.querySelector('[data-i18n="job-bcv"]');
+    if (bcvTitle) bcvTitle.textContent = jobTranslations[lang].bcv.title;
+
+    document.querySelectorAll('[data-i18n="bcv-task"]').forEach((el, i) => {
+      if (jobTranslations[lang].bcv.tasks[i]) {
+        el.innerHTML = jobTranslations[lang].bcv.tasks[i];
+      }
+    });
+
     const mlopsTitle = document.querySelector('[data-i18n="job-mlops"]');
     if (mlopsTitle) mlopsTitle.textContent = jobTranslations[lang].mlops.title;
 
