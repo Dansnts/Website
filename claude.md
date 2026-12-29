@@ -9,40 +9,20 @@ L'objectif est de créer un site au design clean, professionnel et sur-mesure.
 
 ## 2. Système de Design (Design System)
 
+Le thème de référence est `theme-fariadossantos/CONSIGNES.md` (hors dépôt). Fichiers du site :
+`www/css/theme.css` (thème), `site.css` (accueil), `pages.css` (blog, articles, projets), `print.css` (impression du CV).
+
 ### Typographie
-- **Police unique du site :** Geomini, pour tous les rôles (var `--display`, `--sans`, `--mono` pointent toutes vers Geomini, poids 200-800 disponibles).
-- **Police de code :** Cascadia Code (var `--code`), réservée aux blocs de code réels (`.code-block code`, `.blog-body pre code`, `.blog-body code`, `.project-table code`). Les labels/dates/meta-infos (ex-usage de `--mono`) restent en Geomini, pas en Cascadia Code.
-- **Règles :** Titres en `font-weight: 600-700` avec `letter-spacing` négatif (`-0.02em` à `-0.03em`). Labels en `letter-spacing` positif (`0.04em` à `0.16em`). Texte courant en `line-height: 1.6` à `1.9`.
+- **Archivo** pour tout le texte, **JetBrains Mono** pour le code et les terminaux. Polices locales dans `www/fonts/`.
 
-### Palette de Couleurs (Valeurs Hex)
-Le site a un thème clair et un thème sombre (toggle géré en JS, variables CSS dans `www/css/style.css`).
-
-**Thème clair**
-- Fond principal : `#f4f5fb`
-- Surface : `#ffffff`
-- Texte principal : `#0c0d15`
-- Texte secondaire (muted) : `#9098b8`
-- Texte subtil : `#525878`
-- Accent : `#2563eb`
-- Bordures : `#dde0f0` (mid `#c5cae0`, hi `#adb3ce`)
-
-**Thème sombre**
-- Fond principal : `#07080d`
-- Surface : `#0c0d15`
-- Raised : `#12131d`
-- Texte principal : `#dce0f0`
-- Texte secondaire (muted) : `#454868`
-- Texte subtil : `#757aa0`
-- Accent : `#5b8df0`
-- Bordures : `#181926` (mid `#21243a`, hi `#2d314e`)
-
-### Espacement et Layout
-- Espacement en `rem`, pas de grille Tailwind. Rayon de bordure global via `--r: 10px` ; petits éléments en 3-4px ; badges/pills en `999px`.
-- Sections avec padding vertical généreux (`2.5rem` à `7rem` selon le contexte).
-- Largeur de contenu max : `--max-w: 860px`.
+### Couleurs
+- Combinaisons 135 (jour) et 348 (nuit) de Sanzo Wada. Utiliser les variables `--fond --papier --accent --encre --texte --sur-accent`, sans nuance ajoutée.
+- Seule exception : `--fil` (rouge) pour le fil du parcours.
+- Pas de dégradés, d'ombres portées ni de rayons décoratifs.
+- Mode jour/nuit : `www/js/theme.js`, attribut `data-mode`, clé `localStorage` `cv-mode`.
 
 ## 3. Stack Technique et Composants
-- **Site statique** : HTML/CSS/JS vanilla (`www/index.html`, `www/css/style.css`, `www/js/i18n.js`). Pas de Tailwind, pas de shadcn/ui, pas de build step, pas de framework JS.
+- **Site statique** : HTML/CSS/JS vanilla (`www/index.html`, `www/css/*.css`, `www/js/i18n.js`). Pas de Tailwind, pas de shadcn/ui, pas de build step, pas de framework JS.
 - **Contrainte d'hébergement** : hébergé sur un serveur Apache basique (Infomaniak), sans accès pour faire tourner des services (pas de Node en prod, pas de process serveur). Tout doit rester servable en fichiers statiques.
 - Ne pas introduire de dépendance nécessitant un build (React, Tailwind CLI, bundler) : ça casserait le déploiement actuel.
 - Node/Puppeteer restent OK en local uniquement, pour la génération des CV PDF (`scripts/generate-pdf.js`, `cv-builder/scripts/`) — jamais en prod.
