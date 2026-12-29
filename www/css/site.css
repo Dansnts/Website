@@ -52,3 +52,29 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .cles div:first-child{padding-left:max(var(--g),calc((100vw - 1240px)/2))}}
 .logo{object-position:left center}
 .poste.p .logo{padding-left:0}
+
+/* Compétences en fenêtres de terminal (style .term du thème) */
+.comp.quatre,.comp.resume{gap:28px 2.4vw;align-items:start}
+.comp.resume{grid-template-columns:minmax(0,1fr);margin-top:28px}
+.comp>.console{margin:0}
+.comp .console h3,.comp.resume .console h3{flex:1;margin:0;padding:12px 0;border:0;font:700 16px Archivo,Arial,sans-serif;letter-spacing:0}
+.console>div span{padding:12px 0}
+.console ul{list-style:none;padding:16px;font:500 15px/1.7 "JetBrains Mono",Consolas,monospace}
+.console li+li{margin-top:12px}
+.console li strong{display:block;padding:0;background:none;color:inherit;font-weight:700}
+.console li strong::before,.console li h3::before{content:"$ " / "";color:var(--invite)}
+.comp.resume .console li h3{padding:0;font:700 15px/1.7 "JetBrains Mono",Consolas,monospace}
+
+/* Parcours : fil rouge qui se remplit au défilement.
+   Seule couleur hors thème (Spectrum Red de Wada), demandée pour ce fil. */
+:root{--fil:#e31f26;--retrait:clamp(12px,2.4vw,36px)}
+.fil{position:relative}
+.fil::after{content:"";position:absolute;top:0;left:calc(max(var(--g),(100% - 1240px)/2) - var(--retrait));width:5px;height:calc(var(--p,1)*100%);background:var(--fil);box-shadow:0 0 0 2px var(--papier);z-index:1;pointer-events:none}
+.fil .an,.forma .fil h3{position:relative}
+.fil .an::before,.forma .fil h3::before{content:"";position:absolute;left:calc(0px - var(--retrait) - 6px);top:.3em;width:11px;height:11px;border:3px solid var(--fil);border-radius:50%;background:var(--papier);box-shadow:0 0 0 2px var(--papier);z-index:2}
+.fil .etape-vue::before{background:var(--fil)!important}
+/* La formation est dans une colonne : le fil longe son bord gauche */
+.forma .fil{padding-left:32px}
+.forma .fil::after{left:6px}
+.forma .fil h3::before{left:-34px}
+@media(max-width:560px){.fil .an::before{top:.5em}}

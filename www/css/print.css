@@ -122,3 +122,11 @@ main.accueil { display: block; }
 .forma article > p:first-of-type { grid-column: 1; grid-row: 1 / span 2; }
 .forma article h3 { margin: 0; }
 #competences { break-before: page; }
+/* Fil et fenêtres de terminal : à plat sur papier */
+.fil::after, .fil .an::before, .fil h3::before { display: none !important; }
+.forma .fil { padding-left: 0 !important; }
+.console, .console > div { background: none !important; color: #111 !important; border: 0 !important; margin: 0 !important; padding: 0 !important; display: block !important; }
+.console ul { padding: 0 !important; font: 8pt/1.35 Archivo, Arial, sans-serif !important; }
+.console li + li { margin: 0 !important; }
+.console li strong { display: inline !important; }
+.console li strong::before { content: none !important; }
