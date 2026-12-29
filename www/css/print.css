@@ -130,3 +130,8 @@ main.accueil { display: block; }
 .console li + li { margin: 0 !important; }
 .console li strong { display: inline !important; }
 .console li strong::before { content: none !important; }
+/* Section Homelab sur papier */
+.perso { padding: 0 !important; background: white !important; color: #111 !important; }
+.maison { display: block !important; }
+.maison h2 { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: #2563eb; margin: 0.3cm 0 0.1cm; }
+.maison .dates { font-size: 7pt; color: #888; margin: 0 0 0.1cm; }

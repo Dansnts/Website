@@ -140,3 +140,10 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 .forma .fil article{--x:-22px}
 /* Logos sans cadre, posés sur la bande */
 .logo,[data-mode=nuit] .logo,.poste.p .logo{background:none;padding:0;height:36px;width:104px}
+/* Section Homelab */
+.perso{padding:48px var(--g) 52px}
+.maison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:16px 40px}
+.maison h2{font-size:clamp(28px,2.8vw,40px)}
+.maison .dates{margin-top:10px;font-weight:700}
+.maison li+li{margin-top:10px}
+@media(max-width:700px){.maison{grid-template-columns:minmax(0,1fr)}}
