@@ -160,3 +160,4 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 [data-mode=nuit] .theme-toggle .rays line{opacity:0}
 @media(max-width:700px){.outils button.mode.theme-toggle,.accueil .outils button.mode.theme-toggle{right:1rem;bottom:1rem}}
 @media print{.theme-toggle{display:none!important}}
+.outils button.mode.theme-toggle,.accueil .outils button.mode.theme-toggle{border:2px solid var(--accent)}
