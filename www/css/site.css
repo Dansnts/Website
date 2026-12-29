@@ -65,16 +65,40 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .console li strong::before,.console li h3::before{content:"$ " / "";color:var(--invite)}
 .comp.resume .console li h3{padding:0;font:700 15px/1.7 "JetBrains Mono",Consolas,monospace}
 
-/* Parcours : fil rouge qui se remplit au défilement.
-   Seule couleur hors thème (Spectrum Red de Wada), demandée pour ce fil. */
-:root{--fil:#e31f26;--retrait:clamp(12px,2.4vw,36px)}
-.fil{position:relative}
-.fil::after{content:"";position:absolute;top:0;left:calc(max(var(--g),(100% - 1240px)/2) - var(--retrait));width:5px;height:calc(var(--p,1)*100%);background:var(--fil);box-shadow:0 0 0 2px var(--papier);z-index:1;pointer-events:none}
+/* Parcours : proportions resserrées */
+.poste{padding-top:36px;padding-bottom:36px}
+.poste .in{grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,1.9fr);gap:12px 40px}
+.poste .n{font-size:clamp(34px,3.2vw,46px);line-height:1;letter-spacing:-.035em}
+.poste .n+span{margin-top:4px;font-size:15px}
+.poste h3{font-size:clamp(20px,1.6vw,23px);line-height:1.2}
+.poste .faits{font-size:16px;max-width:46em}
+.poste .faits ul li+li{margin-top:6px}
+.poste .mots{margin-top:14px;font-size:14px}
+.logo{width:104px;height:48px;padding:7px 9px;margin-top:14px}
+.titre h2,.forma h2,#competences h2{font-size:clamp(30px,3.2vw,44px);line-height:1.05}
+.intertitre{padding-top:40px;padding-bottom:12px}
+@media(max-width:900px){.poste .in{grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:10px 24px}}
+@media(max-width:560px){.poste .in{grid-template-columns:minmax(0,1fr)}}
+
+/* Fil du parcours : un segment par étape, à la couleur du texte de sa bande */
+:root{--retrait:clamp(12px,2.4vw,32px);--point:59px}
+.fil .poste,.forma .fil article{position:relative;--x:calc(max(var(--g),(100% - 1240px)/2) - var(--retrait));--haut:0px;--bas:0px}
+.forma .fil{padding-left:28px}
+.forma .fil article{--x:-22px;--point:15px;padding-bottom:26px}
+.forma .fil article+article{margin-top:0}
+.forma .fil article h3{margin-top:0}
+.fil .poste:first-of-type,.forma .fil article:first-of-type{--haut:var(--point)}
+.fil .poste:last-of-type,.forma .fil article:last-of-type{--bas:calc(100% - var(--point))}
+.fil .poste::before,.fil .poste::after,.forma .fil article::before,.forma .fil article::after{content:"";position:absolute;top:var(--haut);bottom:var(--bas);background:currentColor;pointer-events:none}
+.fil .poste::before,.forma .fil article::before{left:var(--x);width:1px}
+.fil .poste::after,.forma .fil article::after{left:calc(var(--x) - 1px);width:3px;transform:scaleY(var(--p,1));transform-origin:top}
 .fil .an,.forma .fil h3{position:relative}
-.fil .an::before,.forma .fil h3::before{content:"";position:absolute;left:calc(0px - var(--retrait) - 6px);top:.3em;width:11px;height:11px;border:3px solid var(--fil);border-radius:50%;background:var(--papier);box-shadow:0 0 0 2px var(--papier);z-index:2}
-.fil .etape-vue::before{background:var(--fil)!important}
-/* La formation est dans une colonne : le fil longe son bord gauche */
-.forma .fil{padding-left:32px}
-.forma .fil::after{left:6px}
-.forma .fil h3::before{left:-34px}
-@media(max-width:560px){.fil .an::before{top:.5em}}
+.fil .an::before,.forma .fil h3::before{content:"";position:absolute;z-index:1;left:calc(0px - var(--retrait) - 5.5px);top:17px;width:12px;height:12px;box-sizing:border-box;border:2px solid currentColor;border-radius:50%;background:var(--fond-point,currentColor);transition:transform .35s ease}
+.forma .fil h3::before{left:-27.5px;top:9px}
+.fil .an:not(.etape-vue)::before,.forma .fil h3:not(.etape-vue)::before{background:var(--fond-point)}
+.fil .an.etape-vue::before,.forma .fil h3.etape-vue::before{background:currentColor;transform:scale(1.25)}
+.poste.f{--fond-point:var(--fond)}
+.poste.a,.formation{--fond-point:var(--accent)}
+.poste.p{--fond-point:var(--papier)}
+.poste.e{--fond-point:var(--encre)}
+@media(prefers-reduced-motion:reduce){.fil .an::before,.forma .fil h3::before{transition:none}}
