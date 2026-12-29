@@ -48,7 +48,7 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .a a{color:var(--sur-accent)}
 @media(max-width:560px){.comp.quatre,.comp.resume{grid-template-columns:minmax(0,1fr)}}
 /* Chiffres clés : trois colonnes égales, calées sur la même marge que le reste de la page */
-.cles{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(min-width:761px){.cles div:first-child{padding-left:max(var(--g),calc((100vw - 1240px)/2))}}
+@media(min-width:761px){.cles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cles div:first-child{padding-left:max(var(--g),calc((100vw - 1240px)/2))}}
 .logo{object-position:left center}
 .poste.p .logo{padding-left:0}
