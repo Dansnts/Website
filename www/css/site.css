@@ -102,3 +102,39 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .poste.p{--fond-point:var(--papier)}
 .poste.e{--fond-point:var(--encre)}
 @media(prefers-reduced-motion:reduce){.fil .an::before,.forma .fil h3::before{transition:none}}
+
+/* ── Proportions : sur grand écran, le contenu occupe les deux tiers de la largeur ── */
+@media(min-width:901px){
+:root{--g:17vw;--large:980px;--m:max(var(--g),calc((100vw - var(--large))/2))}
+.in{max-width:var(--large)}
+h2{font-size:clamp(28px,2.8vw,40px)}
+h3{font-size:clamp(19px,1.6vw,23px)}
+.hero .in{min-height:clamp(480px,68svh,600px)}
+.hero h1{font-size:clamp(48px,5.4vw,80px)}
+.hero .qui h1+p{font-size:19px;margin-top:20px}
+.hero .rack{right:0;height:90%;max-width:46%}
+.cles{grid-template-columns:calc(var(--m) + (100% - 2*var(--m))/3) calc((100% - 2*var(--m))/3) minmax(0,1fr)}
+.cles div{padding-top:32px;padding-bottom:36px}
+.cles div:first-child{padding-left:var(--m)}
+.cles div:last-child{padding-right:var(--m)}
+.cles .n{font-size:clamp(36px,3.8vw,56px);margin-bottom:10px}
+.cles p{font-size:15px}
+.titre h2,.forma h2,#competences h2{font-size:clamp(28px,2.8vw,40px)}
+.contact h2{font-size:clamp(36px,4.4vw,62px)}
+.mail{font-size:21px}
+.phares{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}
+.phares p{font-size:15px}
+.comp.quatre{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.bl .haut .in{min-height:clamp(340px,46svh,440px)}
+.bl h1{font-size:clamp(80px,11vw,150px)}
+.une h2{font-size:clamp(28px,3vw,40px)}
+.annee>.n{font-size:clamp(36px,4vw,60px)}
+.art h1,.project-hero h1,.pj h1{font-size:clamp(32px,3.4vw,50px)}
+.pj .n{font-size:clamp(36px,3.6vw,54px)}
+.txt h2{font-size:clamp(24px,2.4vw,34px)}
+.txt{font-size:17px}
+.corps .in{grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:0 40px}
+}
+@media(min-width:901px) and (max-width:1199px){:root{--g:9vw}.comp.console,.phares{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fil .poste,.forma .fil article{--x:calc(max(var(--g),(100% - var(--large,1240px))/2) - var(--retrait))}
+.forma .fil article{--x:-22px}
