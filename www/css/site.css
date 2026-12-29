@@ -138,3 +138,5 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 @media(min-width:901px) and (max-width:1199px){:root{--g:9vw}.comp.console,.phares{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fil .poste,.forma .fil article{--x:calc(max(var(--g),(100% - var(--large,1240px))/2) - var(--retrait))}
 .forma .fil article{--x:-22px}
+/* Logos sans cadre, posés sur la bande */
+.logo,[data-mode=nuit] .logo,.poste.p .logo{background:none;padding:0;height:36px;width:104px}
