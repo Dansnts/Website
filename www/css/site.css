@@ -16,7 +16,7 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .bouton{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--btn);color:var(--sur-btn);font-weight:700;text-decoration:none}
 .apropos .bouton{background:var(--papier);color:var(--encre)}
 .cv-print-header,.print-only{display:none}
-.logo{display:block;width:120px;height:auto;max-height:84px;object-fit:contain;margin-top:16px;padding:8px;background:var(--papier)}
+.logo{display:block;width:128px;height:64px;object-fit:contain;margin-top:18px;padding:10px;background:var(--papier)}
 [data-mode=nuit] .logo{background:var(--papier)}
 .poste ul li{margin-top:0}
 .poste .faits ul li+li{margin-top:9px}
@@ -24,7 +24,7 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .mots span+span::before{content:", "}
 .projets h3.suite{margin-top:clamp(44px,6vw,76px)}
 .phares p{font-size:16px}
-.comp.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
+.comp.quatre,.comp.resume{grid-template-columns:repeat(2,minmax(0,1fr))}
 .comp.quatre>div>div{margin-top:11px}
 .comp.quatre strong{display:block}
 .comp.resume{margin-top:56px}
@@ -46,4 +46,9 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .pied p{max-width:62ch}
 .pied p+p{margin-top:8px}
 .a a{color:var(--sur-accent)}
-@media(max-width:560px){.comp.quatre{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.comp.quatre,.comp.resume{grid-template-columns:minmax(0,1fr)}}
+/* Chiffres clés : trois colonnes égales, calées sur la même marge que le reste de la page */
+.cles{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:761px){.cles div:first-child{padding-left:max(var(--g),calc((100vw - 1240px)/2))}}
+.logo{object-position:left center}
+.poste.p .logo{padding-left:0}
