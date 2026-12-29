@@ -1,0 +1,8 @@
+/* Ajouts propres au site, au-dessus de theme.css. Couleurs par variables uniquement. */
+.outils{display:flex;gap:8px;margin-left:auto}
+.outils .mode{margin:0}
+.langue{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:3px solid currentColor;border-radius:30px;background:none;color:inherit;font:700 16px Archivo,Arial,sans-serif;cursor:pointer}
+.langue span{opacity:.6}
+html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
+@media(max-width:640px){.accueil .outils{position:absolute;right:0;top:62px;flex-direction:column;align-items:flex-end;z-index:3}
+.accueil .outils .mode{position:static}}
