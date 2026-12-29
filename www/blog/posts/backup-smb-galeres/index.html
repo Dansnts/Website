@@ -5,34 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Problèmes de backup sur montage SMB — Dani Faria dos Santos</title>
   <meta name="description" content="Inodes qui changent, caractères spéciaux dans les noms de fichiers, node_modules trop profonds, les problèmes rencontrés en sauvegardant un montage SMB, et comment les résoudre.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">backup</span><span class="tag">smb</span><span class="tag">restic</span><span class="tag">rclone</span>
-      </div>
-      
-      <h1>Problèmes de backup sur montage SMB</h1>
-      <p class="project-subtitle">21 avril 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Sauvegarder un partage réseau, sur le papier, c'est trivial, on pointe l'outil de backup sur le montage, et hop. En pratique, un montage <strong>SMB</strong> n'a aucune des garanties du stockage local. Inodes instables, noms de fichiers exotiques qui font planter le mount, dossiers énormes et 100% régénérables qui gonflent tout pour rien.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Problèmes de backup sur montage SMB</h1><p>21 avril 2025. homelab, backup, smb, restic, rclone</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#galere-n-1-les-inodes-qui-bougent">Galère n°1, les inodes qui bougent</a><a href="#galere-n-2-les-fichiers-pokemon-oui-vraiment">Galère n°2, les fichiers Pokémon (oui, vraiment)</a><a href="#galere-n-3-les-dossiers-qui-gonflent-tout-rclone">Galère n°3, les dossiers qui gonflent tout (rclone)</a><a href="#recapitulatif-des-pieges-smb-backup">Récapitulatif des pièges SMB / backup</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Sauvegarder un partage réseau, sur le papier, c'est trivial, on pointe l'outil de backup sur le montage, et hop. En pratique, un montage <strong>SMB</strong> n'a aucune des garanties du stockage local. Inodes instables, noms de fichiers exotiques qui font planter le mount, dossiers énormes et 100% régénérables qui gonflent tout pour rien.</p>
 <p>Ce post est un journal de bord, pas un cours théorique, les vraies galères rencontrées en sauvegardant mon NAS SMB (monté via le CSI driver SMB) avec Restic et rclone, et comment je les ai réglées.</p>
-<h2>Galère n°1, les inodes qui bougent</h2>
+<h2 id="galere-n-1-les-inodes-qui-bougent">Galère n°1, les inodes qui bougent</h2>
 <p>Restic utilise l'<strong>inode</strong> d'un fichier pour détecter s'il a changé. Sur un système de fichiers local, l'inode est stable, même fichier, même inode, toujours.</p>
 <p>Sur un <strong>montage SMB</strong>, cette garantie n'existe pas. Le protocole ne fournit pas d'inodes stables, ils peuvent changer d'un montage à l'autre, ou entre deux accès au même fichier. Restic finit par croire que <em>tout</em> a changé à chaque run, re-scanne l'intégralité du partage, et l'incrémental ne sert plus à rien.</p>
 <p>Il suffit de dire à Restic d'ignorer l'inode.</p>
@@ -43,7 +37,7 @@
 </code></pre>
 <p><code>--ignore-inode</code> fait basculer Restic sur chemin + taille + date de modification pour détecter les changements, au lieu de l'inode. L'incrémental redevient fiable sur SMB.</p>
 <p>Le piège avec ça, rien ne casse visiblement. Le backup « marche », il est juste lent et transfère trop à chaque fois. On ne le voit qu'en regardant les stats. Sur SMB, <code>--ignore-inode</code> devrait être un réflexe, pas une option qu'on découvre après coup.</p>
-<h2>Galère n°2, les fichiers Pokémon (oui, vraiment)</h2>
+<h2 id="galere-n-2-les-fichiers-pokemon-oui-vraiment">Galère n°2, les fichiers Pokémon (oui, vraiment)</h2>
 <p>Celle-là est ma préférée. Des fichiers de jeu Pokémon dont le nom contient des caractères Unicode, les symboles de genre ♂ et ♀. Sur un montage SMB, l'encodage de ces caractères est mal géré, le mount les traduit mal, et l'accès à ces fichiers déclenche des <strong>erreurs d'I/O</strong> qui font échouer le backup entier.</p>
 <p>Un seul fichier au nom exotique, et tout le run se plante. J'ai perdu du temps à comprendre pourquoi le backup échouait « sans raison » avant de trouver le coupable, un Pikachu mal encodé.</p>
 <p>Ici, exclure ces fichiers règle le problème.</p>
@@ -51,7 +45,7 @@
 </code></pre>
 <p><code>--exclude 'Pok*'</code> saute les fichiers problématiques. Ce sont des données de jeu, pas critiques, donc les exclure est acceptable. L'alternative propre serait de corriger l'encodage du mount SMB (<code>iocharset=utf8</code>), mais exclure trois fichiers de sauvegarde de jeu prend trente secondes de moins.</p>
 <p>Caractères Unicode dans les noms de fichiers plus SMB, ça reste une source de bugs vicieux. Symboles de genre, emoji, accents exotiques, tout ça peut casser l'accès sur un partage réseau. Quand un backup échoue « sans raison », le premier suspect est un nom de fichier bizarre.</p>
-<h2>Galère n°3, les dossiers qui gonflent tout (rclone)</h2>
+<h2 id="galere-n-3-les-dossiers-qui-gonflent-tout-rclone">Galère n°3, les dossiers qui gonflent tout (rclone)</h2>
 <p>Mon autre backup, vers Google Drive via rclone, synchronise des dossiers de cours et de projets. Problème, ces dossiers contiennent des trucs qu'on ne veut <strong>jamais</strong> sauvegarder. Des <code>node_modules</code> de plusieurs Go, des dépôts <code>.git</code>, des environnements virtuels Python.</p>
 <p>Sauvegarder ça, c'est transférer des milliers de petits fichiers régénérables en une commande, et faire exploser la durée du backup et le quota du Drive pour rien.</p>
 <p>Des exclusions ciblées dans le <code>rclone sync</code> réglent ça.</p>
@@ -72,7 +66,7 @@
 <p><code>--local-encoding None</code> est lié directement à la galère n°2, ça évite que rclone ré-encode les noms de fichiers et bute sur les caractères exotiques.</p>
 <p><code>**:Zone.Identifier</code> cible les fichiers parasites de Windows, la marque « fichier téléchargé d'internet » que personne n'a jamais demandée.</p>
 <p>La vraie règle de sauvegarde est simple, on ne sauvegarde que ce qui n'est pas régénérable. Le code source, oui. Ses dépendances installables en une commande, non. Bien exclure, c'est diviser la taille et la durée du backup par dix.</p>
-<h2>Récapitulatif des pièges SMB / backup</h2>
+<h2 id="recapitulatif-des-pieges-smb-backup">Récapitulatif des pièges SMB / backup</h2>
 <table>
 <thead>
 <tr>
@@ -104,38 +98,18 @@
 </tr>
 </tbody>
 </table>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>Corriger l'encodage à la source.</strong> Monter le partage SMB avec <code>iocharset=utf8</code> pour régler les noms Unicode proprement, plutôt que d'exclure.</li>
 <li><strong>Vérifier ce qui est réellement sauvegardé.</strong> <code>restic ls latest</code> ou un dry-run rclone pour confirmer que les exclusions font bien leur travail.</li>
 <li><strong>Le montage SMB lui-même.</strong> Ces galères viennent du CSI driver SMB, voir l'article sur le montage des partages TrueNAS dans Kubernetes.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/radius-dependance-circulaire/"><p><b>À lire ensuite</b><br>21 mars 2025</p><div><h2>Dépendance circulaire entre RADIUS et 802.1X</h2><p>Retour d&#39;expérience, mettre son serveur RADIUS derrière son propre 802.1X crée un deadlock dont on ne sort pas tout seul.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

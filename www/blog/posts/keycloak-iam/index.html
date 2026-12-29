@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Keycloak, l&#39;IAM central de mon homelab — Dani Faria dos Santos</title>
   <meta name="description" content="Un seul annuaire d&#39;identités pour tout le lab, realm homelab, SSO OIDC pour Grafana, et un client freeradius qui sert de pont vers l&#39;auth réseau 802.1X.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">keycloak</span><span class="tag">sso</span><span class="tag">oidc</span><span class="tag">iam</span><span class="tag">kubernetes</span>
-      </div>
-      
-      <h1>Keycloak, l&#39;IAM central de mon homelab</h1>
-      <p class="project-subtitle">10 avril 2026</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Au début d'un homelab, chaque service a son propre login. Un mot de passe pour Grafana, un autre pour le wiki, un troisième pour Vaultwarden. Et forcément, on finit par réutiliser le même partout, ou par les noter dans un fichier texte quelque part. C'est exactement ce qu'on veut éviter dans un lab qui prétend être sérieux.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Keycloak, l&#39;IAM central de mon homelab</h1><p>10 avril 2026. homelab, keycloak, sso, oidc, iam, kubernetes</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#pourquoi-keycloak">Pourquoi Keycloak</a><a href="#le-deploiement-keycloak-postgresql">Le déploiement, Keycloak + PostgreSQL</a><a href="#le-realm-homelab-et-la-notion-de-client">Le realm <code>homelab</code> et la notion de client</a><a href="#le-sso-en-pratique-grafana">Le SSO en pratique, Grafana</a><a href="#le-client-freeradius-le-pont-vers-l-auth-reseau">Le client <code>freeradius</code>, le pont vers l'auth réseau</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Au début d'un homelab, chaque service a son propre login. Un mot de passe pour Grafana, un autre pour le wiki, un troisième pour Vaultwarden. Et forcément, on finit par réutiliser le même partout, ou par les noter dans un fichier texte quelque part. C'est exactement ce qu'on veut éviter dans un lab qui prétend être sérieux.</p>
 <p>La solution, c'est un <strong>IAM</strong> (Identity and Access Management), un annuaire d'identités unique, et tous les services qui viennent s'y authentifier. Chez moi, c'est <strong>Keycloak</strong>. Un seul compte, un seul mot de passe, et du SSO qui se propage aux applications, jusqu'à l'authentification des ports Ethernet.</p>
 <p>Dans ce post, on va voir.</p>
 <ol>
@@ -40,7 +34,7 @@
 <li>Le SSO OIDC en pratique, sur l'exemple de Grafana</li>
 <li>Le client <code>freeradius</code>, le pont vers l'auth réseau</li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Un cluster Kubernetes (ici K3s single-node)</li>
 <li>Un ingress HTTPS qui termine le TLS (ici Traefik, avec le wildcard <code>*.fariadossantos.com</code>)</li>
@@ -48,7 +42,7 @@
 <li>Des secrets scellés (SealedSecrets) pour ne pas committer les mots de passe</li>
 </ul>
 <hr>
-<h2>Pourquoi Keycloak</h2>
+<h2 id="pourquoi-keycloak">Pourquoi Keycloak</h2>
 <p>Keycloak est un serveur d'identité open source, maintenu par Red Hat. Il parle les protocoles standards, <strong>OIDC</strong> (OpenID Connect) et <strong>SAML</strong>, que la plupart des applications savent consommer. Concrètement, il joue trois rôles.</p>
 <ul>
 <li><strong>Annuaire.</strong> Il stocke les utilisateurs, leurs mots de passe (hachés), leurs rôles.</li>
@@ -57,10 +51,10 @@
 </ul>
 <p>L'alternative « légère » serait Authelia ou Authentik. J'ai choisi Keycloak parce qu'il gère nativement le grant <strong>ROPC</strong> (<code>grant_type=password</code>), dont j'ai besoin pour le pont RADIUS (on y revient plus bas), et parce que c'est la référence côté entreprise, autant apprendre l'outil qu'on retrouvera au boulot.</p>
 <hr>
-<h2>Le déploiement, Keycloak + PostgreSQL</h2>
+<h2 id="le-deploiement-keycloak-postgresql">Le déploiement, Keycloak + PostgreSQL</h2>
 <p>Keycloak a besoin d'une base de données. En prod, on ne le laisse jamais sur sa base H2 embarquée, je lui colle un <strong>PostgreSQL dédié</strong> dans le même namespace.</p>
 <p>Le Deployment Keycloak, en version condensée.</p>
-<pre><code class="language-yaml">containers:
+<pre data-t="YAML"><code class="language-yaml">containers:
   - name: keycloak
     image: quay.io/keycloak/keycloak:26.2
     args: [&quot;start&quot;]
@@ -88,7 +82,7 @@
 <li><code>KC_HEALTH_ENABLED: true</code> expose <code>/health/ready</code> et <code>/health/live</code>, mais sur un <strong>port de management séparé</strong> (9000), pas sur le 8080 applicatif.</li>
 </ul>
 <p>D'où les probes qui tapent le port 9000.</p>
-<pre><code class="language-yaml">readinessProbe:
+<pre data-t="YAML"><code class="language-yaml">readinessProbe:
   httpGet:
     path: /health/ready
     port: 9000
@@ -100,13 +94,13 @@
 </blockquote>
 <p>Les identifiants (admin et base) ne sont jamais en clair dans le YAML, ils sortent d'un SealedSecret via <code>secretKeyRef</code> (<code>ADMIN_USER</code>, <code>ADMIN_PASSWORD</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>).</p>
 <p>Côté base, un Deployment <code>postgres:16-alpine</code> tout simple, avec un PVC de 2 Gi et une probe <code>pg_isready</code>.</p>
-<pre><code class="language-yaml">livenessProbe:
+<pre data-t="YAML"><code class="language-yaml">livenessProbe:
   exec:
     command: [&quot;pg_isready&quot;, &quot;-U&quot;, &quot;keycloak&quot;]
 </code></pre>
 <p><code>strategy: Recreate</code> sur les deux Deployments, on ne veut pas deux Keycloak (ni deux Postgres) qui se battent sur le même volume <code>ReadWriteOnce</code> pendant un rollout.</p>
 <hr>
-<h2>Le realm <code>homelab</code> et la notion de client</h2>
+<h2 id="le-realm-homelab-et-la-notion-de-client">Le realm <code>homelab</code> et la notion de client</h2>
 <p>Une fois Keycloak debout, tout se passe dans un <strong>realm</strong>. Un realm, c'est un espace d'identités isolé, ses utilisateurs, ses rôles, ses clients. Le realm <code>master</code> sert uniquement à administrer Keycloak lui-même ; on n'y met <strong>jamais</strong> ses vrais utilisateurs. J'ai donc créé un realm dédié, <code>homelab</code>.</p>
 <p>Dans un realm, chaque application qui veut déléguer son auth est un <strong>client</strong>. Chez moi.</p>
 <table>
@@ -132,9 +126,9 @@
 </table>
 <p>Deux clients, deux façons très différentes de parler à Keycloak. C'est justement ce qui rend l'exemple intéressant.</p>
 <hr>
-<h2>Le SSO en pratique, Grafana</h2>
+<h2 id="le-sso-en-pratique-grafana">Le SSO en pratique, Grafana</h2>
 <p>Grafana sait consommer un fournisseur OIDC « générique ». On lui décrit où est Keycloak, et il délègue tout son login. La config vit dans des variables d'environnement du Deployment Grafana.</p>
-<pre><code class="language-yaml">- name: GF_AUTH_GENERIC_OAUTH_ENABLED
+<pre data-t="YAML"><code class="language-yaml">- name: GF_AUTH_GENERIC_OAUTH_ENABLED
   value: &quot;true&quot;
 - name: GF_AUTH_GENERIC_OAUTH_CLIENT_ID
   value: &quot;grafana&quot;
@@ -169,7 +163,7 @@ navigateur ───────────────────────
                    → session Grafana ouverte, rôle mappé
 </code></pre>
 <hr>
-<h2>Le client <code>freeradius</code>, le pont vers l'auth réseau</h2>
+<h2 id="le-client-freeradius-le-pont-vers-l-auth-reseau">Le client <code>freeradius</code>, le pont vers l'auth réseau</h2>
 <p>L'usage le plus original de mon Keycloak n'est pas web du tout, c'est <strong>l'authentification des ports Ethernet</strong> en 802.1X. Je voulais que brancher un câble demande un login/mot de passe Keycloak, comme n'importe quel service.</p>
 <p>Le problème, RADIUS ne parle pas OIDC. Il n'y a pas de navigateur, pas de redirection, juste un login et un mot de passe qui arrivent. Le seul grant OAuth qui accepte directement un couple login/mdp, c'est le <strong>ROPC</strong> (Resource Owner Password Credentials, <code>grant_type=password</code>).</p>
 <p>J'ai donc créé un client dédié <code>freeradius</code> dans le realm <code>homelab</code>, avec ce grant activé. FreeRADIUS l'appelle en POST.</p>
@@ -186,7 +180,7 @@ navigateur ───────────────────────
 </blockquote>
 <p>Résultat, le mot de passe d'un utilisateur vit <strong>à un seul endroit</strong>, Keycloak. Je le change là, et ça se répercute sur le web (Grafana) comme sur le réseau (802.1X). C'est tout l'intérêt d'un IAM central.</p>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>802.1X de bout en bout.</strong> Le montage complet EAP-TTLS/PAP vers ROPC, côté MikroTik et FreeRADIUS, est détaillé dans l'article « Sécuriser ses ports Ethernet avec 802.1X ».</li>
 <li><strong>La dépendance circulaire.</strong> Héberger l'auth réseau dans le cluster qui dépend du réseau crée un deadlock, un piège que je raconte dans son propre article.</li>
@@ -194,32 +188,12 @@ navigateur ───────────────────────
 <li><strong>Sauvegarder le realm.</strong> Un export régulier de la base PostgreSQL de Keycloak (ou un <code>kc.sh export</code>) pour ne pas reconstruire clients et rôles à la main après un incident.</li>
 <li><strong>MFA obligatoire.</strong> Forcer le TOTP pour les comptes admin du realm <code>homelab</code>, le SSO ne devrait pas reposer sur un seul facteur.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/mikrotik-segmentation/"><p><b>À lire ensuite</b><br>20 février 2026</p><div><h2>Segmenter son homelab derrière un MikroTik</h2><p>Un LAN isolé en 10.0.0.0/24, du NAT, des port forwards et un firewall qui empêche le lab de parler au réseau de la maison.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

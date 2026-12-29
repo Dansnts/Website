@@ -5,46 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Construire une golden image Debian 12 avec Packer — Dani Faria dos Santos</title>
   <meta name="description" content="Un template versionné, installé automatiquement au preseed et nettoyé pour être cloné à l&#39;infini.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">packer</span><span class="tag">proxmox</span><span class="tag">iac</span>
-      </div>
-      
-      <h1>Construire une golden image Debian 12 avec Packer</h1>
-      <p class="project-subtitle">21 mai 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Avant de cloner des VMs avec Terraform, il faut quelque chose à cloner, un <strong>template</strong>. On peut le fabriquer à la main, installer Debian, cliquer pendant vingt minutes, installer les paquets, convertir en template. Ou décrire tout ça dans un fichier et laisser Packer le construire à notre place, toujours à l'identique.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Construire une golden image Debian 12 avec Packer</h1><p>21 mai 2025. homelab, packer, proxmox, iac</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#l-idee-de-l-iso-au-template">L'idée, de l'ISO au template</a><a href="#etape-1-la-source-installer-debian-sans-y-toucher">Étape 1, la source, installer Debian sans y toucher</a><a href="#le-preseed-repondre-a-l-installeur-a-l-avance">Le preseed, répondre à l'installeur à l'avance</a><a href="#etape-2-provisionner-l-image">Étape 2, provisionner l'image</a><a href="#etape-3-le-nettoyage-le-secret-d-un-template-clonable">Étape 3, le nettoyage, le secret d'un template clonable</a><a href="#construire-l-image">Construire l'image</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Avant de cloner des VMs avec Terraform, il faut quelque chose à cloner, un <strong>template</strong>. On peut le fabriquer à la main, installer Debian, cliquer pendant vingt minutes, installer les paquets, convertir en template. Ou décrire tout ça dans un fichier et laisser Packer le construire à notre place, toujours à l'identique.</p>
 <p>C'est le principe de la <em>golden image</em>, une image de base, propre, réutilisable, versionnée dans Git. Dans ce post, on construit une image Debian 12 pour Proxmox avec Packer. On va voir.</p>
 <ol>
 <li>Installer Debian <strong>sans interaction</strong> grâce au preseed</li>
 <li>Provisionner les paquets et la config système</li>
 <li>Nettoyer l'image pour qu'elle soit clonable à l'infini</li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Un Proxmox accessible (ici <code>10.0.0.10</code>)</li>
 <li>L'ISO Debian 12 netinst uploadée dans Proxmox</li>
 <li>Packer installé localement</li>
 </ul>
 <hr>
-<h2>L'idée, de l'ISO au template</h2>
+<h2 id="l-idee-de-l-iso-au-template">L'idée, de l'ISO au template</h2>
 <pre><code>ISO Debian netinst
        │
        V
@@ -61,8 +55,8 @@ Template 9000       ──── prêt à être cloné par Terraform
 </code></pre>
 <p>Le fichier Packer principal (<code>k8s-debian.pkr.hcl</code>) est en deux morceaux, une <strong>source</strong> (comment construire la VM) et un <strong>build</strong> (quoi faire dessus une fois installée).</p>
 <hr>
-<h2>Étape 1, la source, installer Debian sans y toucher</h2>
-<pre><code class="language-hcl">source &quot;proxmox-iso&quot; &quot;debian-k8s&quot; {
+<h2 id="etape-1-la-source-installer-debian-sans-y-toucher">Étape 1, la source, installer Debian sans y toucher</h2>
+<pre data-t="Terraform"><code class="language-hcl">source &quot;proxmox-iso&quot; &quot;debian-k8s&quot; {
   proxmox_url              = var.proxmox_url
   username                 = var.proxmox_username
   password                 = var.proxmox_password
@@ -118,7 +112,7 @@ Template 9000       ──── prêt à être cloné par Terraform
 <p>En activant <code>cloud_init = true</code>, Packer attache un lecteur cloud-init au template. C'est ce qui permettra à Terraform, plus tard, d'injecter l'IP et l'utilisateur au clonage.</p>
 <p><code>ssh_username = &quot;packer&quot;</code>, une fois l'install finie, Packer se connecte en SSH pour lancer les provisioners. Ce user <code>packer</code> est créé par le preseed.</p>
 <hr>
-<h2>Le preseed, répondre à l'installeur à l'avance</h2>
+<h2 id="le-preseed-repondre-a-l-installeur-a-l-avance">Le preseed, répondre à l'installeur à l'avance</h2>
 <p>Le <code>preseed.cfg</code> répond à toutes les questions que l'installeur Debian poserait normalement. Les blocs importants.</p>
 <pre><code># Partitionnement : tout sur une partition, automatique
 d-i partman-auto/method string regular
@@ -143,9 +137,9 @@ d-i pkgsel/include string openssh-server sudo curl
 <p><code>root-login boolean false</code>, pas de compte root activé. On passe par <code>packer</code> + sudo. Bonne pratique reprise directement de l'installeur.</p>
 </blockquote>
 <hr>
-<h2>Étape 2, provisionner l'image</h2>
+<h2 id="etape-2-provisionner-l-image">Étape 2, provisionner l'image</h2>
 <p>Une fois Debian installé, le bloc <code>build</code> lance nos scripts.</p>
-<pre><code class="language-hcl">build {
+<pre data-t="Terraform"><code class="language-hcl">build {
   sources = [&quot;source.proxmox-iso.debian-k8s&quot;]
 
   provisioner &quot;shell&quot; {
@@ -181,9 +175,9 @@ EOF
 <p><code>cloud-initramfs-growroot</code>, au premier boot, la partition s'étend automatiquement à toute la taille du disque. Le template fait 20 Go ; si Terraform clone avec un disque de 80 Go, la VM utilise bien les 80 Go sans intervention.</p>
 <p>Le <code>datasource_list: [ConfigDrive, NoCloud]</code> dit à cloud-init d'aller lire la config que Proxmox lui injecte, plutôt que de chercher un datasource cloud (AWS, GCP…) qui n'existe pas ici.</p>
 <hr>
-<h2>Étape 3, le nettoyage, le secret d'un template clonable</h2>
+<h2 id="etape-3-le-nettoyage-le-secret-d-un-template-clonable">Étape 3, le nettoyage, le secret d'un template clonable</h2>
 <p>C'est l'étape que <strong>tout le monde oublie</strong>, et qui casse tout ensuite. Un template, ce n'est pas juste « une VM éteinte ». Il faut effacer toute l'identité unique de la machine, sinon toutes les VMs clonées la partageront.</p>
-<pre><code class="language-hcl">provisioner &quot;shell&quot; {
+<pre data-t="Terraform"><code class="language-hcl">provisioner &quot;shell&quot; {
   inline = [
     &quot;sudo cloud-init clean --logs&quot;,
     &quot;sudo rm -f /etc/ssh/ssh_host_*&quot;,
@@ -203,7 +197,7 @@ EOF
 <p>Règle du template, <strong>tout ce qui est unique à une machine doit être effacé.</strong> Clés SSH, machine-id, logs, état cloud-init. Ce qui reste, c'est le socle commun. C'est exactement ça, une golden image.</p>
 </blockquote>
 <hr>
-<h2>Construire l'image</h2>
+<h2 id="construire-l-image">Construire l'image</h2>
 <pre><code class="language-bash">cd packer/debian12-golden
 
 # Copier l'exemple de variables et remplir le mot de passe Proxmox
@@ -214,39 +208,19 @@ packer build -var-file=&quot;variables.pkrvars.hcl&quot; .
 </code></pre>
 <p>À la fin, la VM 9000 apparaît dans Proxmox marquée comme <strong>template</strong>. Terraform n'a plus qu'à la cloner.</p>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>Terraform derrière.</strong> La golden image n'a de sens que si quelque chose la clone. C'est le job de Terraform (<code>clone { vm_id = 9000 }</code>), sujet d'un autre article.</li>
 <li><strong>Versionner les images.</strong> Incrémenter le <code>template_description</code> ou tagguer avec une date à chaque build permet de savoir quelle image tourne sur quelle VM.</li>
 <li><strong>Un template par usage.</strong> Ici c'est une image « K8s ». On pourrait en avoir une pour Docker, une pour les VMs de test… chacune avec son <code>setup.sh</code>.</li>
 <li><strong>CI.</strong> Lancer <code>packer build</code> automatiquement quand le <code>.pkr.hcl</code> change, pour régénérer l'image à chaque mise à jour de sécurité Debian.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/cicd-github-actions/"><p><b>À lire ensuite</b><br>3 mai 2025</p><div><h2>Mettre en place une CI/CD avec GitHub Actions</h2><p>De zéro à un pipeline qui teste, build et déploie automatiquement à chaque push.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

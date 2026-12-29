@@ -5,231 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog — Dani Faria dos Santos</title>
   <meta name="description" content="Blog">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
+  <script defer src="/js/blog.js?v=1"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="blog-index-wrap">
-  <div class="cv-section-top" style="padding-top:0.5rem">
-    <div class="cv-section-top-left">
-      <h2 class="page-section-title">Blog</h2>
-      <p class="cv-section-sub">Notes techniques, retours d'expérience et explorations.</p>
-    </div>
-  </div>
+<body>
 
-  <ul class="post-list">
-    <li data-anim="up">
-      <div class="post-date">1 août 2026</div>
-      <a href="/blog/posts/cisco-acl/">Filtrer du trafic avec les ACL Cisco, sans routeur dédié</a>
-      
-      <p class="post-desc">Les bases des ACL Cisco, standard contre extended, wildcard mask, deny implicite en fin de liste, avec un exemple concret de restriction d&#39;accès SSH.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">7 juillet 2026</div>
-      <a href="/blog/posts/golang-introduction/">Introduction à Go</a>
-      
-      <p class="post-desc">Tour des bases du langage Go, des types aux goroutines, en passant par les structs et la gestion d&#39;erreurs.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">4 juillet 2026</div>
-      <a href="/blog/posts/health-checker/">Construire un service de health check en Python avec asyncio</a>
-      
-      <p class="post-desc">Un petit service qui poll une liste d&#39;URLs en parallèle, stocke les résultats en mémoire et les expose via une API FastAPI.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">20 juin 2026</div>
-      <a href="/blog/posts/loki-alloy-elk/">Centraliser ses logs avec Loki, Alloy et ELK</a>
-      
-      <p class="post-desc">Comparaison de deux stacks de logs pour un homelab, Loki + Alloy (index sur labels) et ELK (full-text), testées toutes les deux en conditions réelles.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">13 avril 2026</div>
-      <a href="/blog/posts/argocd-gitops/">GitOps avec ArgoCD</a>
-      
-      <p class="post-desc">Arrêter de faire kubectl apply à la main et laisser un contrôleur synchroniser le cluster sur le repo Git.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">10 avril 2026</div>
-      <a href="/blog/posts/keycloak-iam/">Keycloak, l&#39;IAM central de mon homelab</a>
-      
-      <p class="post-desc">Un seul annuaire d&#39;identités pour tout le lab, realm homelab, SSO OIDC pour Grafana, et un client freeradius qui sert de pont vers l&#39;auth réseau 802.1X.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">20 février 2026</div>
-      <a href="/blog/posts/mikrotik-segmentation/">Segmenter son homelab derrière un MikroTik</a>
-      
-      <p class="post-desc">Un LAN isolé en 10.0.0.0/24, du NAT, des port forwards et un firewall qui empêche le lab de parler au réseau de la maison.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">19 décembre 2025</div>
-      <a href="/blog/posts/dns-coredns-pihole/">DNS à deux niveaux avec CoreDNS et Pi-hole</a>
-      
-      <p class="post-desc">Garder Pi-hole hors du chemin critique du cluster, et pourquoi le node K3s ne doit surtout pas l&#39;utiliser comme résolveur.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">4 décembre 2025</div>
-      <a href="/blog/posts/vaultwarden/">Héberger Vaultwarden, son gestionnaire de mots de passe maison</a>
-      
-      <p class="post-desc">Un coffre-fort Bitwarden chez soi, en un seul conteneur Rust. DOMAIN, ADMIN_TOKEN en Argon2id, et un backup SQLite cohérent même à chaud.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">17 novembre 2025</div>
-      <a href="/blog/posts/cert-manager-dns01/">Certificat wildcard automatique avec cert-manager et DNS-01</a>
-      
-      <p class="post-desc">Un *.mondomaine.com signé par Let&#39;s Encrypt, renouvelé tout seul, via un challenge DNS, et le cas des services hors cluster.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">10 septembre 2025</div>
-      <a href="/blog/posts/restic-backup-zero-knowledge/">Backup zero-knowledge avec Restic</a>
-      
-      <p class="post-desc">Chiffrement côté client, déduplication, et un repo S3 où même l&#39;hébergeur ne peut rien lire. Le tout piloté par un CronJob Kubernetes.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">20 août 2025</div>
-      <a href="/blog/posts/8021x-radius-keycloak/">Sécuriser ses ports Ethernet avec 802.1X, FreeRADIUS et Keycloak</a>
-      
-      <p class="post-desc">Brancher un câble ne devrait pas suffire à entrer sur le réseau. EAP-TTLS, MAB, et une auth qui remonte jusqu&#39;à Keycloak via ROPC.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">1 août 2025</div>
-      <a href="/blog/posts/proxmox-terraform/">Provisionner ses VMs Proxmox avec Terraform</a>
-      
-      <p class="post-desc">Cloner un template, injecter la config via cloud-init, et le piège du passthrough disque que le provider ne sait pas gérer.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">24 juillet 2025</div>
-      <a href="/blog/posts/smb-csi-truenas/">Monter des partages TrueNAS SMB dans Kubernetes</a>
-      
-      <p class="post-desc">Brancher le stockage d&#39;un NAS sur ses pods via le CSI driver SMB : StorageClass, PVC statiques, et le piège de la version canary.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">9 juillet 2025</div>
-      <a href="/blog/posts/ansible-idempotent/">Configurer ses hôtes avec Ansible de façon idempotente</a>
-      
-      <p class="post-desc">Des rôles réutilisables, du netplan qui remplace cloud-init, et pourquoi rejouer un playbook dix fois ne casse rien.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">1 juin 2025</div>
-      <a href="/blog/posts/k3s-single-node/">Monter un cluster K3s single-node</a>
-      
-      <p class="post-desc">Pourquoi K3s plutôt que Kubernetes complet, le Traefik intégré, et la chaîne Packer → Terraform → Ansible qui mène au cluster.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">21 mai 2025</div>
-      <a href="/blog/posts/packer-golden-image/">Construire une golden image Debian 12 avec Packer</a>
-      
-      <p class="post-desc">Un template versionné, installé automatiquement au preseed et nettoyé pour être cloné à l&#39;infini.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">3 mai 2025</div>
-      <a href="/blog/posts/cicd-github-actions/">Mettre en place une CI/CD avec GitHub Actions</a>
-      
-      <p class="post-desc">De zéro à un pipeline qui teste, build et déploie automatiquement à chaque push.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">2 mai 2025</div>
-      <a href="/blog/posts/metallb-loadbalancer/">LoadBalancer bare-metal avec MetalLB</a>
-      
-      <p class="post-desc">Donner de vraies IP à ses services Kubernetes sur du matériel maison, et exposer autre chose que du HTTP.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">21 avril 2025</div>
-      <a href="/blog/posts/backup-smb-galeres/">Problèmes de backup sur montage SMB</a>
-      
-      <p class="post-desc">Inodes qui changent, caractères spéciaux dans les noms de fichiers, node_modules trop profonds, les problèmes rencontrés en sauvegardant un montage SMB, et comment les résoudre.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">21 mars 2025</div>
-      <a href="/blog/posts/radius-dependance-circulaire/">Dépendance circulaire entre RADIUS et 802.1X</a>
-      
-      <p class="post-desc">Retour d&#39;expérience, mettre son serveur RADIUS derrière son propre 802.1X crée un deadlock dont on ne sort pas tout seul.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">8 janvier 2025</div>
-      <a href="/blog/posts/sqlite-backup-wal-safe/">Sauvegarder une base SQLite live proprement</a>
-      
-      <p class="post-desc">Copier un fichier .sqlite3 pendant que l&#39;app écrit dedans, c&#39;est risquer une base corrompue. La solution : un initContainer et sqlite3 .backup.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">4 décembre 2024</div>
-      <a href="/blog/posts/prometheus-grafana/">Monitoring maison avec Prometheus, Grafana et node_exporter</a>
-      
-      <p class="post-desc">Du scrape au dashboard. Deux node_exporter (hôtes en Ansible, pods en DaemonSet), un Prometheus qui agrège tout, et Grafana branché en SSO Keycloak.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">6 octobre 2024</div>
-      <a href="/blog/posts/sealed-secrets/">Chiffrer ses secrets Kubernetes avec Sealed Secrets</a>
-      
-      <p class="post-desc">Chiffrer ses secrets K8s en RSA-4096 pour les versionner dans Git, et le point critique que tout le monde oublie, sauvegarder la master key.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">10 septembre 2024</div>
-      <a href="/blog/posts/wireguard-wg-easy/">WireGuard self-hosted avec wg-easy</a>
-      
-      <p class="post-desc">Un VPN pour rentrer chez soi de n&#39;importe où : port forward en cascade, modules kernel, et la migration douloureuse v14 → v15.</p>
-      
-    </li>
-    <li data-anim="up">
-      <div class="post-date">2 août 2024</div>
-      <a href="/blog/posts/securitycontext-pieges/">Pièges des securityContext Kubernetes</a>
-      
-      <p class="post-desc">Durcir ses pods, c&#39;est bien, jusqu&#39;à ce qu&#39;un drop ALL fasse planter Postgres sans un message d&#39;erreur clair. Guide des pièges vécus.</p>
-      
-    </li>
-  </ul>
-</div>
+<main class="bl">
+<header class="haut f"><div class="in"><nav aria-label="Navigation du blog"><a href="/">Dani Faria dos Santos</a><a href="/#projects" data-i18n="nav-projects">Projets</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<div class="mot"><h1>Blog</h1><p>Notes techniques, retours d'expérience et explorations.</p></div>
+<svg class="fen" viewBox="0 0 640 470" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<rect x="236" y="20" width="380" height="260" fill="var(--papier)" stroke="var(--encre)" stroke-width="8"></rect><path d="M236 62H616" stroke="var(--encre)" stroke-width="8"></path><path d="M262 244L316 176L362 206L424 118L478 168L530 100L590 146V256H262Z" fill="var(--accent)"></path>
+<rect x="128" y="104" width="380" height="270" fill="var(--accent)" stroke="var(--encre)" stroke-width="8"></rect><path d="M128 146H508" stroke="var(--encre)" stroke-width="8"></path><g fill="none" stroke="var(--papier)" stroke-width="13"><path d="M388 236V214A34 34 0 0 1 456 214V236"></path></g><rect x="368" y="232" width="108" height="84" fill="var(--papier)"></rect>
+<rect x="24" y="190" width="400" height="300" fill="var(--encre)" stroke="var(--encre)" stroke-width="12"></rect><rect x="30" y="196" width="388" height="40" fill="var(--papier)"></rect><text x="42" y="221" fill="var(--encre)" font-family="JetBrains Mono,monospace" font-weight="700" font-size="21">dani@homelab: ~/blog</text>
+<g fill="none" stroke-width="15"><path d="M56 270L78 288L56 306M56 344L78 362L56 380M56 418L78 436L56 454" stroke="var(--papier)"></path><path d="M104 288H330M104 362H262M286 362H372" stroke="var(--fond)"></path></g><rect class="curseur" x="104" y="418" width="24" height="38" fill="var(--papier)"></rect></svg>
+</div></header>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/cisco-acl/"><p><b>Dernier article</b><br>1 août 2026, réseau</p>
+<div><h2>Filtrer du trafic avec les ACL Cisco, sans routeur dédié</h2><p>Les bases des ACL Cisco, standard contre extended, wildcard mask, deny implicite en fin de liste, avec un exemple concret de restriction d&#39;accès SSH.</p></div></a></div></section>
+<section class="bande p"><div class="in">
+<div class="filtres"><label for="cherche"><input id="cherche" type="search" placeholder="Chercher un article" aria-label="Chercher un article"></label></div>
+<div class="filtres" id="sujets" role="group" aria-label="Filtrer par sujet"></div>
+<p id="compte" aria-live="polite">26 articles</p>
+<div id="articles">
+<div class="annee"><b class="n">2026</b><ul>
+<li data-sujet="Réseau"><a href="/blog/posts/cisco-acl/"><h3>Filtrer du trafic avec les ACL Cisco, sans routeur dédié</h3><span>1 août</span><p>Les bases des ACL Cisco, standard contre extended, wildcard mask, deny implicite en fin de liste, avec un exemple concret de restriction d&#39;accès SSH.</p><b>Réseau</b></a></li>
+<li data-sujet="Code"><a href="/blog/posts/golang-introduction/"><h3>Introduction à Go</h3><span>7 juillet</span><p>Tour des bases du langage Go, des types aux goroutines, en passant par les structs et la gestion d&#39;erreurs.</p><b>Code</b></a></li>
+<li data-sujet="Code"><a href="/blog/posts/health-checker/"><h3>Construire un service de health check en Python avec asyncio</h3><span>4 juillet</span><p>Un petit service qui poll une liste d&#39;URLs en parallèle, stocke les résultats en mémoire et les expose via une API FastAPI.</p><b>Code</b></a></li>
+<li data-sujet="Observabilité"><a href="/blog/posts/loki-alloy-elk/"><h3>Centraliser ses logs avec Loki, Alloy et ELK</h3><span>20 juin</span><p>Comparaison de deux stacks de logs pour un homelab, Loki + Alloy (index sur labels) et ELK (full-text), testées toutes les deux en conditions réelles.</p><b>Observabilité</b></a></li>
+<li data-sujet="Kubernetes"><a href="/blog/posts/argocd-gitops/"><h3>GitOps avec ArgoCD</h3><span>13 avril</span><p>Arrêter de faire kubectl apply à la main et laisser un contrôleur synchroniser le cluster sur le repo Git.</p><b>Kubernetes</b></a></li>
+<li data-sujet="Sécurité"><a href="/blog/posts/keycloak-iam/"><h3>Keycloak, l&#39;IAM central de mon homelab</h3><span>10 avril</span><p>Un seul annuaire d&#39;identités pour tout le lab, realm homelab, SSO OIDC pour Grafana, et un client freeradius qui sert de pont vers l&#39;auth réseau 802.1X.</p><b>Sécurité</b></a></li>
+<li data-sujet="Réseau"><a href="/blog/posts/mikrotik-segmentation/"><h3>Segmenter son homelab derrière un MikroTik</h3><span>20 février</span><p>Un LAN isolé en 10.0.0.0/24, du NAT, des port forwards et un firewall qui empêche le lab de parler au réseau de la maison.</p><b>Réseau</b></a></li>
+</ul></div>
+<div class="annee"><b class="n">2025</b><ul>
+<li data-sujet="Réseau"><a href="/blog/posts/dns-coredns-pihole/"><h3>DNS à deux niveaux avec CoreDNS et Pi-hole</h3><span>19 décembre</span><p>Garder Pi-hole hors du chemin critique du cluster, et pourquoi le node K3s ne doit surtout pas l&#39;utiliser comme résolveur.</p><b>Réseau</b></a></li>
+<li data-sujet="Sécurité"><a href="/blog/posts/vaultwarden/"><h3>Héberger Vaultwarden, son gestionnaire de mots de passe maison</h3><span>4 décembre</span><p>Un coffre-fort Bitwarden chez soi, en un seul conteneur Rust. DOMAIN, ADMIN_TOKEN en Argon2id, et un backup SQLite cohérent même à chaud.</p><b>Sécurité</b></a></li>
+<li data-sujet="Kubernetes"><a href="/blog/posts/cert-manager-dns01/"><h3>Certificat wildcard automatique avec cert-manager et DNS-01</h3><span>17 novembre</span><p>Un *.mondomaine.com signé par Let&#39;s Encrypt, renouvelé tout seul, via un challenge DNS, et le cas des services hors cluster.</p><b>Kubernetes</b></a></li>
+<li data-sujet="Sauvegarde"><a href="/blog/posts/restic-backup-zero-knowledge/"><h3>Backup zero-knowledge avec Restic</h3><span>10 septembre</span><p>Chiffrement côté client, déduplication, et un repo S3 où même l&#39;hébergeur ne peut rien lire. Le tout piloté par un CronJob Kubernetes.</p><b>Sauvegarde</b></a></li>
+<li data-sujet="Réseau"><a href="/blog/posts/8021x-radius-keycloak/"><h3>Sécuriser ses ports Ethernet avec 802.1X, FreeRADIUS et Keycloak</h3><span>20 août</span><p>Brancher un câble ne devrait pas suffire à entrer sur le réseau. EAP-TTLS, MAB, et une auth qui remonte jusqu&#39;à Keycloak via ROPC.</p><b>Réseau</b></a></li>
+<li data-sujet="Automatisation"><a href="/blog/posts/proxmox-terraform/"><h3>Provisionner ses VMs Proxmox avec Terraform</h3><span>1 août</span><p>Cloner un template, injecter la config via cloud-init, et le piège du passthrough disque que le provider ne sait pas gérer.</p><b>Automatisation</b></a></li>
+<li data-sujet="Kubernetes"><a href="/blog/posts/smb-csi-truenas/"><h3>Monter des partages TrueNAS SMB dans Kubernetes</h3><span>24 juillet</span><p>Brancher le stockage d&#39;un NAS sur ses pods via le CSI driver SMB : StorageClass, PVC statiques, et le piège de la version canary.</p><b>Kubernetes</b></a></li>
+<li data-sujet="Automatisation"><a href="/blog/posts/ansible-idempotent/"><h3>Configurer ses hôtes avec Ansible de façon idempotente</h3><span>9 juillet</span><p>Des rôles réutilisables, du netplan qui remplace cloud-init, et pourquoi rejouer un playbook dix fois ne casse rien.</p><b>Automatisation</b></a></li>
+<li data-sujet="Kubernetes"><a href="/blog/posts/k3s-single-node/"><h3>Monter un cluster K3s single-node</h3><span>1 juin</span><p>Pourquoi K3s plutôt que Kubernetes complet, le Traefik intégré, et la chaîne Packer → Terraform → Ansible qui mène au cluster.</p><b>Kubernetes</b></a></li>
+<li data-sujet="Automatisation"><a href="/blog/posts/packer-golden-image/"><h3>Construire une golden image Debian 12 avec Packer</h3><span>21 mai</span><p>Un template versionné, installé automatiquement au preseed et nettoyé pour être cloné à l&#39;infini.</p><b>Automatisation</b></a></li>
+<li data-sujet="Automatisation"><a href="/blog/posts/cicd-github-actions/"><h3>Mettre en place une CI/CD avec GitHub Actions</h3><span>3 mai</span><p>De zéro à un pipeline qui teste, build et déploie automatiquement à chaque push.</p><b>Automatisation</b></a></li>
+<li data-sujet="Kubernetes"><a href="/blog/posts/metallb-loadbalancer/"><h3>LoadBalancer bare-metal avec MetalLB</h3><span>2 mai</span><p>Donner de vraies IP à ses services Kubernetes sur du matériel maison, et exposer autre chose que du HTTP.</p><b>Kubernetes</b></a></li>
+<li data-sujet="Sauvegarde"><a href="/blog/posts/backup-smb-galeres/"><h3>Problèmes de backup sur montage SMB</h3><span>21 avril</span><p>Inodes qui changent, caractères spéciaux dans les noms de fichiers, node_modules trop profonds, les problèmes rencontrés en sauvegardant un montage SMB, et comment les résoudre.</p><b>Sauvegarde</b></a></li>
+<li data-sujet="Réseau"><a href="/blog/posts/radius-dependance-circulaire/"><h3>Dépendance circulaire entre RADIUS et 802.1X</h3><span>21 mars</span><p>Retour d&#39;expérience, mettre son serveur RADIUS derrière son propre 802.1X crée un deadlock dont on ne sort pas tout seul.</p><b>Réseau</b></a></li>
+<li data-sujet="Sauvegarde"><a href="/blog/posts/sqlite-backup-wal-safe/"><h3>Sauvegarder une base SQLite live proprement</h3><span>8 janvier</span><p>Copier un fichier .sqlite3 pendant que l&#39;app écrit dedans, c&#39;est risquer une base corrompue. La solution : un initContainer et sqlite3 .backup.</p><b>Sauvegarde</b></a></li>
+</ul></div>
+<div class="annee"><b class="n">2024</b><ul>
+<li data-sujet="Observabilité"><a href="/blog/posts/prometheus-grafana/"><h3>Monitoring maison avec Prometheus, Grafana et node_exporter</h3><span>4 décembre</span><p>Du scrape au dashboard. Deux node_exporter (hôtes en Ansible, pods en DaemonSet), un Prometheus qui agrège tout, et Grafana branché en SSO Keycloak.</p><b>Observabilité</b></a></li>
+<li data-sujet="Kubernetes"><a href="/blog/posts/sealed-secrets/"><h3>Chiffrer ses secrets Kubernetes avec Sealed Secrets</h3><span>6 octobre</span><p>Chiffrer ses secrets K8s en RSA-4096 pour les versionner dans Git, et le point critique que tout le monde oublie, sauvegarder la master key.</p><b>Kubernetes</b></a></li>
+<li data-sujet="Réseau"><a href="/blog/posts/wireguard-wg-easy/"><h3>WireGuard self-hosted avec wg-easy</h3><span>10 septembre</span><p>Un VPN pour rentrer chez soi de n&#39;importe où : port forward en cascade, modules kernel, et la migration douloureuse v14 → v15.</p><b>Réseau</b></a></li>
+<li data-sujet="Kubernetes"><a href="/blog/posts/securitycontext-pieges/"><h3>Pièges des securityContext Kubernetes</h3><span>2 août</span><p>Durcir ses pods, c&#39;est bien, jusqu&#39;à ce qu&#39;un drop ALL fasse planter Postgres sans un message d&#39;erreur clair. Guide des pièges vécus.</p><b>Kubernetes</b></a></li>
+</ul></div>
+</div></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

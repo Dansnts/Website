@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sauvegarder une base SQLite live proprement — Dani Faria dos Santos</title>
   <meta name="description" content="Copier un fichier .sqlite3 pendant que l&#39;app écrit dedans, c&#39;est risquer une base corrompue. La solution : un initContainer et sqlite3 .backup.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">backup</span><span class="tag">sqlite</span><span class="tag">kubernetes</span>
-      </div>
-      
-      <h1>Sauvegarder une base SQLite live proprement</h1>
-      <p class="project-subtitle">8 janvier 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Voici une erreur qu'on fait tous une fois, sauvegarder un fichier de base de données SQLite en le copiant bêtement (<code>cp</code>, <code>rsync</code>, ou en l'incluant dans un backup Restic) pendant que l'application écrit dedans. Le résultat peut être une base <strong>corrompue</strong>, inutilisable au moment précis où on en a le plus besoin.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Sauvegarder une base SQLite live proprement</h1><p>8 janvier 2025. homelab, backup, sqlite, kubernetes</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#pourquoi-un-cp-peut-corrompre-la-base">Pourquoi un <code>cp</code> peut corrompre la base</a><a href="#sqlite3-backup-la-solution"><code>sqlite3 .backup</code>, la solution</a><a href="#initcontainer-emptydir-partage-le-pattern">initContainer + emptyDir partagé, le pattern</a><a href="#le-flux-complet">Le flux complet</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Voici une erreur qu'on fait tous une fois, sauvegarder un fichier de base de données SQLite en le copiant bêtement (<code>cp</code>, <code>rsync</code>, ou en l'incluant dans un backup Restic) pendant que l'application écrit dedans. Le résultat peut être une base <strong>corrompue</strong>, inutilisable au moment précis où on en a le plus besoin.</p>
 <p>Le problème et sa solution sont subtils. Dans ce post, on sauvegarde proprement la base SQLite de Vaultwarden depuis un CronJob Kubernetes.</p>
 <ol>
 <li>Pourquoi copier un <code>.sqlite3</code> live est dangereux</li>
@@ -38,13 +32,13 @@
 <li>Le pattern initContainer + volume partagé</li>
 <li>L'enchaînement avec le backup principal</li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Une app avec une base SQLite (ici Vaultwarden)</li>
 <li>Un CronJob de backup (ici Restic)</li>
 <li>Des bases sur les initContainers K8s</li>
 </ul>
-<h2>Pourquoi un <code>cp</code> peut corrompre la base</h2>
+<h2 id="pourquoi-un-cp-peut-corrompre-la-base">Pourquoi un <code>cp</code> peut corrompre la base</h2>
 <p>SQLite en mode WAL (<em>Write-Ahead Logging</em>) répartit son état sur plusieurs fichiers.</p>
 <pre><code>db.sqlite3       ← le fichier principal
 db.sqlite3-wal   ← les écritures récentes, pas encore fusionnées
@@ -63,7 +57,7 @@ db.sqlite3-shm   ← la mémoire partagée d'index du WAL
                      V
         copie incohérente → base potentiellement corrompue
 </code></pre>
-<h2><code>sqlite3 .backup</code>, la solution</h2>
+<h2 id="sqlite3-backup-la-solution"><code>sqlite3 .backup</code>, la solution</h2>
 <p>SQLite fournit une commande faite exactement pour ça.</p>
 <pre><code class="language-bash">sqlite3 /chemin/db.sqlite3 &quot;.backup '/chemin/dump/db.sqlite3'&quot;
 </code></pre>
@@ -74,9 +68,9 @@ db.sqlite3-shm   ← la mémoire partagée d'index du WAL
 <li>Le fichier de sortie est une base propre, unique, restaurable telle quelle.</li>
 </ul>
 <p>C'est la différence entre « copier des octets » et « demander à SQLite un backup cohérent ». Le premier est dangereux, le second est sûr, et ça ne coûte qu'une commande.</p>
-<h2>initContainer + emptyDir partagé, le pattern</h2>
+<h2 id="initcontainer-emptydir-partage-le-pattern">initContainer + emptyDir partagé, le pattern</h2>
 <p>Comment intégrer ce dump dans un CronJob Restic ? Avec un <strong>initContainer</strong> qui fait le dump <em>avant</em> que le conteneur principal ne sauvegarde. Les deux communiquent via un volume <code>emptyDir</code> partagé.</p>
-<pre><code class="language-yaml">spec:
+<pre data-t="YAML"><code class="language-yaml">spec:
   initContainers:
     - name: sqlite-dump
       image: alpine:3.21
@@ -114,7 +108,7 @@ db.sqlite3-shm   ← la mémoire partagée d'index du WAL
 <p>Monté en <code>readOnly: true</code>, <code>vaultwarden-data</code> laisse l'initContainer lire la base de production sans jamais risquer de la modifier. <code>.backup</code> n'a besoin que de lire.</p>
 <p><code>emptyDir: {}</code> fournit un volume temporaire qui vit le temps du pod. L'initContainer y écrit le dump, le conteneur Restic l'y lit, puis il disparaît à la fin du job, le dump n'était qu'un intermédiaire.</p>
 <p>Sur l'initContainer, <code>drop: [&quot;ALL&quot;]</code> passe sans souci, c'est un simple <code>sqlite3</code> dans une Alpine, aucun besoin de privilège, donc durcissement complet possible (contrairement à d'autres images, cf. l'article sur les securityContext).</p>
-<h2>Le flux complet</h2>
+<h2 id="le-flux-complet">Le flux complet</h2>
 <pre><code>[initContainer sqlite-dump]
    lit  /mnt/vaultwarden/db.sqlite3 (RO)
    sqlite3 .backup → écrit /mnt/dump/db.sqlite3 (cohérent)
@@ -127,39 +121,19 @@ db.sqlite3-shm   ← la mémoire partagée d'index du WAL
 </code></pre>
 <p>Le dump WAL-safe se retrouve inclus dans le snapshot Restic, aux côtés des autres données. On restaure la base Vaultwarden comme n'importe quel fichier, avec la certitude qu'elle est cohérente.</p>
 <p>Ce pattern se généralise à toute base « fichier » live (SQLite, mais aussi les dumps <code>pg_dump</code>/<code>mysqldump</code> pour Postgres/MySQL) doit être exportée proprement <em>avant</em> le backup, jamais copiée à chaud. L'initContainer est l'endroit idéal pour ce pré-traitement.</p>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>Postgres / MySQL.</strong> Même logique avec <code>pg_dump</code> ou <code>mysqldump</code> dans l'initContainer, pour un dump cohérent d'une vraie base serveur.</li>
 <li><strong>Vérifier le dump.</strong> Ajouter un <code>PRAGMA integrity_check</code> après le <code>.backup</code> pour valider le fichier avant de le sauvegarder.</li>
 <li><strong>Le backup principal.</strong> Ce dump n'est qu'une brique du CronJob Restic, voir l'article sur le backup zero-knowledge pour la partie chiffrement/rétention.</li>
 <li><strong>Hooks applicatifs.</strong> Certaines apps offrent un endpoint de backup natif, à préférer quand il existe.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/prometheus-grafana/"><p><b>À lire ensuite</b><br>4 décembre 2024</p><div><h2>Monitoring maison avec Prometheus, Grafana et node_exporter</h2><p>Du scrape au dashboard. Deux node_exporter (hôtes en Ansible, pods en DaemonSet), un Prometheus qui agrège tout, et Grafana branché en SSO Keycloak.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

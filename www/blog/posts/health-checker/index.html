@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Construire un service de health check en Python avec asyncio — Dani Faria dos Santos</title>
   <meta name="description" content="Un petit service qui poll une liste d&#39;URLs en parallèle, stocke les résultats en mémoire et les expose via une API FastAPI.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">python</span><span class="tag">asyncio</span><span class="tag">fastapi</span><span class="tag">docker</span>
-      </div>
-      
-      <h1>Construire un service de health check en Python avec asyncio</h1>
-      <p class="project-subtitle">4 juillet 2026</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Un <em>health check</em> est un service qui surveille en continu si une liste d'URLs répond correctement. Son objectif est de savoir qu'un service est tombé avant que les utilisateurs ne s'en chargent à notre place.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Construire un service de health check en Python avec asyncio</h1><p>4 juillet 2026. python, asyncio, fastapi, docker</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#l-architecture-en-un-coup-d-il">L'architecture en un coup d'œil</a><a href="#etape-1-charger-la-configuration">Étape 1, charger la configuration</a><a href="#etape-2-le-store-en-memoire">Étape 2, le store en mémoire</a><a href="#etape-3-le-worker-async">Étape 3, le worker async</a><a href="#etape-4-l-api-et-le-cycle-de-vie">Étape 4, l'API et le cycle de vie</a><a href="#le-flux-complet">Le flux complet</a><a href="#le-dockerfile">Le Dockerfile</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Un <em>health check</em> est un service qui surveille en continu si une liste d'URLs répond correctement. Son objectif est de savoir qu'un service est tombé avant que les utilisateurs ne s'en chargent à notre place.</p>
 <p>On construit un petit service en Python. Il fait quatre choses.</p>
 <ol>
 <li>Poll une liste d'URLs configurables à intervalle régulier</li>
@@ -39,7 +33,7 @@
 <li>Les expose via une API HTTP <code>/status</code></li>
 </ol>
 <p>Le tout packagé dans un container Docker durci, prêt à tourner.</p>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Python 3.13</li>
 <li>Des bases en <code>async</code>/<code>await</code></li>
@@ -47,7 +41,7 @@
 <li>De quoi éditer un fichier YAML</li>
 </ul>
 <hr>
-<h2>L'architecture en un coup d'œil</h2>
+<h2 id="l-architecture-en-un-coup-d-il">L'architecture en un coup d'œil</h2>
 <p>Avant de coder, il faut séparer les responsabilités. Quatre modules, chacun avec un seul rôle.</p>
 <pre><code>python/
 └── app/
@@ -58,9 +52,9 @@
 </code></pre>
 <p>Le <strong>worker</strong> écrit dans le <strong>store</strong>, l'<strong>API</strong> s'y contente de lire. Les deux modules ne communiquent jamais directement entre eux, seule la donnée stockée les relie, ce qui permet de tester chacun séparément.</p>
 <hr>
-<h2>Étape 1, charger la configuration</h2>
+<h2 id="etape-1-charger-la-configuration">Étape 1, charger la configuration</h2>
 <p>On veut pouvoir éditer la liste des URLs sans retoucher au code. Un simple YAML fait l'affaire.</p>
-<pre><code class="language-yaml">urls:
+<pre data-t="YAML"><code class="language-yaml">urls:
   - https://httpbin.org/status/200
   - https://httpbin.org/status/503
   - https://jsonplaceholder.typicode.com/posts/1
@@ -69,7 +63,7 @@ pollInterval: 60   # secondes entre chaque poll
 timeout: 10        # secondes avant de marquer TIMEOUT
 </code></pre>
 <p>Le loader correspondant reste minimal.</p>
-<pre><code class="language-python">class Config:
+<pre data-t="Python"><code class="language-python">class Config:
     def __init__(self, path: str = &quot;config.yaml&quot;):
         with open(path) as stream:
             try:
@@ -83,7 +77,7 @@ timeout: 10        # secondes avant de marquer TIMEOUT
 </code></pre>
 <p>Deux points méritent une explication. Si le fichier est vide, <code>yaml.safe_load(stream)</code> renvoie <code>None</code>, d'où le <code>or {}</code> qui évite un crash sur le <code>.get()</code> qui suit.</p>
 <p><code>_validate_urls</code> ne fait pas confiance au YAML. On filtre tout ce qui n'est pas une URL http(s) valide, et on log un warning plutôt que de planter.</p>
-<pre><code class="language-python">@staticmethod
+<pre data-t="Python"><code class="language-python">@staticmethod
 def _validate_urls(urls: list) -&gt; list[str]:
     valid = []
     for url in urls:
@@ -101,9 +95,9 @@ def _validate_urls(urls: list) -&gt; list[str]:
 <p>Valider la config au démarrage, c'est le meilleur endroit pour échouer. Mieux vaut un crash clair au lancement qu'une URL bancale qui pollue les logs à chaque cycle.</p>
 </blockquote>
 <hr>
-<h2>Étape 2, le store en mémoire</h2>
+<h2 id="etape-2-le-store-en-memoire">Étape 2, le store en mémoire</h2>
 <p>Pas de base de données ici, on reste simple. Un <code>dict</code> d'URLs vers une <code>deque</code> bornée.</p>
-<pre><code class="language-python">from collections import deque
+<pre data-t="Python"><code class="language-python">from collections import deque
 
 store: dict[str, deque] = {}
 
@@ -129,9 +123,9 @@ def get_result() -&gt; dict:
 <p>Trade-off assumé, tout est perdu au redémarrage, et ça ne scale pas sur plusieurs instances. Pour de la prod, on brancherait une TimeSeries DB (InfluxDB) et un dashboard Grafana, mais pour un service qui tient dans un seul fichier, ce serait disproportionné.</p>
 </blockquote>
 <hr>
-<h2>Étape 3, le worker async</h2>
+<h2 id="etape-3-le-worker-async">Étape 3, le worker async</h2>
 <p>C'est le cœur du service. On veut poll toutes les URLs <strong>en parallèle</strong>, sinon une URL qui timeout à 10s ralentirait toutes les autres.</p>
-<pre><code class="language-python">async def check_urls(client: httpx.AsyncClient, config: Config, url: str):
+<pre data-t="Python"><code class="language-python">async def check_urls(client: httpx.AsyncClient, config: Config, url: str):
     current_time = datetime.now(timezone.utc).isoformat()
     start = time.perf_counter()
 
@@ -153,7 +147,7 @@ def get_result() -&gt; dict:
 <p><code>client.stream(&quot;GET&quot;, ...)</code> ne télécharge pas le body. On ouvre le stream, on lit le status code, on ferme. Pour un health check, seul le code HTTP compte, rapatrier 2 Mo de HTML pour vérifier un <code>200</code>, non merci.</p>
 <p><code>time.perf_counter()</code> est l'horloge monotone, faite pour mesurer des durées. On ne la mélange pas avec <code>datetime.now()</code> (qui elle sert au timestamp affiché).</p>
 <p>Et la boucle qui orchestre tout ça.</p>
-<pre><code class="language-python">async def poll_urls(config: Config):
+<pre data-t="Python"><code class="language-python">async def poll_urls(config: Config):
     async with httpx.AsyncClient() as client:
         while True:
             cycle_start = asyncio.get_event_loop().time()
@@ -167,14 +161,14 @@ def get_result() -&gt; dict:
 <p><code>asyncio.gather(...)</code> lance tous les checks d'un coup et attend qu'ils finissent tous. C'est là que la parallélisation opère.</p>
 <p><code>httpx.AsyncClient()</code> partagé, un seul client pour tous les checks. Il réutilise le pool de connexions au lieu d'en ouvrir une nouvelle à chaque appel.</p>
 <p>Le calcul du sleep mérite qu'on s'y arrête.</p>
-<pre><code class="language-python">elapsed = ... - cycle_start
+<pre data-t="Python"><code class="language-python">elapsed = ... - cycle_start
 await asyncio.sleep(max(0, config.polling_interval - elapsed))
 </code></pre>
 <p>Un <code>sleep(60)</code> bête et méchant donnerait un intervalle réel de <code>60s + temps de polling</code>, et ça <strong>dériverait</strong> dans le temps, cycle après cycle. En retranchant le temps déjà passé, on garde un intervalle effectif proche des 60s demandées. Le <code>max(0, ...)</code> couvre le cas où un cycle prend plus longtemps que l'intervalle lui-même. Sans lui, <code>sleep</code> recevrait un nombre négatif et <code>asyncio</code> ne serait pas content.</p>
 <hr>
-<h2>Étape 4, l'API et le cycle de vie</h2>
+<h2 id="etape-4-l-api-et-le-cycle-de-vie">Étape 4, l'API et le cycle de vie</h2>
 <p>FastAPI expose le store, et surtout démarre le worker en tâche de fond via le <code>lifespan</code>.</p>
-<pre><code class="language-python">@asynccontextmanager
+<pre data-t="Python"><code class="language-python">@asynccontextmanager
 async def lifespan(app: FastAPI):
     config_path = os.getenv(&quot;CONFIG_PATH&quot;, &quot;config.yaml&quot;)
     config = Config(path=config_path)
@@ -199,7 +193,7 @@ async def get_status():
 <p>Le <code>lifespan</code> est le bon endroit pour lancer un worker. La tâche démarre <strong>avec</strong> l'app, dans la même boucle asyncio, et un seul container suffit. Pas de process séparé à gérer, pas de supervisord.</p>
 <p>Si le worker crash sans qu'on l'ait annulé, le <code>add_done_callback</code> log l'erreur au lieu de la laisser disparaître silencieusement dans le néant d'une tâche asyncio morte.</p>
 <p>Un appel <code>GET /status</code> renvoie.</p>
-<pre><code class="language-json">{
+<pre data-t="JSON"><code class="language-json">{
   &quot;https://example.com&quot;: [
     {
       &quot;timestamp&quot;: &quot;2026-06-09T10:00:00.000000+00:00&quot;,
@@ -210,7 +204,7 @@ async def get_status():
 }
 </code></pre>
 <hr>
-<h2>Le flux complet</h2>
+<h2 id="le-flux-complet">Le flux complet</h2>
 <pre><code>config.yaml
      │
      V
@@ -226,9 +220,9 @@ async def get_status():
  (boucle)      [GET /status]  ----- lit le store et le renvoie en JSON
 </code></pre>
 <hr>
-<h2>Le Dockerfile</h2>
+<h2 id="le-dockerfile">Le Dockerfile</h2>
 <p>On veut une image petite et sécurisée. Multi-stage pour ne pas embarquer les outils de build, et un user non-root.</p>
-<pre><code class="language-dockerfile"># Stage 1 : install deps
+<pre data-t="Dockerfile"><code class="language-dockerfile"># Stage 1 : install deps
 FROM python:3.13-slim AS builder
 WORKDIR /app
 COPY requirements.txt .
@@ -247,7 +241,7 @@ EXPOSE 8080
 CMD [&quot;python&quot;, &quot;api.py&quot;]
 </code></pre>
 <p>Et le <code>docker-compose.yml</code> qui le durcit encore.</p>
-<pre><code class="language-yaml">services:
+<pre data-t="YAML"><code class="language-yaml">services:
   health-checker:
     build: .
     ports:
@@ -265,7 +259,7 @@ CMD [&quot;python&quot;, &quot;api.py&quot;]
 </code></pre>
 <p>Monter <code>config.yaml</code> en volume read-only permet d'éditer la liste des URLs <strong>sans rebuild l'image</strong>. Et <code>read_only</code>, <code>cap_drop: ALL</code>, <code>no-new-privileges</code> réduisent la surface d'attaque au minimum. Le container ne peut rien écrire, sauf dans le <code>/tmp</code> en tmpfs. Même compromis, il n'a nulle part où poser quoi que ce soit.</p>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>Persistance.</strong> Brancher une TimeSeries DB (InfluxDB, Prometheus) pour garder l'historique au-delà du redémarrage et le visualiser dans Grafana.</li>
 <li><strong>Auth sur <code>/status</code>.</strong> Acceptable en interne, mais en prod on protégerait l'endpoint avec une API key ou un token JWT.</li>
@@ -273,32 +267,12 @@ CMD [&quot;python&quot;, &quot;api.py&quot;]
 <li><strong>Alerting.</strong> Déclencher une notification (Slack, mail) quand une URL enchaîne plusieurs échecs.</li>
 </ul>
 <p><em>Pour l'instant il tourne dans mon cluster et me dit quand quelque chose est mort avant que je m'en aperçoive tout seul. C'est déjà tout ce que je lui demandais.</em></p>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/loki-alloy-elk/"><p><b>À lire ensuite</b><br>20 juin 2026</p><div><h2>Centraliser ses logs avec Loki, Alloy et ELK</h2><p>Comparaison de deux stacks de logs pour un homelab, Loki + Alloy (index sur labels) et ELK (full-text), testées toutes les deux en conditions réelles.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

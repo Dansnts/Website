@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Héberger Vaultwarden, son gestionnaire de mots de passe maison — Dani Faria dos Santos</title>
   <meta name="description" content="Un coffre-fort Bitwarden chez soi, en un seul conteneur Rust. DOMAIN, ADMIN_TOKEN en Argon2id, et un backup SQLite cohérent même à chaud.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">vaultwarden</span><span class="tag">bitwarden</span><span class="tag">sécurité</span><span class="tag">kubernetes</span>
-      </div>
-      
-      <h1>Héberger Vaultwarden, son gestionnaire de mots de passe maison</h1>
-      <p class="project-subtitle">4 décembre 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Un gestionnaire de mots de passe, c'est la brique la plus sensible du lab. S'il fuit, tout fuit. On le confie donc souvent à un service cloud (Bitwarden, 1Password…), et ça marche très bien. Mais dans un homelab, l'intérêt est justement de garder le coffre chez soi, sur son propre stockage, sous son propre chiffrement.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Héberger Vaultwarden, son gestionnaire de mots de passe maison</h1><p>4 décembre 2025. homelab, vaultwarden, bitwarden, sécurité, kubernetes</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#vaultwarden-ou-bitwarden-sans-la-lourdeur">Vaultwarden, ou Bitwarden sans la lourdeur</a><a href="#le-deploiement">Le déploiement</a><a href="#l-admin-token-en-argon2id">L'ADMIN_TOKEN en Argon2id</a><a href="#sauvegarder-un-coffre-sqlite-sans-le-corrompre">Sauvegarder un coffre SQLite sans le corrompre</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Un gestionnaire de mots de passe, c'est la brique la plus sensible du lab. S'il fuit, tout fuit. On le confie donc souvent à un service cloud (Bitwarden, 1Password…), et ça marche très bien. Mais dans un homelab, l'intérêt est justement de garder le coffre chez soi, sur son propre stockage, sous son propre chiffrement.</p>
 <p><strong>Vaultwarden</strong> rend ça trivial. Une réimplémentation en Rust du serveur Bitwarden, <strong>compatible avec les clients Bitwarden officiels</strong> (extensions navigateur, apps mobiles, CLI). Un seul conteneur, quelques dizaines de Mo de RAM, et voilà son propre Bitwarden.</p>
 <p>Dans ce post, on va voir.</p>
 <ol>
@@ -40,19 +34,19 @@
 <li>Générer un <code>ADMIN_TOKEN</code> en Argon2id (et pourquoi c'est important)</li>
 <li>Sauvegarder un coffre SQLite <strong>sans le corrompre</strong></li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Un cluster Kubernetes (ici K3s single-node)</li>
 <li>Un ingress HTTPS, obligatoire, les clients Bitwarden refusent le HTTP</li>
 <li>Un peu de stockage persistant (ici 1 Gi en <code>local-path</code>)</li>
 <li>Un mécanisme de secrets (ici SealedSecrets)</li>
 </ul>
-<h2>Vaultwarden, ou Bitwarden sans la lourdeur</h2>
+<h2 id="vaultwarden-ou-bitwarden-sans-la-lourdeur">Vaultwarden, ou Bitwarden sans la lourdeur</h2>
 <p>Le serveur Bitwarden officiel, c'est une dizaine de conteneurs (API, Identity, SQL Server, etc.), pensé pour l'entreprise. Pour un usage perso, c'est disproportionné.</p>
 <p>Vaultwarden fait tenir tout ça dans <strong>un seul binaire Rust</strong>, avec une base <strong>SQLite</strong> par défaut. Le protocole étant identique, les applications ne voient aucune différence, elles pointent vers mon URL au lieu de <code>bitwarden.com</code>, et c'est tout. Chez moi, il tourne avec 64 Mi de RAM en requête et un plafond à 256 Mi. Un poids plume.</p>
-<h2>Le déploiement</h2>
+<h2 id="le-deploiement">Le déploiement</h2>
 <p>Le Deployment est minimaliste. L'essentiel se joue dans les variables d'environnement.</p>
-<pre><code class="language-yaml">containers:
+<pre data-t="YAML"><code class="language-yaml">containers:
   - name: vaultwarden
     image: vaultwarden/server:1.34.1
     ports:
@@ -78,14 +72,14 @@
 <li><code>ADMIN_TOKEN</code> est le sésame du panneau <code>/admin</code>. Il n'est <strong>jamais en clair</strong> dans le manifeste, il sort d'un SealedSecret (on en reparle juste après).</li>
 </ul>
 <p>Le reste est du durcissement standard, <code>runAsNonRoot</code>, l'utilisateur <code>65534</code>, <code>capabilities: drop: [&quot;ALL&quot;]</code>, et des probes sur <code>/alive</code>. Les données (base SQLite, pièces jointes, clés) vivent dans <code>/data</code>, monté sur un PVC.</p>
-<pre><code class="language-yaml">volumes:
+<pre data-t="YAML"><code class="language-yaml">volumes:
   - name: vaultwarden-data
     persistentVolumeClaim:
       claimName: vaultwarden-data
 </code></pre>
 <p><code>strategy: Recreate</code> est important ici. SQLite n'aime pas deux processus qui écrivent dans le même fichier en même temps. On veut qu'un pod meure avant que le suivant ne monte le volume, pas les deux en même temps sur le même PVC.</p>
 <p>Côté exposition, le Service est en <code>NodePort</code> (30080), et c'est Traefik qui publie <code>vault.fariadossantos.com</code> en HTTPS par-dessus.</p>
-<h2>L'ADMIN_TOKEN en Argon2id</h2>
+<h2 id="l-admin-token-en-argon2id">L'ADMIN_TOKEN en Argon2id</h2>
 <p>Le panneau <code>/admin</code> permet de créer des utilisateurs, régler la rétention, gérer les invitations. Autant dire qu'il faut le protéger sérieusement.</p>
 <p>Historiquement, <code>ADMIN_TOKEN</code> était un mot de passe en clair, Vaultwarden le comparait tel quel. Problème, il est présent dans l'environnement du conteneur, donc lisible par quiconque peut faire un <code>kubectl exec</code> ou lire le manifeste. Une fuite du token, c'est un accès admin total offert sur un plateau.</p>
 <p>La bonne pratique aujourd'hui, c'est de stocker non pas le token mais son <strong>hash Argon2id</strong> (au format PHC, <code>$argon2id$...</code>). Vaultwarden hache alors ce qui est saisi et compare les empreintes, le secret réel ne transite plus en clair dans la config. Argon2id est une fonction de dérivation « memory-hard », conçue pour résister au brute-force GPU. Le bon choix pour ce genre de secret.</p>
@@ -94,7 +88,7 @@
 </code></pre>
 <p>Il demande un mot de passe et recrache une chaîne <code>$argon2id$v=19$m=...</code>, c'est <strong>cette chaîne</strong> qu'on met dans le secret, jamais le mot de passe. Chez moi, elle est scellée dans <code>vaultwarden-secret</code> (SealedSecret), donc chiffrée dans le repo Git et déchiffrable uniquement par le contrôleur dans le cluster.</p>
 <p>À retenir, ce qu'on tape pour se connecter au <code>/admin</code> est le mot de passe d'origine. Ce qui est stocké, c'est son empreinte Argon2id. Même en lisant le secret déchiffré, on ne récupère pas le mot de passe.</p>
-<h2>Sauvegarder un coffre SQLite sans le corrompre</h2>
+<h2 id="sauvegarder-un-coffre-sqlite-sans-le-corrompre">Sauvegarder un coffre SQLite sans le corrompre</h2>
 <p>C'est le point qu'on néglige, et qui fait mal le jour où ça compte. La base de Vaultwarden est un <strong>fichier SQLite</strong> avec journalisation WAL. Le copier bêtement pendant qu'il y a des écritures en cours, c'est risquer une sauvegarde <strong>incohérente</strong>, on récupère un <code>.sqlite3</code> à moitié écrit, bon pour la poubelle.</p>
 <p>Chez moi, la sauvegarde passe par un CronJob Restic (le même qui archive le NAS vers un stockage S3 suisse chiffré). L'astuce est dans un <strong>initContainer</strong> qui prépare un dump propre avant que Restic ne s'exécute.</p>
 <ul>
@@ -104,39 +98,19 @@
 </ul>
 <p>Le tout est chiffré côté client (AES-256) avant de partir. L'hébergeur ne voit que des blobs opaques, la clé de chiffrement ne quitte jamais la machine.</p>
 <p>Règle générale, on ne sauvegarde jamais un fichier de base de données à chaud par une simple copie. On passe par le mécanisme de dump de la base (<code>.backup</code> pour SQLite, <code>pg_dump</code> pour PostgreSQL…), qui garantit la cohérence. Une sauvegarde non testée qui ne se restaure pas ne vaut rien, elle donne juste un faux sentiment de sécurité.</p>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>La chaîne de backup complète.</strong> Le CronJob Restic, la rotation et le chiffrement côté client vers Infomaniak Swiss Backup méritent leur propre article.</li>
 <li><strong>Le 2FA/WebAuthn.</strong> Vaultwarden gère les clés matérielles (YubiKey) et le TOTP, à activer une fois <code>DOMAIN</code> bien réglé.</li>
 <li><strong>SSO via Keycloak.</strong> Les versions récentes de Vaultwarden expérimentent la connexion OIDC, un candidat naturel pour rejoindre le realm <code>homelab</code> (voir l'article sur Keycloak).</li>
 <li><strong>Cercle vertueux des secrets.</strong> Ma clé maître SealedSecrets est elle-même stockée dans Vaultwarden. Pratique, mais attention à la dépendance de restauration, il faut pouvoir rouvrir le coffre sans le cluster.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/cert-manager-dns01/"><p><b>À lire ensuite</b><br>17 novembre 2025</p><div><h2>Certificat wildcard automatique avec cert-manager et DNS-01</h2><p>Un *.mondomaine.com signé par Let&#39;s Encrypt, renouvelé tout seul, via un challenge DNS, et le cas des services hors cluster.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

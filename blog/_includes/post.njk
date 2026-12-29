@@ -1,22 +1,25 @@
 ---
 layout: base.njk
 ---
-<div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
-
-  <article class="project-detail">
-    <header class="project-hero">
-      {% if tags %}
-      <div class="project-tags">
-        {% for tag in tags %}<span class="tag">{{ tag }}</span>{% endfor %}
-      </div>
-      {% endif %}
-      <h1>{{ title }}</h1>
-      <p class="project-subtitle">{{ date | dateStr }}</p>
-    </header>
-
-    <div class="blog-body">
-      {{ content | safe }}
-    </div>
-  </article>
-</div>
+{%- set corps = content | preparer(page.fileSlug) %}
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a>{% include "outils.njk" %}</nav>
+<h1>{{ title }}</h1><p>{{ date | dateStr }}.{% for tag in tags %}{% if tag != "post" %} {{ tag }}{% if not loop.last %},{% endif %}{% endif %}{% endfor %}</p></div></header>
+{%- if page.fileSlug == "cisco-acl" %}
+<section class="bande e sim" aria-label="Simulateur d'ACL"><div class="in"><h2>Ce paquet passe-t-il ?</h2>
+<div><fieldset><legend>Adresse source du paquet</legend><div id="s-src"></div></fieldset><fieldset><legend>ACL appliquée</legend><div id="s-acl"></div></fieldset></div>
+<ol class="regles" id="regles"></ol><div class="verdict" id="verdict" aria-live="polite"></div></div></section>
+{%- endif %}
+<article class="bande p corps"><div class="in">
+{%- if corps.sommaire.length > 1 %}
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b>{% for t in corps.sommaire %}<a href="#{{ t.id }}">{{ t.texte | safe }}</a>{% endfor %}</nav>
+{%- else %}<div></div>
+{%- endif %}
+<div class="txt">{{ corps.html | safe }}</div>
+</div></article>
+{%- set suivant = collections.post | precedent(page.url) %}
+{%- if suivant %}
+<section class="bande a"><div class="in"><a class="une" href="/blog{{ suivant.url }}"><p><b>À lire ensuite</b><br>{{ suivant.date | dateStr }}</p><div><h2>{{ suivant.data.title }}</h2><p>{{ suivant.data.description }}</p></div></a></div></section>
+{%- endif %}
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>

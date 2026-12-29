@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sécuriser ses ports Ethernet avec 802.1X, FreeRADIUS et Keycloak — Dani Faria dos Santos</title>
   <meta name="description" content="Brancher un câble ne devrait pas suffire à entrer sur le réseau. EAP-TTLS, MAB, et une auth qui remonte jusqu&#39;à Keycloak via ROPC.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">réseau</span><span class="tag">802.1x</span><span class="tag">radius</span><span class="tag">keycloak</span><span class="tag">sécurité</span>
-      </div>
-      
-      <h1>Sécuriser ses ports Ethernet avec 802.1X, FreeRADIUS et Keycloak</h1>
-      <p class="project-subtitle">20 août 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Le firewall protège le lab depuis internet. Mais à l'intérieur, brancher un câble sur un port du switch suffit à obtenir une IP et l'accès réseau. Pour un lab sérieux, c'est une faille, n'importe qui avec un accès physique entre.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Sécuriser ses ports Ethernet avec 802.1X, FreeRADIUS et Keycloak</h1><p>20 août 2025. homelab, réseau, 802.1x, radius, keycloak, sécurité</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#802-1x-les-trois-acteurs">802.1X, les trois acteurs</a><a href="#etape-1-declarer-le-serveur-radius-sur-le-mikrotik">Étape 1, déclarer le serveur RADIUS sur le MikroTik</a><a href="#etape-2-freeradius-dans-kubernetes">Étape 2, FreeRADIUS dans Kubernetes</a><a href="#etape-3-l-auth-eap-ttls-pap-vers-keycloak">Étape 3, l'auth EAP-TTLS/PAP vers Keycloak</a><a href="#etape-4-mab-pour-les-machines-muettes">Étape 4, MAB pour les machines muettes</a><a href="#etape-5-le-piege-macos">Étape 5, le piège macOS</a><a href="#tester-la-chaine">Tester la chaîne</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Le firewall protège le lab depuis internet. Mais à l'intérieur, brancher un câble sur un port du switch suffit à obtenir une IP et l'accès réseau. Pour un lab sérieux, c'est une faille, n'importe qui avec un accès physique entre.</p>
 <p>La réponse, c'est <strong>802.1X</strong>, l'authentification au niveau du port. Le switch ne laisse rien passer tant que la machine (ou l'utilisateur) ne s'est pas authentifiée. C'est le standard en entreprise, et on peut le faire chez soi.</p>
 <p>C'est l'article le plus dense du blog, parce que le sujet est peu documenté hors contexte pro. On va monter la chaîne complète.</p>
 <ol>
@@ -40,7 +34,7 @@
 <li><strong>MAB</strong> (auth par MAC) pour les machines qui ne parlent pas 802.1X</li>
 <li>Le profil macOS qui force le bon mode</li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Un switch qui parle 802.1X (ici MikroTik RB750Gr3)</li>
 <li>Un cluster Kubernetes pour héberger FreeRADIUS</li>
@@ -48,7 +42,7 @@
 <li>Un certificat TLS (ici le wildcard <code>*.fariadossantos.com</code>)</li>
 </ul>
 <hr>
-<h2>802.1X, les trois acteurs</h2>
+<h2 id="802-1x-les-trois-acteurs">802.1X, les trois acteurs</h2>
 <pre><code>[Supplicant]        [Authenticator]        [Authentication Server]
   le client    ───&gt;   le switch MikroTik  ───&gt;   FreeRADIUS ───&gt; Keycloak
   (ton laptop)        (bloque le port)           (dit oui/non)
@@ -60,9 +54,9 @@
 </ul>
 <p>Le port reste dans un état « non autorisé » (seul le trafic EAP passe) jusqu'à validation. C'est ça, la sécurité par port.</p>
 <hr>
-<h2>Étape 1, déclarer le serveur RADIUS sur le MikroTik</h2>
+<h2 id="etape-1-declarer-le-serveur-radius-sur-le-mikrotik">Étape 1, déclarer le serveur RADIUS sur le MikroTik</h2>
 <p>Côté switch, deux choses, pointer vers FreeRADIUS, et définir quels ports font quoi.</p>
-<pre><code class="language-rsc"># RADIUS server
+<pre data-t="RouterOS"><code class="language-rsc"># RADIUS server
 /radius add \
     address=10.0.0.20 \
     secret=ab6cfbd227403f4eab887c64179404e2...c8d631eca \
@@ -78,9 +72,9 @@
 <p>Le <code>secret</code> est le <strong>secret partagé</strong> entre le switch et FreeRADIUS, ils s'authentifient mutuellement avec (32 octets en hex). Les ports <code>ether3-5</code> exigent désormais du 802.1X.</p>
 <p><code>timeout=3s</code>, si FreeRADIUS ne répond pas en 3 secondes, le switch considère l'échec. Ce paramètre a des conséquences qu'on verra dans l'article sur la dépendance circulaire.</p>
 <hr>
-<h2>Étape 2, FreeRADIUS dans Kubernetes</h2>
+<h2 id="etape-2-freeradius-dans-kubernetes">Étape 2, FreeRADIUS dans Kubernetes</h2>
 <p>FreeRADIUS tourne comme un Deployment, avec deux particularités réseau importantes.</p>
-<pre><code class="language-yaml">spec:
+<pre data-t="YAML"><code class="language-yaml">spec:
   hostNetwork: true
   dnsPolicy: ClusterFirstWithHostNet
   containers:
@@ -106,7 +100,7 @@
 </code></pre>
 <p><code>require_message_authenticator = true</code> durcit contre les requêtes forgées, bonne pratique RADIUS.</p>
 <hr>
-<h2>Étape 3, l'auth EAP-TTLS/PAP vers Keycloak</h2>
+<h2 id="etape-3-l-auth-eap-ttls-pap-vers-keycloak">Étape 3, l'auth EAP-TTLS/PAP vers Keycloak</h2>
 <p>Voilà le cœur intellectuel du montage. On veut que les utilisateurs se connectent avec leur <strong>login/mot de passe Keycloak</strong>, pas un mot de passe local dupliqué. Le défi, faire remonter un mot de passe jusqu'à Keycloak, de façon sécurisée.</p>
 <h3>La structure en tunnel</h3>
 <p>EAP-TTLS crée un <strong>tunnel TLS chiffré</strong> entre le client et FreeRADIUS, puis fait passer l'authentification <em>à l'intérieur</em> de ce tunnel.</p>
@@ -156,7 +150,7 @@
                     port ouvert  &lt;──── Access-Accept  &lt;──── 200 OK ──────┘
 </code></pre>
 <hr>
-<h2>Étape 4, MAB pour les machines muettes</h2>
+<h2 id="etape-4-mab-pour-les-machines-muettes">Étape 4, MAB pour les machines muettes</h2>
 <p>Toutes les machines ne savent pas faire du 802.1X (imprimantes, certains serveurs, IoT). Pour elles, on utilise le <strong>MAB</strong> (MAC Authentication Bypass), l'auth se fait par adresse MAC.</p>
 <p>Dans FreeRADIUS, on gère ça avec un fichier de MAC autorisées et une branche dans le <code>authorize</code>.</p>
 <pre><code>authorize {
@@ -181,10 +175,10 @@ fc9d0563b3bf   Auth-Type := Accept
 <p>Le MAB est <strong>moins sûr</strong> que 802.1X (une MAC se spoofe). On le réserve aux machines qui ne peuvent pas faire mieux, et idéalement sur des ports/segments dédiés. Ici, le node K8s est en MAB sur <code>ether2</code>, et ce choix a une raison précise liée à une dépendance circulaire (voir l'article dédié).</p>
 </blockquote>
 <hr>
-<h2>Étape 5, le piège macOS</h2>
+<h2 id="etape-5-le-piege-macos">Étape 5, le piège macOS</h2>
 <p>Dernier obstacle, et pas des moindres, <strong>macOS, par défaut, refuse de faire du EAP-TTLS/PAP</strong>. Il tente un inner EAP (MSCHAPv2…), qui échoue contre notre config PAP. L'authentification plante sans raison évidente.</p>
 <p>La solution, un <strong>profil de configuration</strong> (<code>.mobileconfig</code>) qui force explicitement EAP-TTLS avec inner PAP.</p>
-<pre><code class="language-xml">&lt;key&gt;EAPClientConfiguration&lt;/key&gt;
+<pre data-t="XML"><code class="language-xml">&lt;key&gt;EAPClientConfiguration&lt;/key&gt;
 &lt;dict&gt;
     &lt;key&gt;AcceptEAPTypes&lt;/key&gt;
     &lt;array&gt;
@@ -199,44 +193,24 @@ fc9d0563b3bf   Auth-Type := Accept
 <p>Sans ce profil, l'utilisateur voit juste « échec d'authentification » sans comprendre pourquoi. C'est le genre de détail qui coûte une soirée entière quand on ne le connaît pas.</p>
 </blockquote>
 <hr>
-<h2>Tester la chaîne</h2>
+<h2 id="tester-la-chaine">Tester la chaîne</h2>
 <p>Depuis le node K8s, avec <code>radtest</code>, sans même brancher un câble.</p>
 <pre><code class="language-bash">radtest dani &lt;mot_de_passe_keycloak&gt; 127.0.0.1 0 &lt;RADIUS_SECRET&gt;
 </code></pre>
 <p>Un <code>Access-Accept</code> en retour = toute la chaîne fonctionne (RADIUS → EAP → Keycloak). Un <code>Access-Reject</code> = un maillon casse, on remonte les logs FreeRADIUS (lancé avec <code>-x</code> pour le mode verbeux).</p>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>La dépendance circulaire.</strong> Mettre le node K8s (qui héberge FreeRADIUS) derrière un port 802.1X crée un deadlock potentiel. C'est un piège si sérieux qu'il mérite son propre article.</li>
 <li><strong>VLAN dynamique.</strong> RADIUS peut renvoyer un VLAN dans sa réponse, pour assigner automatiquement un client à un sous-réseau selon son identité.</li>
 <li><strong>Accounting et CoA.</strong> Le port <code>1813</code> (acct) permet de logguer qui s'est connecté, quand, combien de temps ; le CoA (Change of Authorization) permet de révoquer une session active sans attendre la reconnexion.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/proxmox-terraform/"><p><b>À lire ensuite</b><br>1 août 2025</p><div><h2>Provisionner ses VMs Proxmox avec Terraform</h2><p>Cloner un template, injecter la config via cloud-init, et le piège du passthrough disque que le provider ne sait pas gérer.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

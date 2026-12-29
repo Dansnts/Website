@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mettre en place une CI/CD avec GitHub Actions — Dani Faria dos Santos</title>
   <meta name="description" content="De zéro à un pipeline qui teste, build et déploie automatiquement à chaque push.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">devops</span><span class="tag">ci-cd</span><span class="tag">github-actions</span>
-      </div>
-      
-      <h1>Mettre en place une CI/CD avec GitHub Actions</h1>
-      <p class="project-subtitle">3 mai 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Une CI/CD (Intégration Continue / Déploiement Continu) est un pipeline automatique qui se déclenche à chaque push. Il vise à ne plus jamais déployer à la main, avec un flux qui trace tout le processus.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Mettre en place une CI/CD avec GitHub Actions</h1><p>3 mai 2025. devops, ci-cd, github-actions</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#c-est-quoi-un-workflow-github-actions">C'est quoi un workflow GitHub Actions ?</a><a href="#etape-1-lancer-les-tests-a-chaque-push">Étape 1, lancer les tests à chaque push</a><a href="#etape-2-builder-une-image-docker">Étape 2, builder une image Docker</a><a href="#etape-3-deployer-sur-le-serveur">Étape 3, déployer sur le serveur</a><a href="#le-pipeline-complet">Le pipeline complet</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Une CI/CD (Intégration Continue / Déploiement Continu) est un pipeline automatique qui se déclenche à chaque push. Il vise à ne plus jamais déployer à la main, avec un flux qui trace tout le processus.</p>
 <p>On construit un pipeline <em>GitHub Actions</em> pour une application Node.js. Il fait quatre choses.</p>
 <ol>
 <li>Lance les tests automatiquement</li>
@@ -38,7 +32,7 @@
 <li>La pousse sur un registre</li>
 <li>Déploie sur le serveur</li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Un repo GitHub</li>
 <li>Une application avec ses tests déjà écrits</li>
@@ -46,7 +40,7 @@
 <li>Un serveur (VPS, cloud, peu importe)</li>
 </ul>
 <hr>
-<h2>C'est quoi un workflow GitHub Actions ?</h2>
+<h2 id="c-est-quoi-un-workflow-github-actions">C'est quoi un workflow GitHub Actions ?</h2>
 <p>Un workflow est un fichier YAML dans <code>.github/workflows/</code>. GitHub le détecte automatiquement et l'exécute selon les triggers définis.</p>
 <pre><code>ton-projet/
 └── .github/
@@ -56,9 +50,9 @@
 <p>Chaque workflow contient des <strong>jobs</strong>, chaque job contient des <strong>steps</strong>.</p>
 <p>En gros, un container qui exécute des tâches en cascade. Ce qui sort en stdout détermine si le job passe ou casse.</p>
 <hr>
-<h2>Étape 1, lancer les tests à chaque push</h2>
+<h2 id="etape-1-lancer-les-tests-a-chaque-push">Étape 1, lancer les tests à chaque push</h2>
 <p>Le fichier ci.yml.</p>
-<pre><code class="language-yaml">name: CI/CD
+<pre data-t="YAML"><code class="language-yaml">name: CI/CD
 
 on:
   push:
@@ -87,9 +81,9 @@ jobs:
 <p>Chaque push vers main lance les tests. Un test qui échoue, le job passe rouge, notification envoyée.</p>
 </blockquote>
 <hr>
-<h2>Étape 2, builder une image Docker</h2>
+<h2 id="etape-2-builder-une-image-docker">Étape 2, builder une image Docker</h2>
 <p>On ajoute un job <code>build</code> qui dépend de <code>test</code> grâce à l'argument <code>needs</code>.</p>
-<pre><code class="language-yaml">  build:
+<pre data-t="YAML"><code class="language-yaml">  build:
     runs-on: ubuntu-latest
     needs: test   # ne tourne que si test est ok
 
@@ -114,8 +108,8 @@ jobs:
 <p>Le <code>Dockerfile</code> à la racine du projet est utilisé par défaut. Si le tien vit ailleurs, <code>context</code> et <code>file</code> existent pour ça.</p>
 </blockquote>
 <hr>
-<h2>Étape 3, déployer sur le serveur</h2>
-<pre><code class="language-yaml">  deploy:
+<h2 id="etape-3-deployer-sur-le-serveur">Étape 3, déployer sur le serveur</h2>
+<pre data-t="YAML"><code class="language-yaml">  deploy:
     runs-on: ubuntu-latest
     needs: build
 
@@ -136,7 +130,7 @@ jobs:
 <p>Le serveur pull la nouvelle image et relance le container.</p>
 <p><code>|| true</code> sur <code>stop</code> et <code>rm</code> évite que le job échoue si le container n'existe pas encore, typiquement au tout premier déploiement.</p>
 <hr>
-<h2>Le pipeline complet</h2>
+<h2 id="le-pipeline-complet">Le pipeline complet</h2>
 <pre><code>push → main
         │
         V
@@ -150,38 +144,18 @@ jobs:
 </code></pre>
 <p>Une étape échoue, les suivantes ne tournent pas. Simple.</p>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>Environments et matrix builds.</strong> GitHub permet de définir des environnements (<code>staging</code>, <code>production</code>) avec approbation manuelle avant la prod, et de tester plusieurs versions de Node/Python en parallèle avec <code>strategy: matrix</code>.</li>
 <li><strong>Cache.</strong> <code>actions/cache</code> pour mettre en cache <code>node_modules</code> et accélérer les builds.</li>
 <li><strong>Gestion des secrets.</strong> Un sujet entier à lui tout seul, ça mérite son propre article.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/metallb-loadbalancer/"><p><b>À lire ensuite</b><br>2 mai 2025</p><div><h2>LoadBalancer bare-metal avec MetalLB</h2><p>Donner de vraies IP à ses services Kubernetes sur du matériel maison, et exposer autre chose que du HTTP.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

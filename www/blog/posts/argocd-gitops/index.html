@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GitOps avec ArgoCD — Dani Faria dos Santos</title>
   <meta name="description" content="Arrêter de faire kubectl apply à la main et laisser un contrôleur synchroniser le cluster sur le repo Git.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">kubernetes</span><span class="tag">gitops</span><span class="tag">argocd</span>
-      </div>
-      
-      <h1>GitOps avec ArgoCD</h1>
-      <p class="project-subtitle">13 avril 2026</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Quand on gère un cluster Kubernetes à la main, on finit toujours par se poser la même question, est-ce que ce qui tourne dans le cluster correspond vraiment à ce qu'il y a dans le repo ? Un <code>kubectl apply</code> oublié, un patch fait en urgence un soir de panne, et le cluster diverge silencieusement de Git. Plus personne ne sait quel est l'état réel.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>GitOps avec ArgoCD</h1><p>13 avril 2026. homelab, kubernetes, gitops, argocd</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#kubectl-apply-vs-gitops"><code>kubectl apply</code> vs GitOps</a><a href="#le-principe-argocd">Le principe ArgoCD</a><a href="#sso-brancher-argocd-sur-keycloak">SSO, brancher ArgoCD sur Keycloak</a><a href="#rbac-qui-a-le-droit-de-quoi">RBAC, qui a le droit de quoi</a><a href="#le-piege-du-single-node-les-patchs-du-repo-server">Le piège du single-node, les patchs du repo-server</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Quand on gère un cluster Kubernetes à la main, on finit toujours par se poser la même question, est-ce que ce qui tourne dans le cluster correspond vraiment à ce qu'il y a dans le repo ? Un <code>kubectl apply</code> oublié, un patch fait en urgence un soir de panne, et le cluster diverge silencieusement de Git. Plus personne ne sait quel est l'état réel.</p>
 <p>Le <strong>GitOps</strong> renverse le problème, Git devient la <strong>seule source de vérité</strong>, et un contrôleur dans le cluster se charge de faire correspondre le réel au désiré. On ne pousse plus vers le cluster, le cluster tire depuis Git.</p>
 <p>Dans ce post, on met en place ArgoCD. On va voir.</p>
 <ol>
@@ -39,14 +33,14 @@
 <li>Brancher l'authentification sur Keycloak (SSO)</li>
 <li>Le contrôle d'accès (RBAC)</li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Un cluster K3s fonctionnel</li>
 <li>Un repo Git avec les manifests</li>
 <li>Un ingress (Traefik) et un certificat TLS</li>
 </ul>
 <hr>
-<h2><code>kubectl apply</code> vs GitOps</h2>
+<h2 id="kubectl-apply-vs-gitops"><code>kubectl apply</code> vs GitOps</h2>
 <p>Voici le changement de mentalité, résumé.</p>
 <table>
 <thead>
@@ -94,7 +88,7 @@
                                      cluster (réconcilié en boucle)
 </code></pre>
 <hr>
-<h2>Le principe ArgoCD</h2>
+<h2 id="le-principe-argocd">Le principe ArgoCD</h2>
 <p>ArgoCD tourne dans le cluster (namespace <code>argocd</code>) et surveille en continu le repo. Pour chaque application déclarée, il compare deux états.</p>
 <ul>
 <li><strong>Desired state.</strong> Ce qui est dans Git (les manifests)</li>
@@ -102,7 +96,7 @@
 </ul>
 <p>S'ils diffèrent, l'app est marquée <code>OutOfSync</code>. Selon la politique, ArgoCD synchronise automatiquement (ou attend une validation manuelle). Résultat, le cluster converge toujours vers Git.</p>
 <p>L'accès à l'UI passe par un Ingress Traefik classique, avec le wildcard TLS.</p>
-<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+<pre data-t="YAML"><code class="language-yaml">apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: argocd
@@ -128,9 +122,9 @@ spec:
                   number: 80
 </code></pre>
 <hr>
-<h2>SSO, brancher ArgoCD sur Keycloak</h2>
+<h2 id="sso-brancher-argocd-sur-keycloak">SSO, brancher ArgoCD sur Keycloak</h2>
 <p>Plutôt qu'un compte <code>admin</code> local, on connecte ArgoCD à Keycloak en OIDC. Un seul login pour tous les services, géré au même endroit.</p>
-<pre><code class="language-yaml">apiVersion: v1
+<pre data-t="YAML"><code class="language-yaml">apiVersion: v1
 kind: ConfigMap
 metadata:
   name: argocd-cm
@@ -148,9 +142,9 @@ data:
 <p>Dans <code>clientSecret: $oidc.keycloak.clientSecret</code>, le <code>$</code> renvoie à une clé stockée dans un Secret K8s. Le secret n'apparaît jamais en clair dans le ConfigMap.</p>
 <p><code>requestedScopes: [... &quot;groups&quot;]</code>, c'est le scope <code>groups</code> qui va permettre de mapper les groupes Keycloak vers des rôles ArgoCD. Essentiel pour le RBAC juste après.</p>
 <hr>
-<h2>RBAC, qui a le droit de quoi</h2>
+<h2 id="rbac-qui-a-le-droit-de-quoi">RBAC, qui a le droit de quoi</h2>
 <p>Par défaut, on veut que personne ne puisse tout casser. La politique par défaut est <code>readonly</code>, et seul un groupe précis obtient les droits admin.</p>
-<pre><code class="language-yaml">apiVersion: v1
+<pre data-t="YAML"><code class="language-yaml">apiVersion: v1
 kind: ConfigMap
 metadata:
   name: argocd-rbac-cm
@@ -166,44 +160,24 @@ data:
 <p>Le combo OIDC + <code>groups</code> + RBAC, c'est ce qui rend l'ensemble propre, on ajoute quelqu'un au bon groupe dans Keycloak, et il obtient (ou perd) ses droits ArgoCD sans toucher à un seul manifest.</p>
 </blockquote>
 <hr>
-<h2>Le piège du single-node, les patchs du repo-server</h2>
+<h2 id="le-piege-du-single-node-les-patchs-du-repo-server">Le piège du single-node, les patchs du repo-server</h2>
 <p>Petit retour d'expérience, gratuit. Sur un cluster single-node, certaines valeurs par défaut d'ArgoCD (anti-affinité, réplicas multiples du <code>repo-server</code>) ne collent pas, il n'y a qu'un seul nœud, pas grand-chose à répartir. J'ai dû patcher le Deployment du <code>repo-server</code> pour satisfaire la validation K8s (nom de conteneur, champs requis) et utiliser l'annotation <code>ServerSideApply</code>.</p>
 <blockquote>
 <p>La leçon, ArgoCD est pensé pour du multi-node HA. En single-node, il faut parfois adapter les manifests fournis. Rien de dramatique, mais à prévoir.</p>
 </blockquote>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>App of Apps.</strong> Déclarer une application ArgoCD qui elle-même déclare toutes les autres. Un seul point d'entrée pour tout le cluster.</li>
 <li><strong>Sync waves et Sealed Secrets.</strong> Ordonner le déploiement (les CRDs avant les ressources qui les utilisent, les secrets avant les pods) suppose que <em>tout</em> soit dans Git, y compris les secrets, mais chiffrés. C'est le sujet d'un article dédié.</li>
 <li><strong>Notifications.</strong> Brancher ArgoCD sur un webhook pour être alerté quand une app passe <code>OutOfSync</code> ou <code>Degraded</code>.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/keycloak-iam/"><p><b>À lire ensuite</b><br>10 avril 2026</p><div><h2>Keycloak, l&#39;IAM central de mon homelab</h2><p>Un seul annuaire d&#39;identités pour tout le lab, realm homelab, SSO OIDC pour Grafana, et un client freeradius qui sert de pont vers l&#39;auth réseau 802.1X.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

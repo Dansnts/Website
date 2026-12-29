@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DNS à deux niveaux avec CoreDNS et Pi-hole — Dani Faria dos Santos</title>
   <meta name="description" content="Garder Pi-hole hors du chemin critique du cluster, et pourquoi le node K3s ne doit surtout pas l&#39;utiliser comme résolveur.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">réseau</span><span class="tag">dns</span><span class="tag">pihole</span><span class="tag">kubernetes</span>
-      </div>
-      
-      <h1>DNS à deux niveaux avec CoreDNS et Pi-hole</h1>
-      <p class="project-subtitle">19 décembre 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Le DNS, personne n'y pense, jusqu'à ce qu'il tombe et que <em>tout</em> casse d'un coup. Dans un homelab avec un cluster Kubernetes et un Pi-hole self-hosted, il y a un piège structurel qui guette, si on n'y prend pas garde, la résolution du cluster finit par dépendre d'un service qui tourne <em>dans</em> ce cluster. Un cluster qui a besoin de lui-même pour démarrer.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>DNS à deux niveaux avec CoreDNS et Pi-hole</h1><p>19 décembre 2025. homelab, réseau, dns, pihole, kubernetes</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#deux-resolveurs-deux-roles">Deux résolveurs, deux rôles</a><a href="#niveau-1-coredns-pour-l-interieur-du-cluster">Niveau 1, CoreDNS pour l'intérieur du cluster</a><a href="#niveau-2-pi-hole-pour-le-reseau-et-l-adblock">Niveau 2, Pi-hole pour le réseau et l'adblock</a><a href="#le-piege-le-node-k3s-ne-doit-pas-utiliser-pi-hole">Le piège, le node K3s ne doit PAS utiliser Pi-hole</a><a href="#recapitulatif-qui-resout-quoi">Récapitulatif, qui résout quoi</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Le DNS, personne n'y pense, jusqu'à ce qu'il tombe et que <em>tout</em> casse d'un coup. Dans un homelab avec un cluster Kubernetes et un Pi-hole self-hosted, il y a un piège structurel qui guette, si on n'y prend pas garde, la résolution du cluster finit par dépendre d'un service qui tourne <em>dans</em> ce cluster. Un cluster qui a besoin de lui-même pour démarrer.</p>
 <p>La solution, une architecture DNS à <strong>deux niveaux</strong>, où chaque résolveur a un rôle clair et où Pi-hole n'est jamais dans le chemin critique. Dans ce post.</p>
 <ol>
 <li>Les deux résolveurs et qui résout quoi</li>
@@ -38,14 +32,14 @@
 <li>Pi-hole pour le réseau et le blocage de pub</li>
 <li>Le piège chicken-and-egg au boot du node</li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Un cluster K3s (CoreDNS est inclus)</li>
 <li>Pi-hole déployé (ici dans le cluster, sur <code>10.0.0.101</code>)</li>
 <li>Un ingress (Traefik, sur <code>10.0.0.100</code>)</li>
 </ul>
 <hr>
-<h2>Deux résolveurs, deux rôles</h2>
+<h2 id="deux-resolveurs-deux-roles">Deux résolveurs, deux rôles</h2>
 <pre><code>                    ┌─────────────────────────────┐
 Pods du cluster ───&gt;│ CoreDNS (dans K8s)          │
                     │ résout *.fariadossantos.com │──&gt; Traefik 10.0.0.100
@@ -59,7 +53,7 @@ Machines du LAN ───&gt;│ Pi-hole (10.0.0.101)        │──&gt; bloca
 </code></pre>
 <p>L'idée directrice, <strong>CoreDNS ne dépend pas de Pi-hole</strong>. Les pods du cluster résolvent les services via CoreDNS, qui pointe directement sur Traefik. Si Pi-hole tombe, les pods continuent de se parler. Pi-hole ne sert que le réseau (machines physiques) et le confort (blocage de pub).</p>
 <hr>
-<h2>Niveau 1, CoreDNS pour l'intérieur du cluster</h2>
+<h2 id="niveau-1-coredns-pour-l-interieur-du-cluster">Niveau 1, CoreDNS pour l'intérieur du cluster</h2>
 <p>K3s embarque CoreDNS. Par défaut, il résout les services internes du cluster. Mais nos pods ont aussi besoin de résoudre les noms publics des services (<code>grafana.fariadossantos.com</code>, etc.), et on veut qu'ils tapent <strong>directement Traefik</strong>, sans faire un aller-retour par le réseau externe.</p>
 <p>On ajoute un ConfigMap <code>coredns-custom</code> (mécanisme prévu par K3s) avec des entrées <code>hosts</code> statiques.</p>
 <pre><code>fariadossantos.com:53 {
@@ -87,10 +81,10 @@ Machines du LAN ───&gt;│ Pi-hole (10.0.0.101)        │──&gt; bloca
 <p>Le choix de mettre Traefik en dur dans CoreDNS, c'est précisément pour <strong>sortir Pi-hole du chemin critique</strong>. Si la résolution des pods passait par Pi-hole et que Pi-hole crashait, tout le cluster deviendrait aveugle. Là, non.</p>
 </blockquote>
 <hr>
-<h2>Niveau 2, Pi-hole pour le réseau et l'adblock</h2>
+<h2 id="niveau-2-pi-hole-pour-le-reseau-et-l-adblock">Niveau 2, Pi-hole pour le réseau et l'adblock</h2>
 <p>Pi-hole joue le résolveur du <strong>réseau physique</strong>, les machines du LAN (via le DHCP du MikroTik) l'utilisent comme DNS. Il apporte deux choses, la résolution des noms internes et le <strong>blocage des pubs/trackers</strong> à l'échelle du réseau.</p>
 <p>Il tourne dans le cluster, avec sa liste DNS custom montée en ConfigMap.</p>
-<pre><code class="language-yaml">data:
+<pre data-t="YAML"><code class="language-yaml">data:
   custom.list: |
     10.0.0.100 grafana.fariadossantos.com
     10.0.0.100 immich.fariadossantos.com
@@ -101,7 +95,7 @@ Machines du LAN ───&gt;│ Pi-hole (10.0.0.101)        │──&gt; bloca
 </code></pre>
 <p>On note que Pi-hole résout aussi les services <strong>hors cluster</strong> (NAS <code>.11</code>, Proxmox <code>.10</code>) que CoreDNS n'a pas à connaître. Les deux listes se recoupent en partie, mais servent des populations différentes, CoreDNS pour les pods, Pi-hole pour les humains et leurs machines.</p>
 <p>L'upstream de Pi-hole va directement vers un résolveur public.</p>
-<pre><code class="language-yaml">env:
+<pre data-t="YAML"><code class="language-yaml">env:
   - name: PIHOLE_DNS_
     value: &quot;1.1.1.1;&quot;
 </code></pre>
@@ -111,7 +105,7 @@ Machines du LAN ───&gt;│ Pi-hole (10.0.0.101)        │──&gt; bloca
 <li>Depuis la maison (<code>192.168.1.x</code>), <code>192.168.1.2</code> (le MikroTik forwarde le port 53 vers Pi-hole).</li>
 </ul>
 <hr>
-<h2>Le piège, le node K3s ne doit PAS utiliser Pi-hole</h2>
+<h2 id="le-piege-le-node-k3s-ne-doit-pas-utiliser-pi-hole">Le piège, le node K3s ne doit PAS utiliser Pi-hole</h2>
 <p>Voici l'erreur qui semble logique et qui casse tout. Pi-hole est le DNS du réseau, donc on serait tenté de configurer le node K3s pour l'utiliser aussi. <strong>Surtout pas.</strong></p>
 <pre><code>Pi-hole tourne DANS K8s
       │
@@ -143,7 +137,7 @@ sudo systemctl start systemd-resolved
 <p>La leçon se répète d'un service d'infra à l'autre, <strong>DNS, DHCP, auth réseau, ces briques doivent démarrer de façon autonome.</strong> Un résolveur qui tourne dans le cluster ne peut pas être le résolveur <em>du</em> cluster.</p>
 </blockquote>
 <hr>
-<h2>Récapitulatif, qui résout quoi</h2>
+<h2 id="recapitulatif-qui-resout-quoi">Récapitulatif, qui résout quoi</h2>
 <table>
 <thead>
 <tr>
@@ -176,7 +170,7 @@ sudo systemctl start systemd-resolved
 </tbody>
 </table>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>DNS-over-HTTPS en upstream.</strong> Configurer Pi-hole pour chiffrer ses requêtes vers l'upstream (cloudflared), au lieu du DNS en clair vers <code>1.1.1.1</code>.</li>
 <li><strong>Redondance Pi-hole.</strong> Une seconde instance + <code>keepalived</code> pour que le blocage de pub survive à un crash. Attention à ne pas recréer une dépendance au cluster.</li>
@@ -184,32 +178,12 @@ sudo systemctl start systemd-resolved
 <li><strong>Métriques Pi-hole.</strong> Exporter les stats (requêtes bloquées, top domaines) vers Prometheus/Grafana pour visualiser ce que le réseau raconte.</li>
 <li><strong>Listes de blocage personnalisées.</strong> Au-delà des listes publiques, ajouter ses propres domaines (trackers spécifiques, pubs qui passent entre les mailles) à la main.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/vaultwarden/"><p><b>À lire ensuite</b><br>4 décembre 2025</p><div><h2>Héberger Vaultwarden, son gestionnaire de mots de passe maison</h2><p>Un coffre-fort Bitwarden chez soi, en un seul conteneur Rust. DOMAIN, ADMIN_TOKEN en Argon2id, et un backup SQLite cohérent même à chaud.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

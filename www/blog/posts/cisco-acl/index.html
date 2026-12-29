@@ -5,32 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Filtrer du trafic avec les ACL Cisco, sans routeur dédié — Dani Faria dos Santos</title>
   <meta name="description" content="Les bases des ACL Cisco, standard contre extended, wildcard mask, deny implicite en fin de liste, avec un exemple concret de restriction d&#39;accès SSH.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
+  <script defer src="/js/acl.js?v=1"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">réseau</span><span class="tag">cisco</span><span class="tag">ccna</span><span class="tag">acl</span><span class="tag">sécurité</span>
-      </div>
-      
-      <h1>Filtrer du trafic avec les ACL Cisco, sans routeur dédié</h1>
-      <p class="project-subtitle">1 août 2026</p>
-    </header>
-
-    <div class="blog-body">
-      <p>En révisant mes ACL pour la CCNA, un truc m'a frappé. C'est simple sur le papier (une liste de règles qui autorisent ou bloquent du trafic) mais plein de détails qui piègent tout le monde une fois en pratique. L'ordre des règles, le placement de l'ACL sur la bonne interface, le deny implicite qu'on ne voit jamais dans la config. Ce post reprend les bases, avec un exemple concret de restriction de l'accès SSH d'un routeur à une seule machine de management.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Filtrer du trafic avec les ACL Cisco, sans routeur dédié</h1><p>1 août 2026. réseau, cisco, ccna, acl, sécurité</p></div></header>
+<section class="bande e sim" aria-label="Simulateur d'ACL"><div class="in"><h2>Ce paquet passe-t-il ?</h2>
+<div><fieldset><legend>Adresse source du paquet</legend><div id="s-src"></div></fieldset><fieldset><legend>ACL appliquée</legend><div id="s-acl"></div></fieldset></div>
+<ol class="regles" id="regles"></ol><div class="verdict" id="verdict" aria-live="polite"></div></div></section>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#standard-vs-extended">Standard vs Extended</a><a href="#le-mot-cle-established">Le mot-clé established</a><a href="#le-wildcard-mask">Le wildcard mask</a><a href="#numbered-vs-named">Numbered vs Named</a><a href="#ou-appliquer-l-acl">Où appliquer l'ACL</a><a href="#exemple-concret-restreindre-l-acces-ssh">Exemple concret, restreindre l'accès SSH</a><a href="#le-piege-du-deny-implicite">Le piège du deny implicite</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>En révisant mes ACL pour la CCNA, un truc m'a frappé. C'est simple sur le papier (une liste de règles qui autorisent ou bloquent du trafic) mais plein de détails qui piègent tout le monde une fois en pratique. L'ordre des règles, le placement de l'ACL sur la bonne interface, le deny implicite qu'on ne voit jamais dans la config. Ce post reprend les bases, avec un exemple concret de restriction de l'accès SSH d'un routeur à une seule machine de management.</p>
 <p>On va voir.</p>
 <ol>
 <li>La différence entre ACL <strong>standard</strong> et <strong>extended</strong></li>
@@ -41,12 +39,12 @@
 <li>Un exemple concret de filtrage de l'accès SSH avec <code>access-class</code></li>
 </ol>
 <hr>
-<h2>Standard vs Extended</h2>
+<h2 id="standard-vs-extended">Standard vs Extended</h2>
 <p>Une ACL standard ne filtre que sur l'<strong>adresse source</strong>. Rien d'autre, pas de destination, pas de protocole, pas de port.</p>
-<pre><code class="language-ios">Router(config)# access-list access-list-number {deny | permit | remark text} source [source-wildcard] [log]
+<pre data-syntaxe data-t="Syntaxe"><code class="language-ios">Router(config)# access-list access-list-number {deny | permit | remark text} source [source-wildcard] [log]
 </code></pre>
 <p>Une ACL extended filtre sur beaucoup plus, protocole, source, destination, et même le port.</p>
-<pre><code class="language-ios">Router(config)# access-list access-list-number {deny | permit} protocol source [source-wildcard] [operator port] destination [destination-wildcard] [operator port] [established] [log]
+<pre data-syntaxe data-t="Syntaxe"><code class="language-ios">Router(config)# access-list access-list-number {deny | permit} protocol source [source-wildcard] [operator port] destination [destination-wildcard] [operator port] [established] [log]
 </code></pre>
 <p>La plage de numéros distingue les deux types.</p>
 <table>
@@ -68,9 +66,13 @@
 </tbody>
 </table>
 <p>Cette distinction numérique a une conséquence pratique directe sur le placement de l'ACL, un classique des questions CCNA, <strong>standard près de la destination, extended près de la source</strong>.</p>
-<pre><code>192.168.10.0/24 ── R1 ──── R2 ──── R3 ── 192.168.30.0/24
+<noscript><pre><code>192.168.10.0/24 ── R1 ──── R2 ──── R3 ── 192.168.30.0/24
 (subnet hôtes)                                 └── Serveur fichiers .30 et .100
-</code></pre>
+</code></pre></noscript><div class="topo"><div role="group" aria-label="Placement de l’ACL" id="t-choix"></div>
+<div class="scroll"><svg viewBox="0 0 1000 300" role="img" aria-label="Topologie : le réseau 192.168.10.0/24, les routeurs R1, R2 et R3, puis le réseau 192.168.30.0/24" id="t-svg"></svg></div>
+<p id="t-txt" aria-live="polite"></p>
+</div>
+
 <p>Prenons <code>192.168.10.5</code>, un hôte du réseau de gauche, et le besoin de lui interdire l'accès au serveur de fichiers <code>192.168.30.100</code>, sans toucher au reste de ses accès (internet, autres serveurs).</p>
 <p><strong>Le piège, une standard placée trop tôt sur R1, près de la source.</strong> Une ACL standard ne voit que la source, jamais la destination. La seule règle possible est « bloquer <code>192.168.10.5</code> », point. Appliquée sur R1, elle coupe cet hôte de <strong>tout</strong>, pas seulement du serveur de fichiers.</p>
 <pre><code class="language-ios">R1(config)# access-list 10 deny host 192.168.10.5
@@ -92,7 +94,7 @@ R1(config-if)# ip access-group 110 in
 </code></pre>
 <p>Le paquet indésirable est jeté dès R1, sans traverser R2 puis R3 pour rien. Sur un lien WAN payant ou saturé, c'est loin d'être un détail, autant jeter le trafic inutile le plus tôt possible plutôt que de lui faire consommer de la bande passante sur tout le trajet pour finalement être bloqué à la toute fin.</p>
 <hr>
-<h2>Le mot-clé established</h2>
+<h2 id="le-mot-cle-established">Le mot-clé established</h2>
 <p>Réservé aux ACL extended en TCP, <code>established</code> sert à faire du pseudo-stateful avec un outil qui, à la base, ne l'est pas du tout. Une ACL évalue chaque paquet indépendamment, sans mémoriser l'état d'une connexion.</p>
 <pre><code class="language-ios">Router(config)# access-list 110 permit tcp any 192.168.1.0 0.0.0.255 established
 Router(config)# access-list 110 deny ip any any
@@ -100,7 +102,7 @@ Router(config)# access-list 110 deny ip any any
 <p>Avec <code>established</code>, la règle ne matche que les segments TCP qui ont le flag <strong>ACK</strong> ou <strong>RST</strong> activé. Un paquet qui initie une connexion (un <code>SYN</code> tout seul, sans <code>ACK</code>) ne matche jamais cette règle. Le trafic retour d'une connexion lancée depuis l'intérieur passe donc (les <code>ACK</code> de la session), mais une tentative de connexion initiée depuis l'extérieur est bloquée, puisque son premier paquet <code>SYN</code> ne correspond à aucune ligne <code>permit</code>.</p>
 <p>C'est une astuce pratique, pas une vraie inspection stateful. Le routeur ne sait pas si une session TCP existe réellement, il regarde juste si un flag est positionné sur le paquet. Rien n'empêche un paquet forgé avec <code>ACK</code> activé mais sans connexion existante derrière de passer la règle. Pour du vrai suivi de session, il faut un firewall zone-based (ZBF) ou un firewall stateful classique, pas une ACL.</p>
 <hr>
-<h2>Le wildcard mask</h2>
+<h2 id="le-wildcard-mask">Le wildcard mask</h2>
 <p>C'est le point qui piège le plus de monde en CCNA, le wildcard mask n'est <strong>pas</strong> un masque de sous-réseau, c'est son inverse bit à bit.</p>
 <table>
 <thead>
@@ -131,7 +133,7 @@ Router(config)# access-list 10 permit 192.168.1.10 0.0.0.0
 </code></pre>
 <p>Les deux lignes sont strictement identiques, <code>host</code> est juste le raccourci pour un wildcard <code>0.0.0.0</code>, une correspondance exacte sur une seule adresse. Idem dans l'autre sens, <code>any</code> est le raccourci pour <code>0.0.0.0 255.255.255.255</code>, n'importe quelle adresse.</p>
 <hr>
-<h2>Numbered vs Named</h2>
+<h2 id="numbered-vs-named">Numbered vs Named</h2>
 <p>Une ACL numérotée est rapide à taper, mais impossible à éditer proprement. Sur les anciens IOS, il faut la supprimer entièrement (<code>no access-list 10</code>) pour corriger une seule ligne, ce qui coupe le trafic filtré pendant la manipulation. Une ACL nommée règle ce problème.</p>
 <pre><code class="language-ios">Router(config)# ip access-list standard MGMT-ACCESS
 Router(config-std-nacl)# permit host 192.168.1.10
@@ -142,7 +144,7 @@ Router(config-std-nacl)# deny any log
 </code></pre>
 <p>Cette ligne s'insère entre les séquences 10 et 20 existantes, sans toucher au reste.</p>
 <hr>
-<h2>Où appliquer l'ACL</h2>
+<h2 id="ou-appliquer-l-acl">Où appliquer l'ACL</h2>
 <p>Une ACL créée mais jamais appliquée ne fait rigoureusement rien. Deux points d'application courants.</p>
 <h3>Sur une interface</h3>
 <pre><code class="language-ios">Router(config)# interface GigabitEthernet0/1
@@ -151,11 +153,11 @@ Router(config-if)# ip access-group MGMT-ACCESS in
 <p><code>in</code> filtre le trafic qui <strong>entre</strong> sur l'interface, <code>out</code> celui qui en <strong>sort</strong>. Une ACL en <code>in</code> est évaluée avant la décision de routage, une ACL en <code>out</code> après. Le sens se choisit en fonction d'où on veut arrêter le trafic, pas juste par habitude.</p>
 <h3>Sur les lignes VTY (Telnet/SSH)</h3>
 <p>C'est le cas le plus utile en pratique, restreindre qui a le droit de se connecter en administration sur l'équipement.</p>
-<pre><code class="language-ios">R1(config-line)# access-class {access-list-number | access-list-name} { in | out }
+<pre data-syntaxe data-t="Syntaxe"><code class="language-ios">R1(config-line)# access-class {access-list-number | access-list-name} { in | out }
 </code></pre>
 <p>Contrairement à <code>ip access-group</code>, <code>access-class</code> ne s'applique pas à une interface physique mais aux lignes <code>vty</code> (les sessions Telnet/SSH entrantes). Une ACL extended n'a d'ailleurs pas grand intérêt ici. Sur les VTY, on filtre déjà implicitement sur le protocole de management, inutile de préciser un port. Une ACL standard suffit.</p>
 <hr>
-<h2>Exemple concret, restreindre l'accès SSH</h2>
+<h2 id="exemple-concret-restreindre-l-acces-ssh">Exemple concret, restreindre l'accès SSH</h2>
 <p>Testé en lab EVE-NG plutôt qu'en prod, se couper l'accès management à distance sur un routeur physique se répare rarement à distance. Seule la station de management <code>192.168.1.10</code> doit pouvoir se connecter en SSH sur <code>R1</code>, tout le reste bloqué.</p>
 <pre><code class="language-ios">R1(config)# ip access-list standard MGMT-ACCESS
 R1(config-std-nacl)# permit host 192.168.1.10
@@ -170,45 +172,25 @@ R1(config-line)# exit
 </code></pre>
 <p>Le <code>deny any log</code> n'est pas strictement nécessaire (voir la section suivante), mais il rend le blocage visible dans les logs, utile pour repérer une tentative de connexion depuis une IP non autorisée. <code>transport input ssh</code> coupe le Telnet en clair, <code>login local</code> force l'authentification par un compte local plutôt qu'un mot de passe de ligne partagé.</p>
 <hr>
-<h2>Le piège du deny implicite</h2>
+<h2 id="le-piege-du-deny-implicite">Le piège du deny implicite</h2>
 <p>Chaque ACL Cisco se termine par un <code>deny any</code> invisible, qui n'apparaît <strong>jamais</strong> dans <code>show running-config</code>. Si aucune règle explicite ne matche le paquet, il est jeté.</p>
 <pre><code class="language-ios">R1(config)# access-list 20 deny 192.168.1.50
 </code></pre>
 <p>Cette ACL, à elle seule, bloque <strong>tout le trafic</strong>, pas seulement <code>192.168.1.50</code>. La seule règle explicite est un <code>deny</code>, donc rien d'autre ne matche jamais un <code>permit</code>, et le deny implicite en fin de liste rattrape tout le reste. C'est l'erreur CCNA classique, écrire une liste de <code>deny</code> en pensant que ce qui n'est pas explicitement refusé reste autorisé par défaut. C'est l'inverse.</p>
 <p>L'ordre compte tout autant que le contenu. Une ACL est évaluée séquentiellement, ligne par ligne, et la <strong>première règle qui matche gagne</strong>, le reste de la liste n'est même pas regardé. Une règle trop large placée en haut peut rendre inutile tout ce qui suit.</p>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>Vérifier une ACL en place.</strong> <code>show ip interface GigabitEthernet0/1</code> liste les ACL appliquées par sens (in/out), <code>show access-lists</code> affiche le compteur de matchs par ligne, précieux pour savoir si une règle sert vraiment.</li>
 <li><strong>Le même principe ailleurs.</strong> RouterOS (MikroTik) applique la même logique de règles évaluées dans l'ordre, premier match gagnant, comme dans <a href="/blog/posts/mikrotik-segmentation/">la segmentation de mon homelab</a>. Le vocabulaire change, la logique reste.</li>
 <li><strong>Aller plus loin que l'ACL.</strong> Pour du filtrage plus fin que source/destination/port, il faut sortir du monde des ACL et passer à un firewall stateful ou une solution basée sur l'identité (802.1X, sujet d'un <a href="/blog/posts/8021x-radius-keycloak/">article dédié</a>).</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/golang-introduction/"><p><b>À lire ensuite</b><br>7 juillet 2026</p><div><h2>Introduction à Go</h2><p>Tour des bases du langage Go, des types aux goroutines, en passant par les structs et la gestion d&#39;erreurs.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

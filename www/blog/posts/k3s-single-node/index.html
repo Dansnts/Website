@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monter un cluster K3s single-node — Dani Faria dos Santos</title>
   <meta name="description" content="Pourquoi K3s plutôt que Kubernetes complet, le Traefik intégré, et la chaîne Packer → Terraform → Ansible qui mène au cluster.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">kubernetes</span><span class="tag">k3s</span>
-      </div>
-      
-      <h1>Monter un cluster K3s single-node</h1>
-      <p class="project-subtitle">1 juin 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Kubernetes en homelab, on croit souvent qu'il faut trois nœuds, etcd, un load-balancer et un week-end entier. Faux. Un <strong>cluster K3s single-node</strong> suffit largement, et se monte en quelques minutes si l'infra en dessous est bien posée.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Monter un cluster K3s single-node</h1><p>1 juin 2025. homelab, kubernetes, k3s</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#pourquoi-k3s">Pourquoi K3s ?</a><a href="#le-traefik-integre-l-ingress-offert">Le Traefik intégré, l'ingress offert</a><a href="#la-chaine-complete-packer-terraform-ansible-k3s">La chaîne complète, Packer, Terraform, Ansible, K3s</a><a href="#le-choix-single-node-ce-qu-on-gagne-ce-qu-on-perd">Le choix « single-node », ce qu'on gagne, ce qu'on perd</a><a href="#verifier-que-ca-tourne">Vérifier que ça tourne</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Kubernetes en homelab, on croit souvent qu'il faut trois nœuds, etcd, un load-balancer et un week-end entier. Faux. Un <strong>cluster K3s single-node</strong> suffit largement, et se monte en quelques minutes si l'infra en dessous est bien posée.</p>
 <p>Dans ce post, on assemble tout ce qu'on a vu jusqu'ici (Packer, Terraform, Ansible) pour arriver à un cluster K3s fonctionnel. On va voir.</p>
 <ol>
 <li>Pourquoi K3s plutôt que Kubernetes « complet »</li>
@@ -38,14 +32,14 @@
 <li>La chaîne Packer → Terraform → Ansible qui produit le cluster</li>
 <li>Ce qu'implique le choix « single-node »</li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Une VM Ubuntu/Debian (fournie par le template Packer + Terraform)</li>
 <li>Un réseau propre (fait par Ansible)</li>
 <li>L'envie de ne pas galérer</li>
 </ul>
 <hr>
-<h2>Pourquoi K3s ?</h2>
+<h2 id="pourquoi-k3s">Pourquoi K3s ?</h2>
 <p>Kubernetes « vanilla » (kubeadm) est fait pour la prod à grande échelle, composants séparés, etcd à gérer, une empreinte mémoire conséquente. Pour un homelab, c'est surdimensionné.</p>
 <p><strong>K3s</strong> est une distribution Kubernetes certifiée, empaquetée par Rancher, pensée pour l'edge et les petits environnements.</p>
 <ul>
@@ -55,13 +49,13 @@
 <li><strong>100 % compatible.</strong> C'est du vrai Kubernetes. <code>kubectl</code>, les manifests, Helm, tout fonctionne à l'identique.</li>
 </ul>
 <p>L'installation tient en une ligne, et c'est justement celle qu'on a mise dans le cloud-init Terraform.</p>
-<pre><code class="language-yaml">runcmd:
+<pre data-t="YAML"><code class="language-yaml">runcmd:
   - curl -sfL https://get.k3s.io | sh -
   - systemctl enable k3s
 </code></pre>
 <p>Une ligne, <code>Enter</code>, et on a un cluster Kubernetes qui tourne. C'est tout.</p>
 <hr>
-<h2>Le Traefik intégré, l'ingress offert</h2>
+<h2 id="le-traefik-integre-l-ingress-offert">Le Traefik intégré, l'ingress offert</h2>
 <p>Voilà un des gros arguments de K3s, il embarque <strong>Traefik</strong> comme ingress controller par défaut. Sur un Kubernetes classique, il faudrait installer soi-même un ingress controller (nginx, Traefik…), le configurer, gérer son service. Avec K3s, il est déjà là au premier boot.</p>
 <p>Concrètement, dès que le cluster démarre.</p>
 <ul>
@@ -74,7 +68,7 @@
 <p>K3s embarque aussi un LoadBalancer simpliste (ServiceLB / Klipper). En homelab avec plusieurs services à exposer sur des IPs dédiées, je lui préfère MetalLB, mais c'est un autre sujet. L'important, le socle ingress est fourni.</p>
 </blockquote>
 <hr>
-<h2>La chaîne complète, Packer, Terraform, Ansible, K3s</h2>
+<h2 id="la-chaine-complete-packer-terraform-ansible-k3s">La chaîne complète, Packer, Terraform, Ansible, K3s</h2>
 <p>Le cluster n'apparaît pas par magie. Il est le résultat d'une <strong>chaîne d'outils</strong>, chacun à sa place. C'est le fil rouge de tous les articles précédents, assemblé.</p>
 <pre><code>[Packer]     construit une golden image Debian 12
    │         (paquets, qemu-agent, cloud-init, nettoyée)
@@ -124,14 +118,14 @@ Cluster K3s prêt : kubectl, ArgoCD, les services
 </table>
 <p>La beauté du truc, tout est dans Git. Détruire la VM et la recréer à l'identique, c'est <code>terraform apply</code> puis deux <code>ansible-playbook</code>. Aucune étape manuelle, aucune connaissance dans ma tête.</p>
 <p>Le cloud-init installe aussi de quoi utiliser <code>kubectl</code> directement.</p>
-<pre><code class="language-yaml">runcmd:
+<pre data-t="YAML"><code class="language-yaml">runcmd:
   - mkdir -p /home/dani/.kube
   - cp /etc/rancher/k3s/k3s.yaml /home/dani/.kube/config
   - chown -R dani:dani /home/dani/.kube
 </code></pre>
 <p>Il ne reste qu'à récupérer ce <code>k3s.yaml</code>, remplacer <code>127.0.0.1</code> par l'IP du node, et le merger dans son <code>~/.kube/config</code> local pour piloter le cluster à distance.</p>
 <hr>
-<h2>Le choix « single-node », ce qu'on gagne, ce qu'on perd</h2>
+<h2 id="le-choix-single-node-ce-qu-on-gagne-ce-qu-on-perd">Le choix « single-node », ce qu'on gagne, ce qu'on perd</h2>
 <p>Soyons honnêtes sur le compromis.</p>
 <p><strong>Ce qu'on gagne.</strong></p>
 <ul>
@@ -151,7 +145,7 @@ Cluster K3s prêt : kubectl, ArgoCD, les services
 </blockquote>
 <p>Si un jour le besoin de HA se fait sentir, K3s sait faire du multi-node, on bascule le datastore sur etcd embarqué et on ajoute des serveurs avec un token. Mais ça, ce sera quand j'en aurai vraiment besoin, pas avant.</p>
 <hr>
-<h2>Vérifier que ça tourne</h2>
+<h2 id="verifier-que-ca-tourne">Vérifier que ça tourne</h2>
 <pre><code class="language-bash"># Sur le node
 sudo k3s kubectl get nodes
 sudo k3s kubectl get pods -A
@@ -161,38 +155,18 @@ sudo k3s kubectl get pods -n kube-system | grep traefik
 </code></pre>
 <p>Un node <code>Ready</code>, Traefik en <code>Running</code>, le socle est prêt à accueillir les services.</p>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>GitOps avec ArgoCD.</strong> Plutôt que <code>kubectl apply</code> à la main, faire synchroniser le cluster sur le repo Git. La suite logique du « tout est dans Git ».</li>
 <li><strong>MetalLB et cert-manager.</strong> Remplacer le LoadBalancer basique de K3s pour exposer proprement plusieurs services sur des IPs dédiées, et générer/renouveler automatiquement les certificats TLS (wildcard Let's Encrypt).</li>
 <li><strong>Multi-node.</strong> Le jour où la HA compte, ajouter des nodes avec etcd embarqué et un token d'agent.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/packer-golden-image/"><p><b>À lire ensuite</b><br>21 mai 2025</p><div><h2>Construire une golden image Debian 12 avec Packer</h2><p>Un template versionné, installé automatiquement au preseed et nettoyé pour être cloné à l&#39;infini.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

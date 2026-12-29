@@ -2,23 +2,26 @@
 layout: base.njk
 title: Blog
 ---
-<div class="blog-index-wrap">
-  <div class="cv-section-top" style="padding-top:0.5rem">
-    <div class="cv-section-top-left">
-      <h2 class="page-section-title">Blog</h2>
-      <p class="cv-section-sub">Notes techniques, retours d'expérience et explorations.</p>
-    </div>
-  </div>
-
-  <ul class="post-list">
-    {%- for post in collections.post | reverse %}
-    <li data-anim="up">
-      <div class="post-date">{{ post.date | dateStr }}</div>
-      <a href="/blog{{ post.url }}">{{ post.data.title }}</a>
-      {% if post.data.description %}
-      <p class="post-desc">{{ post.data.description }}</p>
-      {% endif %}
-    </li>
-    {%- endfor %}
-  </ul>
-</div>
+{%- set liste = collections.post | reverse %}
+{%- set dernier = liste | first %}
+<main class="bl">
+<header class="haut f"><div class="in"><nav aria-label="Navigation du blog"><a href="/">Dani Faria dos Santos</a><a href="/#projects" data-i18n="nav-projects">Projets</a><a href="/#contact" data-i18n="nav-contact">Contact</a>{% include "outils.njk" %}</nav>
+<div class="mot"><h1>Blog</h1><p>Notes techniques, retours d'expérience et explorations.</p></div>
+{% include "fenetres.svg" %}</div></header>
+<section class="bande a"><div class="in"><a class="une" href="/blog{{ dernier.url }}"><p><b>Dernier article</b><br>{{ dernier.date | dateStr }}{% if sujets[dernier.fileSlug] %}, {{ sujets[dernier.fileSlug] | lower }}{% endif %}</p>
+<div><h2>{{ dernier.data.title }}</h2><p>{{ dernier.data.description }}</p></div></a></div></section>
+<section class="bande p"><div class="in">
+<div class="filtres"><label for="cherche"><input id="cherche" type="search" placeholder="Chercher un article" aria-label="Chercher un article"></label></div>
+<div class="filtres" id="sujets" role="group" aria-label="Filtrer par sujet"></div>
+<p id="compte" aria-live="polite">{{ liste.length }} articles</p>
+<div id="articles">
+{%- for groupe in liste | parAnnee %}
+<div class="annee"><b class="n">{{ groupe.annee }}</b><ul>
+{%- for post in groupe.posts %}
+{%- set sujet = post.data.sujet or sujets[post.fileSlug] or "Divers" %}
+<li data-sujet="{{ sujet }}"><a href="/blog{{ post.url }}"><h3>{{ post.data.title }}</h3><span>{{ post.date | jourMois }}</span><p>{{ post.data.description }}</p><b>{{ sujet }}</b></a></li>
+{%- endfor %}
+</ul></div>
+{%- endfor %}
+</div></div></section>
+</main>

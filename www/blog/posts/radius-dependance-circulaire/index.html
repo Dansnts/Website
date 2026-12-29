@@ -5,34 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dépendance circulaire entre RADIUS et 802.1X — Dani Faria dos Santos</title>
   <meta name="description" content="Retour d&#39;expérience, mettre son serveur RADIUS derrière son propre 802.1X crée un deadlock dont on ne sort pas tout seul.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">réseau</span><span class="tag">802.1x</span><span class="tag">radius</span><span class="tag">retour-experience</span>
-      </div>
-      
-      <h1>Dépendance circulaire entre RADIUS et 802.1X</h1>
-      <p class="project-subtitle">21 mars 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Cet article est un retour d'expérience, pas un tutoriel. Il raconte une erreur d'architecture qui semble anodine et qui peut te couper complètement du réseau, sans porte de sortie logicielle. Le genre de piège qu'on ne voit pas venir, jusqu'à ce qu'on soit dedans.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Dépendance circulaire entre RADIUS et 802.1X</h1><p>21 mars 2025. homelab, réseau, 802.1x, radius, retour-experience</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#le-decor">Le décor</a><a href="#l-enchainement-fatal">L'enchaînement fatal</a><a href="#pourquoi-c-est-un-piege-si-courant">Pourquoi c'est un piège si courant</a><a href="#la-solution-casser-le-cycle-sur-un-port">La solution, casser le cycle sur un port</a><a href="#fail-closed-contre-fail-open-le-vrai-arbitrage">Fail-closed contre fail-open, le vrai arbitrage</a><a href="#ce-que-j-en-retiens">Ce que j'en retiens</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Cet article est un retour d'expérience, pas un tutoriel. Il raconte une erreur d'architecture qui semble anodine et qui peut te couper complètement du réseau, sans porte de sortie logicielle. Le genre de piège qu'on ne voit pas venir, jusqu'à ce qu'on soit dedans.</p>
 <p>Le contexte, j'ai monté du 802.1X sur les ports de mon switch, avec FreeRADIUS comme serveur d'authentification (voir l'article précédent). FreeRADIUS tourne dans mon cluster Kubernetes. Et c'est là que le piège se referme.</p>
-<h2>Le décor</h2>
+<h2 id="le-decor">Le décor</h2>
 <p>Trois faits, chacun anodin.</p>
 <ol>
 <li>Le <strong>serveur RADIUS</strong> (FreeRADIUS) tourne <strong>dans Kubernetes</strong>, sur le node K3s.</li>
@@ -40,7 +34,7 @@
 <li>Les ports du switch exigent une <strong>authentification RADIUS</strong> pour laisser passer le trafic.</li>
 </ol>
 <p>Tu vois déjà le problème se dessiner ? Le serveur qui autorise les ports dépend d'un port qui a besoin de ce serveur pour s'ouvrir. Un serpent qui se mord la queue, sauf que le serpent héberge aussi mes conteneurs.</p>
-<h2>L'enchaînement fatal</h2>
+<h2 id="l-enchainement-fatal">L'enchaînement fatal</h2>
 <p>Imaginons que FreeRADIUS redémarre (mise à jour, crash, reboot du node). Voici ce qui se passe.</p>
 <pre><code>FreeRADIUS down
       │
@@ -68,7 +62,7 @@ impossible de redémarrer FreeRADIUS (pas de réseau, pas d'image)
 </code></pre>
 <p>C'est une <strong>dépendance circulaire</strong> classique, mais particulièrement vicieuse, elle ne se déclenche qu'au <em>pire</em> moment, quand RADIUS est déjà tombé, et aucune action logicielle ne permet d'en sortir. Le node est isolé. Pas de SSH, pas de <code>kubectl</code>, pas d'internet.</p>
 <p>La seule issue à ce stade, un accès physique/console au switch pour désactiver 802.1X à la main. En pleine nuit, ce n'est pas idéal, et on devine à quelle heure ces choses-là arrivent toujours.</p>
-<h2>Pourquoi c'est un piège si courant</h2>
+<h2 id="pourquoi-c-est-un-piege-si-courant">Pourquoi c'est un piège si courant</h2>
 <p>Ce genre de deadlock revient dès qu'un service d'infrastructure critique <strong>dépend de la chose qu'il rend possible</strong>.</p>
 <ul>
 <li>Le DNS qui tourne sur une machine dont l'adresse se résout par DNS.</li>
@@ -76,11 +70,11 @@ impossible de redémarrer FreeRADIUS (pas de réseau, pas d'image)
 <li>Le serveur d'auth réseau qui est derrière l'auth réseau qu'il fournit.</li>
 </ul>
 <p>Le point commun, ça marche parfaitement tant que tout tourne. Le problème n'apparaît qu'au redémarrage à froid ou après une panne, exactement quand on a le moins envie de déboguer.</p>
-<h2>La solution, casser le cycle sur un port</h2>
+<h2 id="la-solution-casser-le-cycle-sur-un-port">La solution, casser le cycle sur un port</h2>
 <p>Il faut qu'<strong>au moins un port</strong>, celui du serveur RADIUS lui-même, ne dépende pas de RADIUS pour fonctionner. Deux approches, que j'ai combinées.</p>
 <h3>1. Sortir le node du 802.1X, le mettre en MAB</h3>
 <p>Plutôt que du 802.1X (qui exige que RADIUS valide un login), le port du node K8s est passé en <strong>MAB</strong> (auth par adresse MAC). C'est moins strict, mais surtout, sur MikroTik, on peut le faire avec un simple <strong>filtre de bridge par MAC</strong>, qui ne dépend pas du tout de RADIUS.</p>
-<pre><code class="language-rsc"># ether2 : serveur K8s, whitelist MAC au niveau du bridge, PAS de dot1x
+<pre data-t="RouterOS"><code class="language-rsc"># ether2 : serveur K8s, whitelist MAC au niveau du bridge, PAS de dot1x
 /interface bridge filter
 add chain=input   in-interface=ether2 src-mac-address=!fc:9d:05:63:b3:bf action=drop
 add chain=forward in-interface=ether2 src-mac-address=!fc:9d:05:63:b3:bf action=drop
@@ -89,11 +83,11 @@ add chain=forward in-interface=ether2 src-mac-address=!fc:9d:05:63:b3:bf action=
 <p>Les autres ports (<code>ether3-5</code>), eux, restent en vrai 802.1X. Seul le port qui héberge l'infra RADIUS est exempté. On ne sacrifie la sécurité que là où c'est strictement nécessaire, pas partout par flemme.</p>
 <h3>2. Le filet de sécurité, <code>auth-timeout-action=allow</code></h3>
 <p>Si un jour je veux quand même mettre le node en 802.1X, il existe un garde-fou côté MikroTik, dire au port « si le serveur RADIUS ne répond pas dans le délai, <strong>ouvre</strong> le port au lieu de le fermer ».</p>
-<pre><code class="language-rsc">/interface dot1x server set interface=ether2 auth-timeout-action=allow
+<pre data-t="RouterOS"><code class="language-rsc">/interface dot1x server set interface=ether2 auth-timeout-action=allow
 </code></pre>
 <p><code>auth-timeout-action=allow</code> inverse le comportement par défaut. Normalement, pas de réponse RADIUS = port fermé (fail-closed). Là, on passe en <strong>fail-open</strong> sur ce port précis, le timeout ouvre le port. RADIUS peut tomber, le node garde le réseau, et peut redémarrer FreeRADIUS lui-même.</p>
 <p>Le compromis est explicite, fail-open, c'est moins sûr, si RADIUS tombe, ce port n'est plus protégé du tout. On ne l'active que sur le port de l'infra critique, jamais sur les ports clients.</p>
-<h2>Fail-closed contre fail-open, le vrai arbitrage</h2>
+<h2 id="fail-closed-contre-fail-open-le-vrai-arbitrage">Fail-closed contre fail-open, le vrai arbitrage</h2>
 <p>Toute la leçon tient dans ce choix.</p>
 <table>
 <thead>
@@ -117,7 +111,7 @@ add chain=forward in-interface=ether2 src-mac-address=!fc:9d:05:63:b3:bf action=
 </tbody>
 </table>
 <p>La sécurité par défaut (fail-closed) est la bonne, sauf pour le maillon dont dépend la sécurité elle-même. Là, il faut accepter un fail-open, sinon on se verrouille dehors soi-même, le pire genre d'incident, celui qu'on s'inflige.</p>
-<h2>Ce que j'en retiens</h2>
+<h2 id="ce-que-j-en-retiens">Ce que j'en retiens</h2>
 <ul>
 <li><strong>Cartographier les dépendances de démarrage à froid.</strong> Se poser la question, « si tout est éteint et que je rallume, dans quel ordre ça doit remonter ? ». Si A a besoin de B qui a besoin de A, il y a un problème.</li>
 <li><strong>Un service d'infra ne doit jamais dépendre de ce qu'il fournit.</strong> DNS, DHCP, auth réseau, ces briques doivent pouvoir démarrer de façon autonome.</li>
@@ -125,38 +119,18 @@ add chain=forward in-interface=ether2 src-mac-address=!fc:9d:05:63:b3:bf action=
 <li><strong>Le pire moment est le seul moment.</strong> Ces bugs ne se manifestent qu'en panne. Les tester volontairement, couper RADIUS et vérifier qu'on s'en sort, coûte moins cher que de les découvrir pendant une vraie panne.</li>
 </ul>
 <p>Mon garde-fou actuel, le node K8s est en MAB (filtre bridge, indépendant de RADIUS), et <code>auth-timeout-action=allow</code> est documenté comme prérequis avant toute réactivation du 802.1X sur ce port. Le cycle ne peut plus se refermer.</p>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>Un RADIUS secondaire hors-cluster.</strong> Héberger une instance FreeRADIUS de secours sur une machine qui n'est pas derrière 802.1X (le Proxmox lui-même, par exemple), pour la redondance.</li>
 <li><strong>Watchdog de démarrage.</strong> Un script au boot du node qui vérifie l'ordre des dépendances et alerte si un cycle est détecté.</li>
 <li><strong>Le même raisonnement pour le DNS.</strong> Mon Pi-hole tourne aussi dans K8s, j'en parle dans l'article sur le DNS à deux niveaux, où le node ne doit surtout pas utiliser Pi-hole comme résolveur.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/sqlite-backup-wal-safe/"><p><b>À lire ensuite</b><br>8 janvier 2025</p><div><h2>Sauvegarder une base SQLite live proprement</h2><p>Copier un fichier .sqlite3 pendant que l&#39;app écrit dedans, c&#39;est risquer une base corrompue. La solution : un initContainer et sqlite3 .backup.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

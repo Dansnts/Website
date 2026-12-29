@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Configurer ses hôtes avec Ansible de façon idempotente — Dani Faria dos Santos</title>
   <meta name="description" content="Des rôles réutilisables, du netplan qui remplace cloud-init, et pourquoi rejouer un playbook dix fois ne casse rien.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">ansible</span><span class="tag">iac</span>
-      </div>
-      
-      <h1>Configurer ses hôtes avec Ansible de façon idempotente</h1>
-      <p class="project-subtitle">9 juillet 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Terraform crée la VM, Packer fournit le template. Mais une fois la machine debout, il reste à la <strong>configurer</strong>, installer des outils, poser un DNS, déployer un exporter de métriques. On pourrait s'y connecter en SSH et taper les commandes. Sauf qu'au bout de trois machines, on ne sait plus laquelle a reçu quoi.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Configurer ses hôtes avec Ansible de façon idempotente</h1><p>9 juillet 2025. homelab, ansible, iac</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#l-inventaire-qui-sont-mes-machines">L'inventaire, qui sont mes machines</a><a href="#les-playbooks-quoi-appliquer-a-qui">Les playbooks, quoi appliquer à qui</a><a href="#les-roles-des-briques-reutilisables">Les rôles, des briques réutilisables</a><a href="#l-idempotence-concretement-le-creates">L'idempotence concrètement, le <code>creates</code></a><a href="#les-handlers-n-agir-que-si-ca-change">Les handlers, n'agir que si ça change</a><a href="#netplan-fixe-contre-cloud-init-reprendre-la-main-sur-le-reseau">Netplan fixe contre cloud-init, reprendre la main sur le réseau</a><a href="#le-flux-ansible">Le flux Ansible</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Terraform crée la VM, Packer fournit le template. Mais une fois la machine debout, il reste à la <strong>configurer</strong>, installer des outils, poser un DNS, déployer un exporter de métriques. On pourrait s'y connecter en SSH et taper les commandes. Sauf qu'au bout de trois machines, on ne sait plus laquelle a reçu quoi.</p>
 <p>Ansible résout ça avec deux idées, la configuration est <strong>décrite</strong> (pas exécutée à la main) et elle est <strong>idempotente</strong>, la rejouer dix fois donne toujours le même résultat, sans rien casser.</p>
 <p>Dans ce post, on configure deux hôtes du homelab (Proxmox et un node K3s) avec Ansible. On va voir.</p>
 <ol>
@@ -39,16 +33,16 @@
 <li>Ce que veut dire « idempotent » concrètement</li>
 <li>Remplacer la config réseau cloud-init par un netplan fixe</li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Ansible installé sur la machine</li>
 <li>Un accès SSH aux hôtes cibles</li>
 <li>Des VMs déjà provisionnées (voir les articles Terraform / Packer)</li>
 </ul>
 <hr>
-<h2>L'inventaire, qui sont mes machines</h2>
+<h2 id="l-inventaire-qui-sont-mes-machines">L'inventaire, qui sont mes machines</h2>
 <p>Tout part de l'inventaire, la liste des machines et comment s'y connecter.</p>
-<pre><code class="language-yaml">all:
+<pre data-t="YAML"><code class="language-yaml">all:
   children:
     proxmox:
       hosts:
@@ -65,16 +59,16 @@
 <p>Deux groupes, <code>proxmox</code> et <code>k3s</code>. Chacun avec sa façon de se connecter, Proxmox en <code>root</code>, le node K3s en <code>dani</code> avec <code>ansible_become: true</code> (Ansible fera <code>sudo</code> pour les tâches qui le demandent).</p>
 <p>Regrouper les machines permet de leur appliquer des configs différentes. C'est ce que font les playbooks.</p>
 <hr>
-<h2>Les playbooks, quoi appliquer à qui</h2>
+<h2 id="les-playbooks-quoi-appliquer-a-qui">Les playbooks, quoi appliquer à qui</h2>
 <p>Un playbook associe un groupe de machines à des rôles. C'est volontairement minimaliste.</p>
-<pre><code class="language-yaml"># proxmox.yml
+<pre data-t="YAML"><code class="language-yaml"># proxmox.yml
 - name: Configure Proxmox host
   hosts: proxmox
   roles:
     - common
     - node_exporter
 </code></pre>
-<pre><code class="language-yaml"># k3s.yml
+<pre data-t="YAML"><code class="language-yaml"># k3s.yml
 - name: Configure K3s node
   hosts: k3s
   roles:
@@ -85,11 +79,11 @@
 ansible-playbook -i ansible/inventory.yml ansible/k3s.yml
 </code></pre>
 <hr>
-<h2>Les rôles, des briques réutilisables</h2>
+<h2 id="les-roles-des-briques-reutilisables">Les rôles, des briques réutilisables</h2>
 <p>Un rôle, c'est un dossier avec une structure conventionnelle, <code>tasks/</code> (quoi faire), <code>defaults/</code> (variables par défaut), <code>handlers/</code> (actions déclenchées), <code>templates/</code> (fichiers à générer). Ansible connaît ces noms, pas besoin de les câbler.</p>
 <h3>Le rôle <code>common</code></h3>
 <p>Les paquets et le DNS que toute machine doit avoir.</p>
-<pre><code class="language-yaml">- name: Install common packages
+<pre data-t="YAML"><code class="language-yaml">- name: Install common packages
   apt:
     name:
       - lm-sensors
@@ -112,9 +106,9 @@ ansible-playbook -i ansible/inventory.yml ansible/k3s.yml
 </code></pre>
 <p><code>state: present</code> est le mot-clé de l'idempotence. On ne dit pas « installe » (une action), on dit « je veux que ce paquet <strong>soit</strong> présent » (un état). Si le paquet est déjà là, Ansible ne fait rien. Sinon, il l'installe.</p>
 <hr>
-<h2>L'idempotence concrètement, le <code>creates</code></h2>
+<h2 id="l-idempotence-concretement-le-creates">L'idempotence concrètement, le <code>creates</code></h2>
 <p>Regardons cette tâche du rôle <code>common</code>.</p>
-<pre><code class="language-yaml">- name: Run sensors-detect
+<pre data-t="YAML"><code class="language-yaml">- name: Run sensors-detect
   command: sensors-detect --auto
   args:
     creates: /etc/modules-load.d/lm_sensors.conf
@@ -125,16 +119,16 @@ ansible-playbook -i ansible/inventory.yml ansible/k3s.yml
 <p>La règle mentale, après un premier <code>ansible-playbook</code>, un second doit afficher <strong><code>changed=0</code></strong>. Si quelque chose change à chaque run, c'est que cette tâche n'est pas idempotente, et c'est un bug à corriger.</p>
 </blockquote>
 <hr>
-<h2>Les handlers, n'agir que si ça change</h2>
+<h2 id="les-handlers-n-agir-que-si-ca-change">Les handlers, n'agir que si ça change</h2>
 <p>Le rôle <code>node_exporter</code> illustre un autre pilier, les <em>handlers</em>, des actions qui ne se déclenchent que si une tâche a réellement changé quelque chose.</p>
-<pre><code class="language-yaml"># tasks/main.yml (extrait)
+<pre data-t="YAML"><code class="language-yaml"># tasks/main.yml (extrait)
 - name: Deploy systemd service
   template:
     src: node_exporter.service.j2
     dest: /etc/systemd/system/node_exporter.service
   notify: restart node_exporter
 </code></pre>
-<pre><code class="language-yaml"># handlers/main.yml
+<pre data-t="YAML"><code class="language-yaml"># handlers/main.yml
 - name: restart node_exporter
   systemd:
     name: node_exporter
@@ -143,7 +137,7 @@ ansible-playbook -i ansible/inventory.yml ansible/k3s.yml
 </code></pre>
 <p>Le <code>notify: restart node_exporter</code> ne redémarre le service <strong>que si</strong> le template a effectivement modifié le fichier. Si la config n'a pas bougé, pas de restart inutile. On ne casse pas un service qui tourne bien pour rien.</p>
 <p>Le service lui-même est généré depuis un template Jinja2, avec les collectors définis en variable.</p>
-<pre><code class="language-yaml"># defaults/main.yml
+<pre data-t="YAML"><code class="language-yaml"># defaults/main.yml
 node_exporter_version: &quot;1.8.2&quot;
 node_exporter_collectors:
   - hwmon
@@ -151,15 +145,15 @@ node_exporter_collectors:
   - filesystem
   - nvme
 </code></pre>
-<pre><code class="language-jinja"># templates/node_exporter.service.j2
+<pre data-t="Jinja"><code class="language-jinja"># templates/node_exporter.service.j2
 ExecStart=/usr/local/bin/node_exporter 
 </code></pre>
 <p>Changer la liste des collectors dans <code>defaults/</code>, rejouer le playbook, et le service est mis à jour et redémarré, uniquement parce que le fichier a changé.</p>
 <hr>
-<h2>Netplan fixe contre cloud-init, reprendre la main sur le réseau</h2>
+<h2 id="netplan-fixe-contre-cloud-init-reprendre-la-main-sur-le-reseau">Netplan fixe contre cloud-init, reprendre la main sur le réseau</h2>
 <p>Le rôle <code>k3s_node</code> règle un problème précis. Souvenons-nous, cloud-init a configuré le réseau au premier boot (via Terraform). Mais <strong>cloud-init peut re-toucher au réseau</strong> à un reboot ultérieur, et on ne veut pas de ça sur un node K8s dont l'IP doit être gravée dans le marbre.</p>
 <p>La solution en deux temps, poser un netplan fixe, <strong>et</strong> dire à cloud-init de ne plus s'en mêler.</p>
-<pre><code class="language-yaml">- name: Deploy netplan config
+<pre data-t="YAML"><code class="language-yaml">- name: Deploy netplan config
   template:
     src: netplan.j2
     dest: /etc/netplan/50-cloud-init.yaml
@@ -172,7 +166,7 @@ ExecStart=/usr/local/bin/node_exporter
     content: &quot;network: {config: disabled}\n&quot;
 </code></pre>
 <p>La première tâche écrit un netplan qui épingle l'IP à une <strong>adresse MAC</strong> précise.</p>
-<pre><code class="language-jinja">network:
+<pre data-t="Jinja"><code class="language-jinja">network:
   version: 2
   ethernets:
     :
@@ -193,14 +187,14 @@ ExecStart=/usr/local/bin/node_exporter
 <p>Le piège classique, sans désactiver cloud-init, on pose son netplan, tout marche, puis un reboot plus tard cloud-init réécrit par-dessus et l'IP saute. On coupe les deux sources de vérité pour n'en garder qu'une.</p>
 </blockquote>
 <p>Une variable importante à surveiller, le DNS du node.</p>
-<pre><code class="language-yaml"># defaults/main.yml
+<pre data-t="YAML"><code class="language-yaml"># defaults/main.yml
 k3s_dns: &quot;10.0.0.101&quot;   # Pi-hole
 </code></pre>
 <blockquote>
 <p><strong>Attention</strong>, <code>10.0.0.101</code> c'est Pi-hole, qui tourne <em>dans</em> le cluster K3s. Mettre Pi-hole comme DNS du node crée une dépendance circulaire au boot (le node a besoin de DNS pour démarrer K8s, mais le DNS est dans K8s). En pratique, le node doit pointer sur un DNS externe (<code>1.1.1.1</code>). À garder en tête selon l'ordre de démarrage.</p>
 </blockquote>
 <hr>
-<h2>Le flux Ansible</h2>
+<h2 id="le-flux-ansible">Le flux Ansible</h2>
 <pre><code>inventory.yml   → qui sont mes machines
       │
       V
@@ -216,38 +210,18 @@ tasks (état) + handlers (si changement) + templates
 rejouable à l'infini → changed=0 au 2e run
 </code></pre>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong><code>ansible-lint</code> et <code>--check</code>.</strong> Le linter attrape les tâches non idempotentes avant qu'elles ne mordent, et <code>ansible-playbook --check</code> montre ce qui <em>changerait</em> sans rien appliquer, un dry-run avant de lancer pour de vrai.</li>
 <li><strong>Ansible Vault.</strong> Pour chiffrer les secrets (mots de passe, tokens) directement dans le repo, au lieu de les garder à part.</li>
 <li><strong>Galaxy.</strong> Beaucoup de rôles courants (node_exporter inclus) existent déjà sur Ansible Galaxy. Réinventer la roue est un bon exercice, mais en prod on réutilise.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/k3s-single-node/"><p><b>À lire ensuite</b><br>1 juin 2025</p><div><h2>Monter un cluster K3s single-node</h2><p>Pourquoi K3s plutôt que Kubernetes complet, le Traefik intégré, et la chaîne Packer → Terraform → Ansible qui mène au cluster.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monter des partages TrueNAS SMB dans Kubernetes — Dani Faria dos Santos</title>
   <meta name="description" content="Brancher le stockage d&#39;un NAS sur ses pods via le CSI driver SMB : StorageClass, PVC statiques, et le piège de la version canary.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">kubernetes</span><span class="tag">stockage</span><span class="tag">truenas</span><span class="tag">smb</span>
-      </div>
-      
-      <h1>Monter des partages TrueNAS SMB dans Kubernetes</h1>
-      <p class="project-subtitle">24 juillet 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Un cluster single-node a un problème de stockage, les volumes <code>local-path</code> vivent sur le disque du node. Mes données volumineuses (photos, médias, sauvegardes), elles, sont sur un NAS TrueNAS séparé, exposé en SMB. Comment faire consommer ce stockage réseau par des pods Kubernetes ?</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Monter des partages TrueNAS SMB dans Kubernetes</h1><p>24 juillet 2025. homelab, kubernetes, stockage, truenas, smb</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#c-est-quoi-un-driver-csi">C'est quoi un driver CSI ?</a><a href="#les-credentials-smb">Les credentials SMB</a><a href="#deux-facons-de-consommer-un-partage">Deux façons de consommer un partage</a><a href="#le-piege-de-la-version-canary">Le piège de la version <code>canary</code></a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Un cluster single-node a un problème de stockage, les volumes <code>local-path</code> vivent sur le disque du node. Mes données volumineuses (photos, médias, sauvegardes), elles, sont sur un NAS TrueNAS séparé, exposé en SMB. Comment faire consommer ce stockage réseau par des pods Kubernetes ?</p>
 <p>La réponse tient dans le <strong>CSI driver SMB</strong>. Il permet à Kubernetes de monter des partages SMB comme des volumes, exactement comme n'importe quel PVC. Dans ce post.</p>
 <ol>
 <li>Le rôle d'un driver CSI</li>
@@ -38,14 +32,14 @@
 <li>Les PV/PVC statiques pour des partages existants</li>
 <li>Le piège de la version <code>canary</code></li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Un TrueNAS (ou tout serveur SMB) avec des partages configurés</li>
 <li>Des credentials SMB par partage</li>
 <li>Un cluster Kubernetes</li>
 </ul>
 <hr>
-<h2>C'est quoi un driver CSI ?</h2>
+<h2 id="c-est-quoi-un-driver-csi">C'est quoi un driver CSI ?</h2>
 <p>CSI (<em>Container Storage Interface</em>) est l'API standard par laquelle Kubernetes parle à un système de stockage. Le driver SMB traduit les demandes de volumes K8s en montages SMB vers le NAS.</p>
 <pre><code>Pod ──&gt; PVC ──&gt; CSI driver SMB ──&gt; montage //10.0.0.11/NAS ──&gt; TrueNAS
 </code></pre>
@@ -54,9 +48,9 @@
   | bash -s v1.16.0 --
 </code></pre>
 <hr>
-<h2>Les credentials SMB</h2>
+<h2 id="les-credentials-smb">Les credentials SMB</h2>
 <p>Chaque partage a son utilisateur dédié côté TrueNAS. Les credentials sont des Secrets K8s, scellés avec Sealed Secrets.</p>
-<pre><code class="language-yaml">kind: SealedSecret
+<pre data-t="YAML"><code class="language-yaml">kind: SealedSecret
 metadata:
   name: smb-creds-nas       # aussi smb-creds-media, smb-creds-logs
   namespace: homelab
@@ -67,10 +61,10 @@ spec:
 </code></pre>
 <p>Un secret par partage (<code>nas</code>, <code>media</code>, <code>logs</code>), chacun avec un utilisateur TrueNAS distinct. Cloisonnement voulu, un pod qui accède aux médias n'a pas les creds du partage de sauvegarde.</p>
 <hr>
-<h2>Deux façons de consommer un partage</h2>
+<h2 id="deux-facons-de-consommer-un-partage">Deux façons de consommer un partage</h2>
 <h3>1. StorageClass, provisioning dynamique</h3>
 <p>Une <code>StorageClass</code> permet de créer des volumes à la demande, un PVC déclenche automatiquement la création d'un sous-répertoire sur le partage.</p>
-<pre><code class="language-yaml">apiVersion: storage.k8s.io/v1
+<pre data-t="YAML"><code class="language-yaml">apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: csi-rawfile-default
@@ -90,7 +84,7 @@ mountOptions:
 <p><code>vers=3.0</code> force SMB 3.0 (chiffré, moderne). Sans ça, le mount peut négocier une version plus ancienne et moins sûre.</p>
 <h3>2. PV/PVC statique, brancher un partage existant</h3>
 <p>Pour un partage qui existe déjà et que je veux monter tel quel (mes données de sauvegarde), je déclare un PV explicite qui pointe dessus.</p>
-<pre><code class="language-yaml">apiVersion: v1
+<pre data-t="YAML"><code class="language-yaml">apiVersion: v1
 kind: PersistentVolume
 metadata:
   name: backup-source-pv
@@ -116,7 +110,7 @@ spec:
 <p>Quand utiliser quoi ? <strong>StorageClass</strong> pour les données applicatives que le pod crée (chaque app son volume). <strong>PV statique</strong> pour brancher un partage existant avec des données déjà là. Les deux cohabitent très bien.</p>
 </blockquote>
 <hr>
-<h2>Le piège de la version <code>canary</code></h2>
+<h2 id="le-piege-de-la-version-canary">Le piège de la version <code>canary</code></h2>
 <p>Retour d'expérience qui coûte cher, une bonne fois pour toutes. Beaucoup de tutos (et le README du projet lui-même, par défaut) installent le driver via l'URL <code>.../deploy/master/...</code> ou une balise <code>canary</code>. <strong>À éviter absolument.</strong></p>
 <p><code>canary</code> est la branche de développement du driver, instable, susceptible de casser d'un jour à l'autre sur un <code>apply</code>. Un matin, les montages SMB tombent sans que rien n'ait changé, juste parce que la <code>canary</code> a évolué.</p>
 <p><strong>Toujours pinner une version stable.</strong></p>
@@ -134,39 +128,19 @@ curl -skSL https://raw.githubusercontent.com/.../canary/... | bash -s canary --
 kubectl apply -f k8s/storageclass-smb.yaml
 </code></pre>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>NFS CSI.</strong> Pour des perfs supérieures sur des gros fichiers, NFS peut battre SMB, au prix d'une gestion des permissions plus délicate.</li>
 <li><strong>Snapshots.</strong> Côté TrueNAS (ZFS), planifier des snapshots des datasets pour un point de restauration côté stockage, en plus des backups applicatifs.</li>
 <li><strong>Les inodes SMB.</strong> Les montages SMB ont des inodes instables, ce qui pose problème aux outils de backup, un piège que j'aborde dans l'article sur les galères de backup SMB.</li>
 <li><strong>Sécuriser les credentials.</strong> Les secrets SMB sont scellés avec Sealed Secrets, voir l'article dédié.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/ansible-idempotent/"><p><b>À lire ensuite</b><br>9 juillet 2025</p><div><h2>Configurer ses hôtes avec Ansible de façon idempotente</h2><p>Des rôles réutilisables, du netplan qui remplace cloud-init, et pourquoi rejouer un playbook dix fois ne casse rien.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

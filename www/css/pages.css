@@ -1,0 +1,24 @@
+/* Blog, articles et pages projet : compléments au thème. Couleurs par variables uniquement. */
+.outils .mode{position:static}
+nav .outils{flex-wrap:wrap}
+.bl .fen{pointer-events:none}
+.bl .mot p{color:inherit}
+.som:empty{display:none}
+.txt{min-width:0;overflow-wrap:break-word}
+.txt>:first-child{margin-top:0}
+.txt a{color:inherit}
+.txt ol{margin-top:16px;padding-left:1.4em}
+.txt ol li{padding-left:6px}
+.txt ol li::before{content:none}
+.txt img{max-width:100%;height:auto}
+.txt blockquote{margin-top:20px;padding:2px 0 2px 20px;border-left:6px solid var(--accent)}
+.txt table{display:block;overflow-x:auto}
+/* Blocs de code avant (ou sans) terminal.js */
+.txt>pre,.txt noscript pre{margin:22px 0;padding:16px;overflow-x:auto;background:var(--encre);color:var(--papier);font:500 15px/1.75 "JetBrains Mono",Consolas,monospace}
+.txt pre code{padding:0;background:none;white-space:pre;font:inherit}
+.term pre{overflow-x:auto}
+.e .term,.txt .term{max-width:100%}
+.topo{margin-top:24px}
+.une p{overflow-wrap:break-word}
+.som{display:block;padding:0}
+.txt td+td{font-family:Archivo,Arial,sans-serif;font-size:17px}

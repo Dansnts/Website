@@ -5,40 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pièges des securityContext Kubernetes — Dani Faria dos Santos</title>
   <meta name="description" content="Durcir ses pods, c&#39;est bien, jusqu&#39;à ce qu&#39;un drop ALL fasse planter Postgres sans un message d&#39;erreur clair. Guide des pièges vécus.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">kubernetes</span><span class="tag">sécurité</span><span class="tag">securitycontext</span>
-      </div>
-      
-      <h1>Pièges des securityContext Kubernetes</h1>
-      <p class="project-subtitle">2 août 2024</p>
-    </header>
-
-    <div class="blog-body">
-      <p>On lit partout qu'il faut durcir ses pods avec <code>runAsNonRoot</code>, <code>allowPrivilegeEscalation: false</code>, <code>capabilities: drop: [&quot;ALL&quot;]</code>. Bon conseil. Jusqu'au jour où on l'applique aveuglément et qu'un conteneur refuse de démarrer, avec un message d'erreur cryptique, ou pire, aucun message du tout.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>Pièges des securityContext Kubernetes</h1><p>2 août 2024. homelab, kubernetes, sécurité, securitycontext</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#durcir-sans-casser-le-principe">Durcir sans casser, le principe</a><a href="#quand-le-durcissement-complet-fonctionne">Quand le durcissement complet fonctionne</a><a href="#piege-n-1-postgres-et-l-uid-70">Piège n°1, Postgres et l'UID 70</a><a href="#piege-n-2-pi-hole-et-setcap">Piège n°2, Pi-hole et setcap</a><a href="#piege-n-3-les-images-qui-chown-au-demarrage-nginx-teamspeak">Piège n°3, les images qui chown au démarrage (nginx, TeamSpeak)</a><a href="#piege-n-4-wireguard-a-besoin-de-plus-de-capabilities-pas-de-moins">Piège n°4, WireGuard a besoin de plus de capabilities, pas de moins</a><a href="#la-regle-qui-resume-tout">La règle qui résume tout</a><a href="#comment-debugger-un-pod-qui-crashe-au-boot">Comment débugger un pod qui crashe au boot</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>On lit partout qu'il faut durcir ses pods avec <code>runAsNonRoot</code>, <code>allowPrivilegeEscalation: false</code>, <code>capabilities: drop: [&quot;ALL&quot;]</code>. Bon conseil. Jusqu'au jour où on l'applique aveuglément et qu'un conteneur refuse de démarrer, avec un message d'erreur cryptique, ou pire, aucun message du tout.</p>
 <p>Cet article est un catalogue de pièges <strong>vécus</strong> sur mon homelab. À chaque fois, un durcissement trop zélé, un service cassé, une subtilité qui explique pourquoi. Le but n'est pas de tout durcir. C'est de durcir <em>juste ce qu'il faut</em>.</p>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Des bases sur les <code>securityContext</code> K8s</li>
 <li>L'envie de comprendre <em>pourquoi</em> un pod crashe, pas juste de copier-coller</li>
 </ul>
 <hr>
-<h2>Durcir sans casser, le principe</h2>
+<h2 id="durcir-sans-casser-le-principe">Durcir sans casser, le principe</h2>
 <p>Trois leviers de durcissement, et ce qu'ils font vraiment.</p>
 <table>
 <thead>
@@ -68,9 +62,9 @@
 </table>
 <p>Le problème vient presque toujours d'images qui font des opérations <strong>root au démarrage</strong> (chown, setcap, setgid) avant de laisser la main. Les durcir comme un service stateless les casse.</p>
 <hr>
-<h2>Quand le durcissement complet fonctionne</h2>
+<h2 id="quand-le-durcissement-complet-fonctionne">Quand le durcissement complet fonctionne</h2>
 <p>Vaultwarden ouvre le bal. Binaire Rust statique, il accepte le durcissement complet sans broncher.</p>
-<pre><code class="language-yaml">securityContext:
+<pre data-t="YAML"><code class="language-yaml">securityContext:
   runAsNonRoot: true
   runAsUser: 65534
   runAsGroup: 65534
@@ -82,14 +76,14 @@
 </code></pre>
 <p>Vaultwarden ne fait aucune opération root au boot, il écoute, point final. Donc <code>drop ALL</code> + <code>runAsUser</code> arbitraire = aucun problème. <strong>C'est le cas idéal, et malheureusement pas la majorité.</strong></p>
 <hr>
-<h2>Piège n°1, Postgres et l'UID 70</h2>
+<h2 id="piege-n-1-postgres-et-l-uid-70">Piège n°1, Postgres et l'UID 70</h2>
 <p>Un cas classique. <code>postgres:16-alpine</code> tourne en <strong>UID 70</strong> (pas 999 comme la version Debian). Son entrypoint fait un <code>chown</code> du data dir en root, <em>puis</em> drop vers l'utilisateur postgres.</p>
 <p>Imposer <code>runAsUser: 999</code> + <code>drop ALL</code> déclenche ceci.</p>
 <pre><code>FATAL: data directory has wrong ownership
 </code></pre>
 <p>L'entrypoint ne peut plus chown (pas la capability), et l'UID ne correspond pas. Crash.</p>
 <p><strong>Solution.</strong> Ne pas mettre de securityContext qui force l'UID, laisser l'image gérer.</p>
-<pre><code class="language-yaml">#  Pour postgres:alpine, laisser tranquille
+<pre data-t="YAML"><code class="language-yaml">#  Pour postgres:alpine, laisser tranquille
 securityContext:
   allowPrivilegeEscalation: false
   # PAS de runAsUser, PAS de drop ALL
@@ -98,20 +92,20 @@ securityContext:
 <p>La leçon, <strong>vérifier l'UID réel de l'image avant de forcer quoi que ce soit.</strong> <code>docker run --rm postgres:16-alpine id</code> te dit tout de suite en quel utilisateur elle tourne.</p>
 </blockquote>
 <hr>
-<h2>Piège n°2, Pi-hole et setcap</h2>
+<h2 id="piege-n-2-pi-hole-et-setcap">Piège n°2, Pi-hole et setcap</h2>
 <p>pihole-FTL utilise <code>setcap</code> et <code>setgid</code> au démarrage pour se lier au port 53 en tant que non-root.</p>
 <ul>
 <li><code>allowPrivilegeEscalation: false</code> → bloque <code>setcap</code> → FTL ne démarre pas.</li>
 <li><code>drop ALL</code> → retire <code>CAP_SETGID</code> → « Unable to set group list ».</li>
 </ul>
 <p><strong>Solution.</strong> Aucun securityContext restrictif, et une variable pour contourner le problème.</p>
-<pre><code class="language-yaml">env:
+<pre data-t="YAML"><code class="language-yaml">env:
   - name: DNSMASQ_USER
     value: &quot;root&quot;
 # et surtout : pas de allowPrivilegeEscalation: false, pas de drop ALL
 </code></pre>
 <hr>
-<h2>Piège n°3, les images qui chown au démarrage (nginx, TeamSpeak)</h2>
+<h2 id="piege-n-3-les-images-qui-chown-au-demarrage-nginx-teamspeak">Piège n°3, les images qui chown au démarrage (nginx, TeamSpeak)</h2>
 <p>Beaucoup d'images font un <code>chown</code> de leur répertoire de travail au boot.</p>
 <ul>
 <li><strong>nginx</strong> (image root) chown <code>/var/cache/nginx</code> → besoin de <code>CAP_CHOWN</code>.</li>
@@ -119,21 +113,21 @@ securityContext:
 </ul>
 <p>Un <code>drop ALL</code> retire <code>CAP_CHOWN</code>, et le conteneur plante au démarrage.</p>
 <p><strong>Solution.</strong> Garder <code>allowPrivilegeEscalation: false</code> mais <strong>pas</strong> de <code>drop ALL</code>.</p>
-<pre><code class="language-yaml">securityContext:
+<pre data-t="YAML"><code class="language-yaml">securityContext:
   allowPrivilegeEscalation: false
   # pas de drop ALL, l'image a besoin de CAP_CHOWN au boot
 </code></pre>
 <hr>
-<h2>Piège n°4, WireGuard a besoin de plus de capabilities, pas de moins</h2>
+<h2 id="piege-n-4-wireguard-a-besoin-de-plus-de-capabilities-pas-de-moins">Piège n°4, WireGuard a besoin de plus de capabilities, pas de moins</h2>
 <p>Le cas symétrique. WireGuard (wg-easy) fait du NAT iptables, il lui faut <strong>plus</strong> de privilèges, pas moins.</p>
-<pre><code class="language-yaml">securityContext:
+<pre data-t="YAML"><code class="language-yaml">securityContext:
   capabilities:
     add: [&quot;NET_ADMIN&quot;, &quot;NET_RAW&quot;, &quot;SYS_MODULE&quot;]
   # et surtout PAS de allowPrivilegeEscalation: false (bloquerait iptables)
 </code></pre>
 <p><code>NET_ADMIN</code> et <code>NET_RAW</code> servent à manipuler les interfaces réseau et iptables, <code>SYS_MODULE</code> charge le module kernel wireguard. Ici, durcir reviendrait à empêcher le service de faire son travail.</p>
 <hr>
-<h2>La règle qui résume tout</h2>
+<h2 id="la-regle-qui-resume-tout">La règle qui résume tout</h2>
 <p>Après tous ces pièges, voici l'heuristique que j'applique.</p>
 <blockquote>
 <p><strong>Image stateless sans setup root</strong> (Go/Rust statiques, comme Vaultwarden) → durcissement complet, <code>drop ALL</code> + <code>runAsNonRoot</code> + <code>allowPrivilegeEscalation: false</code>.</p>
@@ -178,7 +172,7 @@ securityContext:
 </tbody>
 </table>
 <hr>
-<h2>Comment débugger un pod qui crashe au boot</h2>
+<h2 id="comment-debugger-un-pod-qui-crashe-au-boot">Comment débugger un pod qui crashe au boot</h2>
 <p>Quand un durcissement casse quelque chose, voici la démarche.</p>
 <pre><code class="language-bash"># Les logs du conteneur (souvent le message est là... ou pas)
 kubectl logs &lt;pod&gt; -n homelab --previous
@@ -193,39 +187,19 @@ docker run --rm &lt;image&gt; id
 <p>Le vrai piège de ces bugs, c'est qu'ils sont <strong>silencieux ou cryptiques</strong>. Un <code>CrashLoopBackOff</code> sans message clair, alors que la vraie cause est une capability manquante. Quand un pod refuse de démarrer <em>après</em> l'ajout d'un securityContext, c'est presque toujours ça. On l'enlève et on réintroduit les restrictions une par une.</p>
 </blockquote>
 <hr>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>Pod Security Standards.</strong> Les niveaux <code>baseline</code> / <code>restricted</code> de K8s, pour appliquer des politiques cohérentes à l'échelle d'un namespace.</li>
 <li><strong>seccomp profiles.</strong> Restreindre les appels système autorisés, un cran plus fin que les capabilities.</li>
 <li><strong>Distroless / rootless images.</strong> Choisir des images conçues pour tourner non-root dès le départ, qui acceptent le <code>drop ALL</code> sans broncher.</li>
 <li><strong>Un rootful à part.</strong> Isoler les rares services qui ont besoin de privilèges (wireguard) et durcir agressivement tout le reste.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/cisco-acl/"><p><b>À lire ensuite</b><br>1 août 2026</p><div><h2>Filtrer du trafic avec les ACL Cisco, sans routeur dédié</h2><p>Les bases des ACL Cisco, standard contre extended, wildcard mask, deny implicite en fin de liste, avec un exemple concret de restriction d&#39;accès SSH.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

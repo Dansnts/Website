@@ -5,32 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LoadBalancer bare-metal avec MetalLB — Dani Faria dos Santos</title>
   <meta name="description" content="Donner de vraies IP à ses services Kubernetes sur du matériel maison, et exposer autre chose que du HTTP.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
   <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=2">
+  <script src="/js/theme.js?v=1"></script>
+  <noscript><style>.outils,.filtres,.sim,#t-choix{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-  <a href="/blog/" class="back-link">&larr; Blog</a>
+<body>
 
-  <article class="project-detail">
-    <header class="project-hero">
-      
-      <div class="project-tags">
-        <span class="tag">post</span><span class="tag">homelab</span><span class="tag">kubernetes</span><span class="tag">réseau</span><span class="tag">metallb</span>
-      </div>
-      
-      <h1>LoadBalancer bare-metal avec MetalLB</h1>
-      <p class="project-subtitle">2 mai 2025</p>
-    </header>
-
-    <div class="blog-body">
-      <p>Sur un cloud public, déclarer un <code>Service type: LoadBalancer</code> provoque la création d'un vrai load-balancer avec une IP publique. Sur du bare-metal, un serveur chez soi, il ne se passe rien. Le service reste bloqué en <code>&lt;pending&gt;</code>, éternellement, faute de quelqu'un pour lui attribuer une IP.</p>
+<main class="art">
+<header class="tete f"><div class="in"><nav aria-label="Navigation de l'article"><a href="/blog/">Tous les articles</a><a href="/">Dani Faria dos Santos</a><a href="/#contact" data-i18n="nav-contact">Contact</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div>
+</nav>
+<h1>LoadBalancer bare-metal avec MetalLB</h1><p>2 mai 2025. homelab, kubernetes, réseau, metallb</p></div></header>
+<article class="bande p corps"><div class="in">
+<nav class="som" aria-label="Sommaire"><b>Sommaire</b><a href="#prerequis">Prérequis</a><a href="#le-probleme-a-resoudre">Le problème à résoudre</a><a href="#le-pool-d-adresses-et-le-mode-l2">Le pool d'adresses et le mode L2</a><a href="#assigner-une-ip-fixe-a-un-service">Assigner une IP fixe à un service</a><a href="#la-ou-metallb-devient-indispensable-le-non-http">Là où MetalLB devient indispensable, le non-HTTP</a><a href="#aller-plus-loin">Aller plus loin</a></nav>
+<div class="txt"><p>Sur un cloud public, déclarer un <code>Service type: LoadBalancer</code> provoque la création d'un vrai load-balancer avec une IP publique. Sur du bare-metal, un serveur chez soi, il ne se passe rien. Le service reste bloqué en <code>&lt;pending&gt;</code>, éternellement, faute de quelqu'un pour lui attribuer une IP.</p>
 <p><strong>MetalLB</strong> comble ce trou. Il donne à Kubernetes la capacité de distribuer des IP du réseau local aux services <code>LoadBalancer</code>. Dans ce post.</p>
 <ol>
 <li>Le problème du <code>type: LoadBalancer</code> en bare-metal</li>
@@ -38,21 +32,21 @@
 <li>Assigner une IP fixe à un service</li>
 <li>Exposer des services <strong>non-HTTP</strong> (VPN, voix), là où MetalLB brille</li>
 </ol>
-<h2>Prérequis</h2>
+<h2 id="prerequis">Prérequis</h2>
 <ul>
 <li>Un cluster K3s (ou tout Kubernetes bare-metal)</li>
 <li>Une plage d'IP libre sur le LAN (hors DHCP)</li>
 <li>MetalLB installé</li>
 </ul>
-<h2>Le problème à résoudre</h2>
+<h2 id="le-probleme-a-resoudre">Le problème à résoudre</h2>
 <p>Traefik gère très bien le HTTP/HTTPS via les Ingress. Mais tout n'est pas du HTTP, un serveur WireGuard écoute en UDP, un serveur vocal aussi. Ces services ont besoin de <strong>leur propre IP</strong>, pas d'un routage par nom d'hôte.</p>
 <pre><code>Service type: LoadBalancer  ──sans MetalLB──&gt; &lt;pending&gt; (jamais d'IP)
 Service type: LoadBalancer  ──avec MetalLB──&gt; 10.0.0.102 (IP du LAN)
 </code></pre>
 <p>MetalLB pioche dans un pool d'IP qu'on lui réserve et les attribue aux services. Simple sur le papier, mais ça change tout pour exposer proprement.</p>
-<h2>Le pool d'adresses et le mode L2</h2>
+<h2 id="le-pool-d-adresses-et-le-mode-l2">Le pool d'adresses et le mode L2</h2>
 <p>La config MetalLB tient en deux ressources. D'abord, le <strong>pool</strong> d'IP disponibles.</p>
-<pre><code class="language-yaml">apiVersion: metallb.io/v1beta1
+<pre data-t="YAML"><code class="language-yaml">apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
 metadata:
   name: homelab-pool
@@ -62,7 +56,7 @@ spec:
     - 10.0.0.100-10.0.0.110
 </code></pre>
 <p>Puis le mode d'annonce, ici <strong>L2 (layer 2)</strong>.</p>
-<pre><code class="language-yaml">apiVersion: metallb.io/v1beta1
+<pre data-t="YAML"><code class="language-yaml">apiVersion: metallb.io/v1beta1
 kind: L2Advertisement
 metadata:
   name: homelab-l2
@@ -74,9 +68,9 @@ spec:
 <p><code>addresses: 10.0.0.100-10.0.0.110</code>, la plage réservée. <strong>Crucial</strong>, ces IP doivent être <em>hors</em> de la plage DHCP du routeur. Chez moi, le DHCP du MikroTik distribue <code>10.0.0.200-250</code>, donc <code>100-110</code> est libre. Aucun conflit possible, alors qu'un chevauchement entre les deux plages passerait inaperçu jusqu'au premier bail DHCP écrasé.</p>
 <p>Avec <code>L2Advertisement</code>, le node répond aux requêtes ARP pour les IP du pool. Du point de vue du réseau, c'est comme si le node « possédait » ces IP. Pas de config routeur, pas de BGP, ça marche tel quel sur un LAN simple.</p>
 <p>Le mode L2 a une limite, tout le trafic d'une IP passe par <strong>un seul</strong> node, pas de vraie répartition de charge. Sur un cluster single-node comme le mien, aucune importance, vu qu'il n'y a qu'un node de toute façon. Sur du multi-node, on regarderait plutôt le mode BGP pour une vraie distribution.</p>
-<h2>Assigner une IP fixe à un service</h2>
+<h2 id="assigner-une-ip-fixe-a-un-service">Assigner une IP fixe à un service</h2>
 <p>Par défaut MetalLB pioche une IP au hasard dans le pool. Mais pour un service exposé (dont on fait un port-forward depuis la box), on veut une IP <strong>stable</strong>. Ça se fait avec une annotation.</p>
-<pre><code class="language-yaml">apiVersion: v1
+<pre data-t="YAML"><code class="language-yaml">apiVersion: v1
 kind: Service
 metadata:
   name: wireguard
@@ -97,7 +91,7 @@ spec:
       name: web-ui
 </code></pre>
 <p><code>metallb.universe.tf/loadBalancerIPs: 10.0.0.102</code> force cette IP précise. WireGuard sera toujours sur <code>10.0.0.102</code>, ce qui me permet de configurer un port-forward fixe <code>51820/UDP</code> depuis la box vers cette adresse, sans y repenser après un redéploiement.</p>
-<h2>Là où MetalLB devient indispensable, le non-HTTP</h2>
+<h2 id="la-ou-metallb-devient-indispensable-le-non-http">Là où MetalLB devient indispensable, le non-HTTP</h2>
 <p>C'est le vrai intérêt par rapport à Traefik seul. Un Ingress route du HTTP par nom de domaine. Mais WireGuard (UDP) ou TeamSpeak (UDP voix + TCP) ne sont pas du HTTP, Traefik ne peut pas les router par hostname. Il leur faut une IP dédiée, et c'est exactement ce que MetalLB fournit.</p>
 <p>Chez moi, le pool sert à ceci.</p>
 <table>
@@ -138,38 +132,18 @@ spec:
 </table>
 <p>Traefik lui-même est un service MetalLB (<code>10.0.0.100</code>), c'est par cette IP que tout le trafic HTTP entre. Le DNS interne (CoreDNS, Pi-hole) pointe les noms de services vers cette adresse.</p>
 <p>Le pattern à retenir tient en une phrase, le HTTP passe par un Ingress derrière Traefik (<code>10.0.0.100</code>), le non-HTTP passe par un Service LoadBalancer avec sa propre IP MetalLB.</p>
-<h2>Aller plus loin</h2>
+<h2 id="aller-plus-loin">Aller plus loin</h2>
 <ul>
 <li><strong>Mode BGP.</strong> Sur du multi-node, remplacer le L2 par du BGP pour une vraie répartition de charge (nécessite un routeur qui parle BGP).</li>
 <li><strong>IP partagées et pools multiples.</strong> L'annotation <code>allow-shared-ip</code> permet à plusieurs services de partager une IP si les ports ne se chevauchent pas ; séparer un pool « interne » et un pool « exposé » clarifie ce qui est joignable depuis l'extérieur.</li>
 <li><strong>Le lien avec le port-forward.</strong> L'IP MetalLB n'est que la moitié du chemin, voir l'article MikroTik pour le DNAT qui expose ces services vers internet.</li>
 </ul>
-
-    </div>
-  </article>
 </div>
+</div></article>
+<section class="bande a"><div class="in"><a class="une" href="/blog/posts/backup-smb-galeres/"><p><b>À lire ensuite</b><br>21 avril 2025</p><div><h2>Problèmes de backup sur montage SMB</h2><p>Inodes qui changent, caractères spéciaux dans les noms de fichiers, node_modules trop profonds, les problèmes rencontrés en sauvegardant un montage SMB, et comment les résoudre.</p></div></a></div></section>
+<section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
+</main>
 
-  </main>
-  <div id="site-footer"></div>
-  </div>
-  <script defer src="/js/i18n.js?v=7"></script>
-  <script defer src="/js/main.js?v=30"></script>
-  <script>
-    // Wraps each markdown-generated <pre> in the same .code-block
-    // chrome the hand-authored project pages use (see copyCode in
-    // main.js, loaded above, for the shared copy-button behavior).
-    document.querySelectorAll('.blog-body pre').forEach(pre => {
-      const code = pre.querySelector('code');
-      const lang = (code && code.className.match(/language-(\w+)/)?.[1]) || '';
-      const wrap = document.createElement('div');
-      wrap.className = 'code-block';
-      const header = document.createElement('div');
-      header.className = 'code-header';
-      header.innerHTML = `<span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>${lang || 'code'}</span><button class="code-copy" onclick="copyCode(this)">Copier</button>`;
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(header);
-      wrap.appendChild(pre);
-    });
-  </script>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>
