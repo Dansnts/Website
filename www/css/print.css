@@ -135,3 +135,4 @@ main.accueil { display: block; }
 .maison { display: block !important; }
 .maison h2 { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: #2563eb; margin: 0.3cm 0 0.1cm; }
 .maison .dates { font-size: 7pt; color: #888; margin: 0 0 0.1cm; }
+.marque { display: none !important; } .poste { overflow: visible !important; }

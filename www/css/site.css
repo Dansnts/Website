@@ -161,3 +161,18 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 @media(max-width:700px){.outils button.mode.theme-toggle,.accueil .outils button.mode.theme-toggle{right:1rem;bottom:1rem}}
 @media print{.theme-toggle{display:none!important}}
 .outils button.mode.theme-toggle,.accueil .outils button.mode.theme-toggle{border:2px solid var(--accent)}
+
+/* Logos en grand, en fond de leur bande, dans une couleur du thème */
+.poste{overflow:hidden}
+.poste .logo{display:none}
+.poste .in{position:relative;z-index:1}
+.marque{position:absolute;top:28px;bottom:28px;right:3vw;width:min(44vw,620px);background:var(--marque);pointer-events:none;
+-webkit-mask:var(--logo) right center/contain no-repeat;mask:var(--logo) right center/contain no-repeat}
+.poste.f{--marque:var(--papier)}
+.poste.p{--marque:var(--fond)}
+.poste.a{--marque:var(--encre)}
+[data-mode=nuit] .poste.f{--marque:var(--accent)}
+[data-mode=nuit] .poste.p{--marque:var(--sur-accent)}
+@media(max-width:700px){.marque{top:16px;bottom:auto;height:72px;right:14px;width:42vw}}
+/* Filigrane : même hauteur partout, calé à droite pour laisser le texte respirer */
+@media(min-width:701px){.marque{top:50%;bottom:auto;height:min(230px,calc(100% - 56px));width:min(34vw,480px);right:2vw;transform:translateY(-50%)}}
