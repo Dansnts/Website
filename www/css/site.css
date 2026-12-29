@@ -6,3 +6,44 @@
 html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
 @media(max-width:640px){.accueil .outils{position:absolute;right:0;top:62px;flex-direction:column;align-items:flex-end;z-index:3}
 .accueil .outils .mode{position:static}}
+
+/* Accueil */
+.accueil .titre h2+p,.chapeau{margin-top:14px;max-width:40em}
+.intertitre{padding-top:clamp(32px,4vw,52px);padding-bottom:24px}
+.apropos{padding:0 var(--g) clamp(32px,4vw,52px)}
+.apropos p{max-width:52em;font-size:19px}
+.apropos p+p,.apropos div+p{margin-top:24px}
+.bouton{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--btn);color:var(--sur-btn);font-weight:700;text-decoration:none}
+.apropos .bouton{background:var(--papier);color:var(--encre)}
+.cv-print-header,.print-only{display:none}
+.logo{display:block;width:120px;height:auto;max-height:84px;object-fit:contain;margin-top:16px;padding:8px;background:var(--papier)}
+[data-mode=nuit] .logo{background:var(--papier)}
+.poste ul li{margin-top:0}
+.poste .faits ul li+li{margin-top:9px}
+.poste .mots{margin-top:16px;font-size:15px;font-weight:700}
+.mots span+span::before{content:", "}
+.projets h3.suite{margin-top:clamp(44px,6vw,76px)}
+.phares p{font-size:16px}
+.comp.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
+.comp.quatre>div>div{margin-top:11px}
+.comp.quatre strong{display:block}
+.comp.resume{margin-top:56px}
+.comp.resume h3{font-size:21px;border-top-width:3px}
+.forma article .faits{margin-top:8px}
+.forma .faits li+li{margin-top:6px}
+.forma aside>div+div{margin-top:30px}
+.forma aside h3{margin-bottom:10px}
+.contact .chapeau{font-size:21px;font-weight:700}
+.contact .liens{margin-top:24px}
+.faq{margin-top:clamp(48px,7vw,92px)}
+.faq h2{font-size:clamp(30px,3.8vw,46px)}
+.faq ul{grid-template-columns:minmax(0,1fr)}
+.faq li{padding:16px 0 18px;border-top:3px solid currentColor}
+.faq h3{font-size:21px}
+.faq li p{margin-top:6px;max-width:52em}
+#blog .in>p:last-child{margin-top:24px}
+.pied{padding:28px var(--g);font-size:15px;border-top:3px solid var(--papier)}
+.pied p{max-width:62ch}
+.pied p+p{margin-top:8px}
+.a a{color:var(--sur-accent)}
+@media(max-width:560px){.comp.quatre{grid-template-columns:minmax(0,1fr)}}
