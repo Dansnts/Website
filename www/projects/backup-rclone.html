@@ -4,34 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Backup Automation - Dani Faria dos Santos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
+  
   <link rel="icon" href="/favicon.ico">
-  <script defer src="/js/main.js?v=30"></script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=4">
+  <script src="/js/theme.js?v=2"></script>
+  <noscript><style>.outils,.modes{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-      <a href="/projects.html" class="back-link">&larr; <span data-i18n="back-projects">Retour aux projets</span></a>
-
-      <article class="project-detail">
-        <header class="project-hero">
-          <h1 data-i18n="backup-title">Backup Automation</h1>
+<body>
+<main class="pj">
+<header class="tete f"><div class="in"><nav aria-label="Navigation du projet"><a href="/projects.html"><span data-i18n="back-projects">Retour aux projets</span></a><a href="/" data-i18n="nav-home">Accueil</a><a href="/#contact" data-i18n="nav-contact">Contact</a><a href="/blog/" data-i18n="nav-blog">Blog</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div></nav>
+<div class="entete"><div class="project-hero">
+<h1 data-i18n="backup-title">Backup Automation</h1>
           <p class="project-subtitle" data-i18n="backup-subtitle">Solution de sauvegarde automatisée avec suivi des erreurs</p>
-        </header>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="backup-overview-title">Vue d'ensemble</h2>
+</div></div></div></header>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="backup-overview-title">Vue d'ensemble</h2>
           <p data-i18n="backup-overview-text">Solution de backup automatisée utilisant rclone pour synchroniser les données vers différents backends de stockage cloud. Le système inclut un suivi complet des logs et une gestion intelligente des erreurs.</p>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="backup-features-title">Fonctionnalités</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="backup-features-title">Fonctionnalités</h2>
           <ul class="benefits-list">
             <li data-i18n="backup-feature-1">Synchronisation incrémentale avec rclone</li>
             <li data-i18n="backup-feature-2">Support multi-destinations (S3, Google Drive, etc.)</li>
@@ -40,18 +37,11 @@
             <li data-i18n="backup-feature-5">Politique de rétention configurable</li>
             <li data-i18n="backup-feature-6">Rapports de backup par email</li>
           </ul>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="backup-config-title">Configuration rclone</h2>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="backup-config-title">Configuration rclone</h2>
           <p data-i18n="backup-config-text">Fichier de configuration rclone definissant le remote Google Drive. Le token OAuth est stocke de maniere securisee (secret Kubernetes ou fichier protege).</p>
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>rclone.conf</span>
-              <span class="code-lang">INI</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code>[gdrive]
+          <pre data-t="rclone.conf, INI">[gdrive]
 type = drive
 scope = drive
 token = {"access_token":"...","token_type":"Bearer","refresh_token":"...","expiry":"..."}
@@ -62,16 +52,9 @@ type = smb
 host = 192.168.1.240
 user = backup-user
 pass = OBFUSCATED_PASSWORD
-domain = WORKGROUP</code></pre>
-          </div>
+domain = WORKGROUP</pre>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>backup.sh</span>
-              <span class="code-lang">Bash</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code>#!/bin/bash
+          <pre data-t="backup.sh, Bash">#!/bin/bash
 set -euo pipefail
 
 LOCKFILE=/tmp/backup-nas.lock
@@ -82,13 +65,13 @@ RETENTION_DAYS=30
 
 # Eviter les executions concurrentes
 if [ -f "$LOCKFILE" ]; then
-  echo "$(date): Job deja en cours, sortie." >> "$LOG"
+  echo "$(date): Job deja en cours, sortie." &gt;&gt; "$LOG"
   exit 0
 fi
 trap 'rm -f "$LOCKFILE"' EXIT
 touch "$LOCKFILE"
 
-echo "$(date): Debut backup NAS -> cloud" >> "$LOG"
+echo "$(date): Debut backup NAS -&gt; cloud" &gt;&gt; "$LOG"
 
 # Sync vers Google Drive
 if rclone sync "$SRC" "$REMOTE_GD" \
@@ -98,53 +81,50 @@ if rclone sync "$SRC" "$REMOTE_GD" \
     --transfers 4 \
     --checkers 8 \
     --bwlimit 50M; then
-  echo "$(date): Google Drive OK" >> "$LOG"
+  echo "$(date): Google Drive OK" &gt;&gt; "$LOG"
 else
-  echo "$(date): ERREUR Google Drive (exit $?)" >> "$LOG"
+  echo "$(date): ERREUR Google Drive (exit $?)" &gt;&gt; "$LOG"
   # Notification via webhook Slack
   curl -s -X POST "$SLACK_WEBHOOK" \
     -H 'Content-type: application/json' \
-    --data "{\"text\":\"Backup NAS->GDrive FAILED sur $(hostname)\"}"
+    --data "{\"text\":\"Backup NAS-&gt;GDrive FAILED sur $(hostname)\"}"
 fi
 
 # Politique de retention : supprimer fichiers de plus de 30 jours
 find /var/log/backup/ -name "rclone-*.log" -mtime +"$RETENTION_DAYS" -delete
 
-echo "$(date): Backup termine" >> "$LOG"</code></pre>
-          </div>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="backup-arch-title">Architecture</h2>
+echo "$(date): Backup termine" &gt;&gt; "$LOG"</pre>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="backup-arch-title">Architecture</h2>
           <div class="project-flow">
             <div class="flow-step">
               <div class="flow-number">1</div>
               <h3 data-i18n="backup-flow1-title">Déclenchement</h3>
               <p data-i18n="backup-flow1-text">Cron job planifié ou déclenchement manuel.</p>
             </div>
-            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-number">2</div>
               <h3 data-i18n="backup-flow2-title">Sync</h3>
               <p data-i18n="backup-flow2-text">Rclone synchronise les données vers le cloud.</p>
             </div>
-            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-number">3</div>
               <h3 data-i18n="backup-flow3-title">Logging</h3>
               <p data-i18n="backup-flow3-text">Enregistrement des opérations et erreurs.</p>
             </div>
-            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-number">4</div>
               <h3 data-i18n="backup-flow4-title">Alerting</h3>
               <p data-i18n="backup-flow4-text">Notification en cas d'erreur ou de succès.</p>
             </div>
           </div>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="backup-stack-title">Stack technique</h2>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="backup-stack-title">Stack technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
               <strong>Rclone</strong>
@@ -163,24 +143,17 @@ echo "$(date): Backup termine" >> "$LOG"</code></pre>
               <span data-i18n="backup-tech-logrotate">Gestion des fichiers de log</span>
             </div>
           </div>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="backup-errors-title">Gestion des erreurs</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="backup-errors-title">Gestion des erreurs</h2>
           <ul class="benefits-list">
             <li data-i18n="backup-error-1">Parsing automatique des logs rclone</li>
             <li data-i18n="backup-error-2">Classification des erreurs (réseau, permission, espace disque)</li>
             <li data-i18n="backup-error-3">Retry automatique avec backoff exponentiel</li>
             <li data-i18n="backup-error-4">Alertes email/Slack en cas d'échec</li>
           </ul>
-        </section>
-      </article>
-    </div>
-  </main>
-
-  <div id="site-footer"></div>
-  </div>
-
-  <script defer src="/js/i18n.js?v=7"></script>
+</div></section>
+</main>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

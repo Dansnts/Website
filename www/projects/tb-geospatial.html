@@ -4,30 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Travail de Bachelor - Dani Faria dos Santos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
+  
   <link rel="icon" href="/favicon.ico">
-  <script defer src="/js/main.js?v=30"></script>
-  <script defer src="/js/lightbox.js?v=1"></script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=4">
+  <script src="/js/theme.js?v=2"></script>
+  <noscript><style>.outils,.modes{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
+  <script defer src="/js/lightbox.js?v=2"></script>
+  <script defer src="/js/panorama.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-      <a href="/" class="back-link">&larr; <span data-i18n="back-projects">Retour aux projets</span></a>
-
-      <article class="project-detail">
-        <header class="project-hero">
-          <h1 data-i18n="tb-title">Pipeline Distribuée d'Annotation Automatique d'Images Géospatiales</h1>
+<body>
+<main class="pj">
+<header class="tete f"><div class="in"><nav aria-label="Navigation du projet"><a href="/"><span data-i18n="back-projects">Retour aux projets</span></a><a href="/" data-i18n="nav-home">Accueil</a><a href="/#contact" data-i18n="nav-contact">Contact</a><a href="/blog/" data-i18n="nav-blog">Blog</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div></nav>
+<div class="entete"><div class="project-hero">
+<h1 data-i18n="tb-title">Pipeline Distribuée d'Annotation Automatique d'Images Géospatiales</h1>
           <p class="project-subtitle" data-i18n="tb-subtitle">Travail de Bachelor · HEIG-VD 2025-26 · Superviseur : Prof. Bertil Chapuis</p>
-        </header>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="tb-context-title">Contexte</h2>
+</div></div></div></header>
+<div class="pano" id="pano" data-m="annotations"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration d’un panorama routier avec panneaux, marquages au sol et plaque d’égout">
+<rect width="1200" height="600" fill="var(--ciel)"></rect><circle cx="742" cy="92" r="44" fill="var(--accent)"></circle>
+<path d="M0 236L120 150L214 214L352 84L470 206L560 150L668 236L800 120L914 214L1040 128L1200 232V330H0Z" fill="var(--sol)"></path>
+<path d="M352 84L470 206L420 196L392 236L352 84ZM800 120L914 214L860 204L838 240ZM120 150L214 214L168 206L150 238ZM1040 128L1200 232L1100 212L1076 240Z" fill="var(--encre)"></path>
+<path d="M0 272H1200V330H0Z" fill="var(--lac)"></path><path d="M430 288h90M560 296h120M700 286h70M330 298h50M850 296h90" stroke="var(--eau)" stroke-width="5"></path>
+<path d="M0 312H1200V600H0Z" fill="var(--sol)"></path>
+<g fill="var(--encre)"><path d="M0 120L92 96L176 128V352L0 420Z"></path><path d="M1200 90L1092 76L1010 116V350L1200 424Z"></path></g>
+<g fill="var(--papier)"><path d="M20 156l36-7v46l-36 5zM78 146l34 5v42l-34-1zM130 156l28 7v36l-28-5zM20 238l36-3v46l-36 7zM78 234l34 1v42l-34 5zM130 237l28 2v36l-28 5zM1180 134l-40-7v48l40 5zM1116 124l-34 7v44l34-3zM1060 138l-28 9v36l28-6zM1180 222l-40-2v48l40 7zM1116 220l-34 3v43l34 5zM1060 226l-28 3v35l28 5z"></path></g>
+<path d="M560 310H640L1060 600H140Z" fill="var(--encre)"></path><g id="sol" fill="var(--papier)"><path d="M444.9986206896551 404L466.1351724137931 404L419.90620689655174 446L391.47034482758625 446ZM485.5103448275862 404L506.6468965517241 404L474.408275862069 446L445.97241379310344 446ZM526.0220689655173 404L547.1586206896552 404L528.9103448275862 446L500.4744827586207 446ZM566.5337931034483 404L587.6703448275862 404L583.4124137931035 446L554.976551724138 446ZM607.0455172413793 404L628.1820689655173 404L637.9144827586207 446L609.4786206896551 446ZM647.5572413793104 404L668.6937931034483 404L692.416551724138 446L663.9806896551725 446ZM688.0689655172414 404L709.2055172413793 404L746.9186206896552 446L718.4827586206897 446ZM728.5806896551724 404L749.7172413793104 404L801.4206896551724 446L772.9848275862068 446ZM598.8524137931034 322L601.1475862068966 322L601.5531034482758 336L598.4468965517242 336ZM598.0993103448276 348L601.9006896551724 348L602.5958620689655 372L597.4041379310345 372ZM594.5655172413793 470L605.4344827586207 470L606.4772413793104 506L593.5227586206896 506ZM592.5379310344828 540L607.4620689655172 540L609.2 600L590.8 600ZM746.3227586206897 512L766.2758620689655 512L805.3793103448276 566L780.7337931034483 566ZM737.24 484L791.2055172413793 514L724.1158620689655 514Z"></path><ellipse cx="438" cy="528" rx="48" ry="17"></ellipse><path d="M402 528h72M412 520h52M412 536h52" stroke="var(--encre)" stroke-width="4"></path></g>
+<g stroke="var(--encre)" stroke-width="9"><path d="M306 230V452M902 240V456"></path></g>
+<circle cx="306" cy="206" r="42" fill="var(--papier)" stroke="var(--encre)" stroke-width="11"></circle><text x="306" y="216" text-anchor="middle" fill="var(--encre)" style="font-size:32px">30</text>
+<path d="M902 158L950 244H854Z" fill="var(--papier)" stroke="var(--encre)" stroke-width="11" stroke-linejoin="round"></path><path d="M902 188v26M902 224v8" stroke="var(--encre)" stroke-width="8"></path>
+<g class="t" id="tuiles" fill="none"><g stroke="var(--accent)" stroke-width="2.5"><rect x="0" y="0" width="147.65625" height="147.65625"></rect><rect x="112.5" y="0" width="147.65625" height="147.65625"></rect><rect x="225" y="0" width="147.65625" height="147.65625"></rect><rect x="337.5" y="0" width="147.65625" height="147.65625"></rect><rect x="450" y="0" width="147.65625" height="147.65625"></rect><rect x="562.5" y="0" width="147.65625" height="147.65625"></rect><rect x="675" y="0" width="147.65625" height="147.65625"></rect><rect x="787.5" y="0" width="147.65625" height="147.65625"></rect><rect x="900" y="0" width="147.65625" height="147.65625"></rect><rect x="1012.5" y="0" width="147.65625" height="147.65625"></rect><rect x="1052.34375" y="0" width="147.65625" height="147.65625"></rect><rect x="0" y="112.5" width="147.65625" height="147.65625"></rect><rect x="112.5" y="112.5" width="147.65625" height="147.65625"></rect><rect x="225" y="112.5" width="147.65625" height="147.65625"></rect><rect x="337.5" y="112.5" width="147.65625" height="147.65625"></rect><rect x="450" y="112.5" width="147.65625" height="147.65625"></rect><rect x="562.5" y="112.5" width="147.65625" height="147.65625"></rect><rect x="675" y="112.5" width="147.65625" height="147.65625"></rect><rect x="787.5" y="112.5" width="147.65625" height="147.65625"></rect><rect x="900" y="112.5" width="147.65625" height="147.65625"></rect><rect x="1012.5" y="112.5" width="147.65625" height="147.65625"></rect><rect x="1052.34375" y="112.5" width="147.65625" height="147.65625"></rect><rect x="0" y="225" width="147.65625" height="147.65625"></rect><rect x="112.5" y="225" width="147.65625" height="147.65625"></rect><rect x="225" y="225" width="147.65625" height="147.65625"></rect><rect x="337.5" y="225" width="147.65625" height="147.65625"></rect><rect x="450" y="225" width="147.65625" height="147.65625"></rect><rect x="562.5" y="225" width="147.65625" height="147.65625"></rect><rect x="675" y="225" width="147.65625" height="147.65625"></rect><rect x="787.5" y="225" width="147.65625" height="147.65625"></rect><rect x="900" y="225" width="147.65625" height="147.65625"></rect><rect x="1012.5" y="225" width="147.65625" height="147.65625"></rect><rect x="1052.34375" y="225" width="147.65625" height="147.65625"></rect><rect x="0" y="337.5" width="147.65625" height="147.65625"></rect><rect x="112.5" y="337.5" width="147.65625" height="147.65625"></rect><rect x="225" y="337.5" width="147.65625" height="147.65625"></rect><rect x="337.5" y="337.5" width="147.65625" height="147.65625"></rect><rect x="450" y="337.5" width="147.65625" height="147.65625"></rect><rect x="562.5" y="337.5" width="147.65625" height="147.65625"></rect><rect x="675" y="337.5" width="147.65625" height="147.65625"></rect><rect x="787.5" y="337.5" width="147.65625" height="147.65625"></rect><rect x="900" y="337.5" width="147.65625" height="147.65625"></rect><rect x="1012.5" y="337.5" width="147.65625" height="147.65625"></rect><rect x="1052.34375" y="337.5" width="147.65625" height="147.65625"></rect><rect x="0" y="450" width="147.65625" height="147.65625"></rect><rect x="112.5" y="450" width="147.65625" height="147.65625"></rect><rect x="225" y="450" width="147.65625" height="147.65625"></rect><rect x="337.5" y="450" width="147.65625" height="147.65625"></rect><rect x="450" y="450" width="147.65625" height="147.65625"></rect><rect x="562.5" y="450" width="147.65625" height="147.65625"></rect><rect x="675" y="450" width="147.65625" height="147.65625"></rect><rect x="787.5" y="450" width="147.65625" height="147.65625"></rect><rect x="900" y="450" width="147.65625" height="147.65625"></rect><rect x="1012.5" y="450" width="147.65625" height="147.65625"></rect><rect x="1052.34375" y="450" width="147.65625" height="147.65625"></rect><rect x="0" y="452.34375" width="147.65625" height="147.65625"></rect><rect x="112.5" y="452.34375" width="147.65625" height="147.65625"></rect><rect x="225" y="452.34375" width="147.65625" height="147.65625"></rect><rect x="337.5" y="452.34375" width="147.65625" height="147.65625"></rect><rect x="450" y="452.34375" width="147.65625" height="147.65625"></rect><rect x="562.5" y="452.34375" width="147.65625" height="147.65625"></rect><rect x="675" y="452.34375" width="147.65625" height="147.65625"></rect><rect x="787.5" y="452.34375" width="147.65625" height="147.65625"></rect><rect x="900" y="452.34375" width="147.65625" height="147.65625"></rect><rect x="1012.5" y="452.34375" width="147.65625" height="147.65625"></rect><rect x="1052.34375" y="452.34375" width="147.65625" height="147.65625"></rect></g><rect x="450" y="225" width="147.65625" height="147.65625" stroke="var(--accent)" stroke-width="9"></rect><rect x="562.5" y="225" width="35.15625" height="147.65625" fill="var(--accent)" fill-opacity=".6"></rect><rect x="450" y="189" width="118" height="36" fill="var(--accent)"></rect><text x="460" y="215" fill="var(--sur-accent)">1008 px</text></g><g class="z" id="zones"><path d="M306 154L343 169L358 206L343 243L306 258L269 243L254 206L269 169Z" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linejoin="round"></path><path d="M243 116h126v34h-126z" fill="var(--accent)"></path><text x="252" y="141" fill="var(--sur-accent)">panneau</text><path d="M902 144L964 254H840Z" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linejoin="round"></path><path d="M839 106h126v34h-126z" fill="var(--accent)"></path><text x="848" y="131" fill="var(--sur-accent)">panneau</text><path d="M444.27310344827583 398L755.7268965517242 398L828.4593103448276 452L371.5406896551724 452Z" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linejoin="round"></path><path d="M504.27310344827583 364h140v34h-140z" fill="var(--accent)"></path><text x="513.2731034482758" y="389" fill="var(--sur-accent)">marquage</text><path d="M382 528L402 508L438 503L474 508L494 528L474 548L438 553L402 548Z" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linejoin="round"></path><path d="M378 466h186v34h-186z" fill="var(--accent)"></path><text x="387" y="491" fill="var(--sur-accent)">plaque d’égout</text><path d="M696.3255172413793 478L769.9862068965517 478L851.6689655172413 572L742.6124137931034 572Z" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linejoin="round"></path><path d="M690.3255172413793 444h140v34h-140z" fill="var(--accent)"></path><text x="699.3255172413793" y="469" fill="var(--sur-accent)">marquage</text></g></svg></div>
+<div class="modes e"><div role="group" aria-label="Étape affichée"><button type="button" id="m-source">Source</button><button type="button" id="m-tuiles">Tuiles</button><button type="button" id="m-annotations">Annotations</button></div>
+<p id="m-texte" aria-live="polite">Chaque objet trouvé devient un polygone, prêt à être relu dans Label Studio. Illustration, pas une capture.</p>
+</div>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="tb-context-title">Contexte</h2>
           <p data-i18n="tb-context-text">L'Institut IICT de la HEIG-VD conduit le projet <strong>NearAI</strong>, dont l'objectif est de construire une base de données géospatiale d'éléments routiers à partir d'acquisitions mobiles. Les images sont capturées par des véhicules équipés d'un Trimble MX50 ou d'une GoPro Max et produisent des panoramas équirectangulaires allant jusqu'à 8'192 × 4'096 pixels, accompagnés de coordonnées GPS enregistrées dans l'EXIF. Le corpus cible dépasse <strong>300'000 images</strong>. Annoter manuellement ce volume représenterait plus de 2'500 heures de travail : l'annotation automatisée est la seule voie viable.</p>
 
           <figure class="project-figure">
@@ -38,20 +53,18 @@
             <img src="/img/projects/tb-geospatial/firstOutputLabelStudio.jpg" alt="Panorama annoté après passage dans la pipeline, importé dans Label Studio" loading="lazy">
             <figcaption data-i18n="tb-fig-annotated-caption">Le même panorama après passage dans la pipeline : panneaux, marquages et plaques d'égout détectés et importés dans Label Studio.</figcaption>
           </figure>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="tb-problem-title">Problème</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="tb-problem-title">Problème</h2>
           <p data-i18n="tb-problem-text">Plusieurs classes d'objets sont ciblées : <strong>panneaux de signalisation</strong>, <strong>marquages au sol</strong> et <strong>plaques d'égout</strong>, avec une granularité configurable de 2 à 6 labels selon le run. Chaque image à 8'192 × 4'096 pixels dépasse la fenêtre d'entrée de tout modèle de segmentation courant. Il faut découper en tuiles avant l'inférence. Traiter des dizaines de milliers d'images en un délai raisonnable impose de distribuer le calcul sur plusieurs GPUs en parallèle.</p>
 
           <figure class="project-figure">
             <img src="/img/projects/tb-geospatial/tillingExplanation.jpg" alt="Découpage en tuiles avec recouvrement, expliqué sur le panorama source" loading="lazy">
             <figcaption data-i18n="tb-fig-tiling-caption">Découpage en tuiles avant inférence : chaque worker traite une tuile de 1008 px avec un recouvrement de 240 px entre tuiles adjacentes.</figcaption>
           </figure>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="tb-pipeline-title">Pipeline en 5 étapes</h2>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="tb-pipeline-title">Pipeline en 5 étapes</h2>
           <ul class="benefits-list">
             <li data-i18n="tb-pipeline-1"><strong>Lecture</strong> : le driver liste les objets du préfixe S3 d'entrée et distribue les clés d'image aux workers Ray.</li>
             <li data-i18n="tb-pipeline-2"><strong>Téléchargement</strong> : chaque worker télécharge l'image depuis MinIO et extrait les coordonnées GPS de l'EXIF.</li>
@@ -59,10 +72,9 @@
             <li data-i18n="tb-pipeline-4"><strong>Agrégation</strong> : les masques produits sont convertis en polygones, normalisés en pourcentage des dimensions de l'image, filtrés par score de confiance.</li>
             <li data-i18n="tb-pipeline-5"><strong>Écriture</strong> : les polygones sont sérialisés dans un fichier Parquet (compression Snappy) et envoyés sur MinIO.</li>
           </ul>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="tb-arch-title">Architecture technique</h2>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="tb-arch-title">Architecture technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
               <strong data-i18n="tb-arch-label-cluster">Cluster GPU</strong>
@@ -110,14 +122,13 @@
             </div>
           </div>
 
-          <figure class="project-figure" style="margin-top:1.5rem">
+          <figure class="project-figure">
             <img src="/img/projects/tb-geospatial/Schema-Overall.png" alt="Schéma d'architecture : calcul, observabilité et stockage" loading="lazy">
             <figcaption data-i18n="tb-fig-arch-caption">Vue d'ensemble : calcul distribué GPU, observabilité et stockage.</figcaption>
           </figure>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="tb-done-title">Réalisations</h2>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="tb-done-title">Réalisations</h2>
           <ul class="benefits-list">
             <li data-i18n="tb-done-1">Image Docker publiée sur GHCR (<code>ghcr.io/nearai-interreg/ray-sam3:latest</code>) basée sur <code>nvidia/cuda:12.6.3</code></li>
             <li data-i18n="tb-done-2">Pipeline Python (<code>sam3_minio_pipeline.py</code>) en mode <strong>batch</strong> (Parquet) et <strong>solo</strong> (JSON Label Studio)</li>
@@ -138,10 +149,9 @@
             <img src="/img/projects/tb-geospatial/podsK9s.jpg" alt="Cluster Kubernetes vu dans k9s, pods RayCluster et SAM3" loading="lazy">
             <figcaption data-i18n="tb-fig-k9s-caption">Le cluster en conditions réelles : RayCluster, service SAM3, jobs batch et solo dans k9s.</figcaption>
           </figure>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="tb-results-title">Résultats</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="tb-results-title">Résultats</h2>
           <ul class="benefits-list">
             <li data-i18n="tb-results-1"><strong>Scalabilité :</strong> le passage de 1 à 3 workers GPU multiplie le débit par ≈ 2,5× (778 → 1'920 images/heure à tuile 1008 px)</li>
             <li data-i18n="tb-results-2"><strong>L40S vs A40 :</strong> gain mesuré de 1,45× en faveur du L40S, contre 2,42× de gain théorique en calcul BF16, les transferts mémoire pèsent autant que la puissance brute</li>
@@ -157,11 +167,10 @@
             <img src="/img/projects/tb-geospatial/ComparaisonPrecisionSAMVsHumain.jpg" alt="Comparaison entre un masque SAM3 et une annotation humaine" loading="lazy">
             <figcaption data-i18n="tb-fig-precision-caption">Comparaison masque SAM3 (gauche) et annotation humaine (droite) sur une plaque d'égout.</figcaption>
           </figure>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="tb-skills-title">Compétences développées</h2>
-          <div class="bento-tags" style="gap: 0.5rem;">
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="tb-skills-title">Compétences développées</h2>
+          <div class="bento-tags">
             <span class="tag" data-i18n="tb-skill-1">Calcul distribué GPU (Ray / KubeRay)</span>
             <span class="tag" data-i18n="tb-skill-2">Inférence IA à grande échelle (SAM3)</span>
             <span class="tag" data-i18n="tb-skill-3">Kubernetes Operators</span>
@@ -171,14 +180,8 @@
             <span class="tag" data-i18n="tb-skill-7">Analyse de goulots d'étranglement</span>
             <span class="tag" data-i18n="tb-skill-8">Gestion des secrets (SOPS / age)</span>
           </div>
-        </section>
-      </article>
-    </div>
-  </main>
-
-  <div id="site-footer"></div>
-  </div>
-
-  <script defer src="/js/i18n.js?v=7"></script>
+</div></section>
+</main>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

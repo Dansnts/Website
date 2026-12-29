@@ -4,30 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CrunchTime LPV - Dani Faria dos Santos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
+  
   <link rel="icon" href="/favicon.ico">
-  <script defer src="/js/main.js?v=30"></script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=4">
+  <script src="/js/theme.js?v=2"></script>
+  <noscript><style>.outils,.modes{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-      <a href="/#projects" class="back-link">&larr; <span data-i18n="back-projects">Retour aux projets</span></a>
-
-      <article class="project-detail">
-        <header class="project-hero">
-          <h1 data-i18n="crunch-title">CrunchTime, Ligue Pulmonaire Vaudoise</h1>
+<body>
+<main class="pj">
+<header class="tete f"><div class="in"><nav aria-label="Navigation du projet"><a href="/#projects"><span data-i18n="back-projects">Retour aux projets</span></a><a href="/" data-i18n="nav-home">Accueil</a><a href="/#contact" data-i18n="nav-contact">Contact</a><a href="/blog/" data-i18n="nav-blog">Blog</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div></nav>
+<div class="entete illustre"><div class="project-hero">
+<h1 data-i18n="crunch-title">CrunchTime, Ligue Pulmonaire Vaudoise</h1>
           <p class="project-subtitle" data-i18n="crunch-subtitle">Infrastructure K8s on-premise pour la classification automatique de mails par IA. Sprint d'innovation HEIG-VD 2026.</p>
-        </header>
-
-        <!-- ── Contexte ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="crunch-context-title">Contexte</h2>
+</div><svg class="vignette" aria-hidden="true" class="bord" viewBox="0 0 300 340" role="img" aria-label="Enveloppes triées dans trois bacs"><rect width="300" height="340" fill="var(--encre)"></rect><g id="env"><rect x="70" y="40" width="160" height="104" fill="var(--papier)"></rect><path d="M70 40L150 106L230 40" fill="none" stroke="var(--encre)" stroke-width="7"></path></g><g fill="none" stroke="var(--accent)" stroke-width="8"><path d="M150 144V176M150 176C150 204 58 190 58 226M150 176V226M150 176C150 204 242 190 242 226"></path></g><rect x="20" y="226" width="76" height="114" fill="var(--fond)"></rect><rect x="112" y="226" width="76" height="114" fill="var(--accent)"></rect><rect x="204" y="226" width="76" height="114" fill="var(--papier)"></rect><path d="M36 256h44M128 256h44M220 256h44" stroke="var(--encre)" stroke-width="8"></path></svg></div></div></header>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="crunch-context-title">Contexte</h2>
           <p data-i18n="crunch-context-text">CrunchTime Innovation est un challenge sur une semaine organisé par la HEIG-VD : cinq jours pour comprendre un mandat client réel, concevoir une solution, prototyper et pitcher. En mars 2026, notre équipe de 5 étudiants interdisciplinaires a travaillé pour la <strong>Ligue Pulmonaire Vaudoise (LPV)</strong>, association lausannoise de 80 collaborateurs spécialisée dans les maladies respiratoires. Mon rôle : <strong>conception et design de l'infrastructure Kubernetes on-premise</strong> proposée au client.</p>
 
           <div class="info-grid">
@@ -48,49 +45,43 @@
               <span class="info-value" data-i18n="crunch-role-value">Architecture K8s &amp; infra on-premise</span>
             </div>
           </div>
-        </section>
-
-        <!-- ── Mandat ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="crunch-mandate-title">Le mandat</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="crunch-mandate-title">Le mandat</h2>
           <blockquote class="project-quote">
             <p data-i18n="crunch-mandate-quote">Comment mettre en place un système de tri et d'aiguillage automatique des emails entrants sur info@lpvd.ch, capable de les classifier et de les redistribuer vers les bonnes boîtes selon leur nature (demandes médicales, administratives ou financières), tout en garantissant la protection des données médicales sensibles ?</p>
           </blockquote>
-        </section>
-
-        <!-- ── Problème ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="crunch-problem-title">Le problème</h2>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="crunch-problem-title">Le problème</h2>
           <p data-i18n="crunch-problem-text">La LPV gère une boîte mail partagée avec une quinzaine de sous-boîtes internes. Chaque email entrant doit être traité manuellement : lire le contenu, ouvrir les pièces jointes, comprendre de quoi il s'agit, puis rediriger vers le bon service. Dans un contexte médical, une erreur de routage n'est pas un simple colis perdu.</p>
 
           <div class="challenge-list">
             <div class="challenge-item">
-              <svg class="challenge-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <svg class="challenge-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
               <div>
                 <strong data-i18n="crunch-ch1-title">Charge cognitive élevée</strong>
                 <p data-i18n="crunch-ch1-text">Lire, comprendre et trier chaque email manuellement plusieurs dizaines de fois par jour.</p>
               </div>
             </div>
             <div class="challenge-item">
-              <svg class="challenge-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <svg class="challenge-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
               <div>
                 <strong data-i18n="crunch-ch2-title">Risque d'erreur élevé</strong>
                 <p data-i18n="crunch-ch2-text">Un email mal redirigé dans un contexte médical peut avoir des conséquences sérieuses.</p>
               </div>
             </div>
             <div class="challenge-item">
-              <svg class="challenge-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <svg class="challenge-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               <div>
                 <strong data-i18n="crunch-ch3-title">Données médicales sensibles</strong>
                 <p data-i18n="crunch-ch3-text">Toute solution doit respecter la nLPD, aucune donnée ne peut transiter vers un service cloud externe.</p>
               </div>
             </div>
           </div>
-        </section>
-
-        <!-- ── Schéma logique ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="crunch-schema-title">Schéma logique</h2>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="crunch-schema-title">Schéma logique</h2>
           <p data-i18n="crunch-schema-text">Le processus de traitement a été défini en cinq étapes lors de la phase d'idéation, avant de concevoir l'architecture technique.</p>
 
           <div class="schema-flow">
@@ -160,11 +151,9 @@
             </div>
 
           </div>
-        </section>
-
-        <!-- ── Processus technique (architecture K8s) ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="crunch-arch-title">Processus technique : Architecture K8s</h2>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="crunch-arch-title">Processus technique : Architecture K8s</h2>
           <p data-i18n="crunch-arch-text">Après la définition du schéma logique, j'ai conçu l'architecture technique on-premise. Le cluster Kubernetes orchestre tous les microservices : un pod Nginx fait office de gateway, deux pods IA traitent les mails en parallèle (LLM + algorithme Python), PostgreSQL trace chaque action, et MinIO stocke les poids des modèles. GitLab CI/CD + Docker gère le déploiement à la volée.</p>
 
           <div class="arch-diagram">
@@ -240,11 +229,9 @@
             </div>
 
           </div>
-        </section>
-
-        <!-- ── Mon rôle : infra K8s ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="crunch-myrole-title">Mon rôle : Infrastructure Kubernetes</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="crunch-myrole-title">Mon rôle : Infrastructure Kubernetes</h2>
           <p data-i18n="crunch-myrole-text">En tant qu'ingénieur réseaux et systèmes de l'équipe, j'ai pris en charge la conception complète de l'infrastructure technique proposée au client. Le choix de Kubernetes on-premise s'est imposé pour trois raisons : la contrainte nLPD (données médicales, aucun cloud externe), la gestion native des ressources GPU NVIDIA pour l'inférence LLM, et la capacité à déployer ou mettre à jour les pods IA à la volée via GitLab CI/CD.</p>
 
           <div class="tech-grid">
@@ -281,11 +268,9 @@
               <span data-i18n="crunch-tech-nextjs">Interface de monitoring temps réel : métriques, alertes, feedback loop « Corriger &amp; apprendre ».</span>
             </div>
           </div>
-        </section>
-
-        <!-- ── Dashboard ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="crunch-dashboard-title">Dashboard de monitoring</h2>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="crunch-dashboard-title">Dashboard de monitoring</h2>
           <p data-i18n="crunch-dashboard-text">Maquette haute fidélité réalisée sur Figma en 2 jours. Le tableau de bord affiche les métriques clés, le volume d'emails par semaine, la répartition par catégorie, et les emails récents avec leur score de précision. Un système d'alertes signale les classifications incertaines nécessitant une validation humaine.</p>
 
           <div class="metrics-row">
@@ -308,24 +293,17 @@
           </div>
 
           <p data-i18n="crunch-dashboard-feedback-text">La vue détail d'un email affiche le raisonnement de l'algorithme, la catégorie détectée avec son score de confiance, et un formulaire <strong>« Corriger &amp; apprendre »</strong> : la correction de l'admin est enregistrée et utilisée pour affiner le modèle en continu.</p>
-        </section>
-
-        <!-- ── 100% On-Premise ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="crunch-onprem-title">100% On-Premise</h2>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="crunch-onprem-title">100% On-Premise</h2>
           <p data-i18n="crunch-onprem-text">Contrainte non négociable : la LPV traite des données médicales couvertes par la nLPD. Aucune donnée (emails, pièces jointes, poids de modèle) ne transite par un cloud externe. Tout s'exécute sur l'infrastructure locale hospitalière. C'est pourquoi MinIO remplace S3 et GitLab self-hosted remplace GitHub Actions.</p>
-        </section>
-
-        <!-- ── Conclusion ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="crunch-conclusion-title">Conclusion</h2>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="crunch-conclusion-title">Conclusion</h2>
           <p data-i18n="crunch-conclusion-text">En une semaine, l'équipe a produit une architecture complète, une maquette fonctionnelle et un pitch livré devant le client. La solution répond aux trois enjeux identifiés lors de l'immersion : infrastructure modulable, moins d'erreurs de routage, charge cognitive réduite pour le personnel administratif.</p>
-
-        </section>
-
-        <!-- ── Équipe ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="crunch-team-title">Équipe</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="crunch-team-title">Équipe</h2>
           <div class="team-grid">
             <div class="team-member">
               <strong>Dani Dos Santos</strong>
@@ -348,15 +326,8 @@
               <span data-i18n="crunch-role-daniel">Ingénieur des médias</span>
             </div>
           </div>
-        </section>
-
-      </article>
-    </div>
-  </main>
-
-  <div id="site-footer"></div>
-  </div>
-
-  <script defer src="/js/i18n.js?v=7"></script>
+</div></section>
+</main>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

@@ -4,44 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maison Cailler Remote Solution - Dani Faria dos Santos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
+  
   <link rel="icon" href="/favicon.ico">
-  <script defer src="/js/main.js?v=30"></script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=4">
+  <script src="/js/theme.js?v=2"></script>
+  <noscript><style>.outils,.modes{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-      <a href="/projects.html" class="back-link">&larr; <span data-i18n="back-projects">Retour aux projets</span></a>
-
-      <article class="project-detail">
-        <header class="project-hero">
-          <h1 data-i18n="cailler-title">Maison Cailler - Ateliers Chocolat à Distance</h1>
+<body>
+<main class="pj">
+<header class="tete f"><div class="in"><nav aria-label="Navigation du projet"><a href="/projects.html"><span data-i18n="back-projects">Retour aux projets</span></a><a href="/" data-i18n="nav-home">Accueil</a><a href="/#contact" data-i18n="nav-contact">Contact</a><a href="/blog/" data-i18n="nav-blog">Blog</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div></nav>
+<div class="entete"><div class="project-hero">
+<h1 data-i18n="cailler-title">Maison Cailler - Ateliers Chocolat à Distance</h1>
           <p class="project-subtitle" data-i18n="cailler-subtitle">Mise en place d'ateliers chocolat interactifs à distance pendant le COVID-19</p>
-        </header>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="cailler-context-heading">Contexte</h2>
+</div></div></div></header>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="cailler-context-heading">Contexte</h2>
           <p data-i18n="cailler-context-text">Durant la pandémie de COVID-19, Maison Cailler a dû réinventer ses ateliers chocolat. Le concept : les clients recevaient une box à domicile contenant tous les ingrédients nécessaires, puis suivaient en direct les maîtres chocolatiers via Zoom pour réaliser leurs créations. J'ai été chargé de mettre en place toute l'infrastructure technique pour rendre ces ateliers interactifs possibles.</p>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="cailler-challenges-heading">Défis</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="cailler-challenges-heading">Défis</h2>
           <ul class="benefits-list">
             <li data-i18n="cailler-challenge-1">Permettre aux maîtres chocolatiers de guider les clients en direct depuis l'atelier</li>
             <li data-i18n="cailler-challenge-2">Gérer des sessions avec de nombreux participants simultanés</li>
             <li data-i18n="cailler-challenge-3">Assurer une qualité vidéo suffisante pour montrer les gestes techniques</li>
             <li data-i18n="cailler-challenge-4">Prévoir une solution de backup en cas de problème technique</li>
           </ul>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="cailler-solution-heading">Solution déployée</h2>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="cailler-solution-heading">Solution déployée</h2>
           <div class="tech-grid">
             <div class="tech-item">
               <strong>Zoom</strong>
@@ -60,53 +56,45 @@
               <span data-i18n="cailler-tech-box">Envoi aux clients avec tous les ingrédients pour suivre l'atelier</span>
             </div>
           </div>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="cailler-implementation-heading">Mise en oeuvre</h2>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="cailler-implementation-heading">Mise en oeuvre</h2>
           <div class="project-flow">
             <div class="flow-step">
               <div class="flow-number">1</div>
               <h3 data-i18n="cailler-step1-title">Analyse</h3>
               <p data-i18n="cailler-step1-text">Identification des besoins spécifiques des chefs et formateurs.</p>
             </div>
-            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-number">2</div>
               <h3 data-i18n="cailler-step2-title">Déploiement</h3>
               <p data-i18n="cailler-step2-text">Configuration de Zoom (principal) et Teams (backup).</p>
             </div>
-            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-number">3</div>
               <h3 data-i18n="cailler-step3-title">Formation</h3>
               <p data-i18n="cailler-step3-text">Formation des maîtres chocolatiers aux outils.</p>
             </div>
-            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-number">4</div>
               <h3 data-i18n="cailler-step4-title">Support</h3>
               <p data-i18n="cailler-step4-text">Assistance continue pendant la transition.</p>
             </div>
           </div>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="cailler-results-heading">Résultats</h2>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="cailler-results-heading">Résultats</h2>
           <ul class="benefits-list">
             <li data-i18n="cailler-result-1">Ateliers chocolat à distance maintenus pendant tout le confinement</li>
             <li data-i18n="cailler-result-2">Clients satisfaits grâce au concept box + session live</li>
             <li data-i18n="cailler-result-3">Adoption rapide de Zoom par les maîtres chocolatiers</li>
             <li data-i18n="cailler-result-4">Concept conservé même après le retour au présentiel</li>
           </ul>
-        </section>
-      </article>
-    </div>
-  </main>
-
-  <div id="site-footer"></div>
-  </div>
-
-  <script defer src="/js/i18n.js?v=7"></script>
+</div></section>
+</main>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

@@ -4,36 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Infrastructure Azure AD - TPI ETML - Dani Faria dos Santos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
+  
   <link rel="icon" href="/favicon.ico">
-  <script defer src="/js/main.js?v=30"></script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=4">
+  <script src="/js/theme.js?v=2"></script>
+  <noscript><style>.outils,.modes{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-      <a href="/#projects" class="back-link">&larr; <span data-i18n="back-projects">Retour aux projets</span></a>
-
-      <article class="project-detail">
-        <header class="project-hero">
-          <h1 data-i18n="azure-title">Infrastructure Azure AD</h1>
+<body>
+<main class="pj">
+<header class="tete f"><div class="in"><nav aria-label="Navigation du projet"><a href="/#projects"><span data-i18n="back-projects">Retour aux projets</span></a><a href="/" data-i18n="nav-home">Accueil</a><a href="/#contact" data-i18n="nav-contact">Contact</a><a href="/blog/" data-i18n="nav-blog">Blog</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div></nav>
+<div class="entete"><div class="project-hero">
+<h1 data-i18n="azure-title">Infrastructure Azure AD</h1>
           <p class="project-subtitle" data-i18n="azure-subtitle">TPI ETML 2021 : Évaluation et comparaison de deux architectures Azure AD (hybride vs cloud) pour l'enseignement. 5 semaines, 90 heures.</p>
-        </header>
-
-        <!-- ── Contexte ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="azure-context-title">Contexte</h2>
+</div></div></div></header>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="azure-context-title">Contexte</h2>
           <p data-i18n="azure-context-text">Travail Pratique Individuel (TPI) réalisé à l'ETML en mai–juin 2021 (classe CIN4A). L'objectif est d'évaluer la migration d'une infrastructure de labo scolaire vers Microsoft Azure Active Directory, et d'en comparer deux scénarios types : une solution <strong>hybride</strong> (VMs locales + Azure AD) et une solution <strong>100% cloud</strong> (Azure VMs + Azure AD via RBAC). Chaque scénario fait l'objet d'une analyse financière détaillée. Le tout est documenté pour servir de base de cours cloud à l'école.</p>
-        </section>
-
-        <!-- ── Différence AD / Azure AD / AADDS ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="azure-concepts-title">AD · Azure AD · Azure ADDS</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="azure-concepts-title">AD · Azure AD · Azure ADDS</h2>
           <p data-i18n="azure-concepts-text">Une partie analyse du rapport est consacrée à la différenciation entre les trois services Microsoft, souvent confondus :</p>
           <div class="tech-grid">
             <div class="tech-item">
@@ -53,11 +48,9 @@
               <span data-i18n="azure-concepts-bastion">PaaS, accès RDP/SSH aux VMs Azure via le navigateur sur le port HTTPS 443. Évite d'exposer le port 3389 sur internet. Coût additionnel par rapport aux VMs seules.</span>
             </div>
           </div>
-        </section>
-
-        <!-- ── Deux scénarios ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="azure-scenarios-title">Les deux scénarios</h2>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="azure-scenarios-title">Les deux scénarios</h2>
 
           <div class="project-flow">
             <div class="flow-step">
@@ -65,18 +58,16 @@
               <h3 data-i18n="azure-sc1-title">Hybride</h3>
               <p data-i18n="azure-sc1-text">VM Windows 10 locale (VirtualBox) rejoignant un tenant Azure AD via HTTPS. Simulation du réseau bleu scolaire. Coût total : <strong>0 CHF</strong>.</p>
             </div>
-            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-number">2</div>
               <h3 data-i18n="azure-sc2-title">100% Cloud (RBAC)</h3>
               <p data-i18n="azure-sc2-text">VM Windows 10 déployée sur Azure dans un VNet (4 sous-réseaux), jointure Azure AD avec RBAC. Accès initialement prévu via Azure Bastion, finalement via RDP direct.</p>
             </div>
           </div>
-        </section>
-
-        <!-- ── Problèmes rencontrés ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="azure-challenges-title">Problèmes rencontrés &amp; solutions</h2>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="azure-challenges-title">Problèmes rencontrés &amp; solutions</h2>
 
           <p data-i18n="azure-challenges-intro">Quatre obstacles techniques majeurs ont nécessité des adaptations en cours de projet :</p>
 
@@ -91,7 +82,7 @@
             </div>
             <div class="tech-item">
               <strong data-i18n="azure-ch3-title">NLA bloque la connexion AAD via RDP</strong>
-              <span data-i18n="azure-ch3-text">La connexion RDP avec un compte Azure AD échoue si NLA (Network Level Authentication) est actif. Il faut désactiver NLA sur la VM et injecter des paramètres spécifiques dans le fichier <code style="font-family:var(--mono);font-size:0.85em;color:var(--accent)">.rdp</code> pour contourner la pop-up de credentials.</span>
+              <span data-i18n="azure-ch3-text">La connexion RDP avec un compte Azure AD échoue si NLA (Network Level Authentication) est actif. Il faut désactiver NLA sur la VM et injecter des paramètres spécifiques dans le fichier <code>.rdp</code> pour contourner la pop-up de credentials.</span>
             </div>
             <div class="tech-item">
               <strong data-i18n="azure-ch4-title">Azure for Students masque les coûts réels</strong>
@@ -99,38 +90,29 @@
             </div>
           </div>
 
-          <div class="code-block" style="margin-top:1.25rem">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>connexion-azure-ad.rdp</span>
-              <span class="code-lang">RDP</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-comment"># Paramètres requis pour connexion RDP avec compte Azure AD (NLA désactivé)</span>
-<span class="tok-property">full address</span><span class="tok-operator">:s:</span><span class="tok-string">51.107.86.22:3389</span>
-<span class="tok-property">prompt for credentials</span><span class="tok-operator">:i:</span><span class="tok-number">0</span>
-<span class="tok-property">authentication level</span><span class="tok-operator">:i:</span><span class="tok-number">2</span>
-<span class="tok-property">enablecredsspsupport</span><span class="tok-operator">:i:</span><span class="tok-number">0</span>       <span class="tok-comment"># désactive NLA côté client</span>
-<span class="tok-property">username</span><span class="tok-operator">:s:</span><span class="tok-string">AzureAD\Eleve_C@jesuisunetudiantoutlook.onmicrosoft.com</span>
-<span class="tok-property">domain</span><span class="tok-operator">:s:</span><span class="tok-string">AzureAD</span></code></pre>
-          </div>
-        </section>
-
-        <!-- ── Infrastructure déployée ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="azure-infra-title">Infrastructure déployée</h2>
+          <pre data-t="connexion-azure-ad.rdp"># Paramètres requis pour connexion RDP avec compte Azure AD (NLA désactivé)
+full address:s:51.107.86.22:3389
+prompt for credentials:i:0
+authentication level:i:2
+enablecredsspsupport:i:0       # désactive NLA côté client
+username:s:AzureAD\Eleve_C@jesuisunetudiantoutlook.onmicrosoft.com
+domain:s:AzureAD</pre>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="azure-infra-title">Infrastructure déployée</h2>
 
           <div class="tech-grid">
             <div class="tech-item">
               <strong data-i18n="azure-infra-rg">Resource Groups</strong>
-              <span data-i18n="azure-infra-rg-text"><code style="font-family:var(--mono);font-size:0.85em">Scenario_N1</code> et <code style="font-family:var(--mono);font-size:0.85em">Scenario_N2</code> dans la région <strong>Suisse Nord</strong>, isolation des ressources et suivi des coûts par scénario.</span>
+              <span data-i18n="azure-infra-rg-text"><code>Scenario_N1</code> et <code>Scenario_N2</code> dans la région <strong>Suisse Nord</strong>, isolation des ressources et suivi des coûts par scénario.</span>
             </div>
             <div class="tech-item">
               <strong data-i18n="azure-infra-tenants">2 tenants Azure AD</strong>
-              <span data-i18n="azure-infra-tenants-text"><code style="font-family:var(--mono);font-size:0.85em">ScenarioNumero1.onmicrosoft.com</code> (scénario hybride) et <code style="font-family:var(--mono);font-size:0.85em">jesuisunetudiant.onmicrosoft.com</code> (scénario cloud RBAC).</span>
+              <span data-i18n="azure-infra-tenants-text"><code>ScenarioNumero1.onmicrosoft.com</code> (scénario hybride) et <code>jesuisunetudiant.onmicrosoft.com</code> (scénario cloud RBAC).</span>
             </div>
             <div class="tech-item">
               <strong data-i18n="azure-infra-vnet">Azure VNet</strong>
-              <span data-i18n="azure-infra-vnet-text">Réseau virtuel avec 4 sous-réseaux pour le scénario 2. Sous-réseau <code style="font-family:var(--mono);font-size:0.85em">AzureBastionSubnet</code> dédié. NSG pour contrôle du trafic entrant/sortant.</span>
+              <span data-i18n="azure-infra-vnet-text">Réseau virtuel avec 4 sous-réseaux pour le scénario 2. Sous-réseau <code>AzureBastionSubnet</code> dédié. NSG pour contrôle du trafic entrant/sortant.</span>
             </div>
             <div class="tech-item">
               <strong data-i18n="azure-infra-vm">Azure VM Windows 10</strong>
@@ -145,49 +127,33 @@
               <span data-i18n="azure-infra-backup-text">Flux automatisé pour sauvegardes journalières de la documentation vers OneDrive et Google Drive. Nommage automatique des dossiers par date.</span>
             </div>
           </div>
-        </section>
-
-        <!-- ── Analyse des coûts ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="azure-costs-title">Analyse des coûts</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="azure-costs-title">Analyse des coûts</h2>
           <p data-i18n="azure-costs-text">Un des livrables clés du TPI est la projection financière des deux scénarios pour une école qui voudrait implémenter l'un ou l'autre :</p>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>Scénario N°1 : Hybride (VirtualBox + Azure AD Free)</span>
-              <span class="code-lang">Coût</span>
-            </div>
-            <pre><code><span class="tok-comment"># Scénario 1 : solution hybride</span>
-<span class="tok-property">Machine Virtuelle – VirtualBox</span>   <span class="tok-number">0.00</span> CHF  <span class="tok-comment"># logiciel libre, hébergé localement</span>
-<span class="tok-property">Azure Active Directory – Free</span>    <span class="tok-number">0.00</span> CHF  <span class="tok-comment"># jusqu'à 500'000 objets gratuits</span>
-                                  <span class="tok-operator">──────────────</span>
-<span class="tok-keyword">TOTAL mensuel</span>                     <span class="tok-number">0.00</span> CHF
+          <pre data-t="Scénario N°1 : Hybride (VirtualBox + Azure AD Free), Coût"># Scénario 1 : solution hybride
+Machine Virtuelle – VirtualBox   0.00 CHF  # logiciel libre, hébergé localement
+Azure Active Directory – Free    0.00 CHF  # jusqu'à 500'000 objets gratuits
+                                  ──────────────
+TOTAL mensuel                     0.00 CHF
 
-<span class="tok-comment"># Seuls coûts : connexion internet + électricité des PCs</span></code></pre>
-          </div>
+# Seuls coûts : connexion internet + électricité des PCs</pre>
 
-          <div class="code-block" style="margin-top:0.75rem">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>Scénario N°2 : 100% Cloud (Azure VM + Azure AD)</span>
-              <span class="code-lang">Coût</span>
-            </div>
-            <pre><code><span class="tok-comment"># Scénario 2 : solution cloud RBAC (Azure for Students)</span>
-<span class="tok-property">Machine Virtuelle Azure – B1s</span>    <span class="tok-number">0.00</span> CHF/mois  <span class="tok-comment"># 750h/mois incluses (quota étudiant)</span>
-<span class="tok-property">Disques managés (2× 64 Go)</span>       <span class="tok-number">0.00</span> CHF/mois  <span class="tok-comment"># inclus dans le quota étudiant</span>
-<span class="tok-property">Azure Active Directory – Free</span>    <span class="tok-number">0.00</span> CHF/mois  <span class="tok-comment"># même tier, suffit pour les tests</span>
-<span class="tok-property">Azure VNet</span>                       <span class="tok-number">0.00</span> CHF/mois  <span class="tok-comment"># gratuit jusqu'à 50 réseaux virtuels</span>
-<span class="tok-property">Azure Bastion</span>                    <span class="tok-number">0.00</span> CHF/mois  <span class="tok-comment"># gratuit sous 5 Go de sortie/mois</span>
-<span class="tok-property">Adresse IP publique dynamique</span>    <span class="tok-number">0.00</span> CHF/mois  <span class="tok-comment"># gratuite tant qu'une seule IP active</span>
-                                  <span class="tok-operator">──────────────────────</span>
-<span class="tok-keyword">TOTAL mensuel</span>                    <span class="tok-number">0.00</span> CHF
+          <pre data-t="Scénario N°2 : 100% Cloud (Azure VM + Azure AD), Coût"># Scénario 2 : solution cloud RBAC (Azure for Students)
+Machine Virtuelle Azure – B1s    0.00 CHF/mois  # 750h/mois incluses (quota étudiant)
+Disques managés (2× 64 Go)       0.00 CHF/mois  # inclus dans le quota étudiant
+Azure Active Directory – Free    0.00 CHF/mois  # même tier, suffit pour les tests
+Azure VNet                       0.00 CHF/mois  # gratuit jusqu'à 50 réseaux virtuels
+Azure Bastion                    0.00 CHF/mois  # gratuit sous 5 Go de sortie/mois
+Adresse IP publique dynamique    0.00 CHF/mois  # gratuite tant qu'une seule IP active
+                                  ──────────────────────
+TOTAL mensuel                    0.00 CHF
 
-<span class="tok-comment"># 100 $ crédits étudiant intacts après le TPI</span></code></pre>
-          </div>
-        </section>
-
-        <!-- ── Résultats des tests ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="azure-results-title">Résultats</h2>
+# 100 $ crédits étudiant intacts après le TPI</pre>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="azure-results-title">Résultats</h2>
           <p data-i18n="azure-results-text">Tous les tests du dossier de tests ont été concluants sur les deux scénarios :</p>
           <ul class="benefits-list">
             <li data-i18n="azure-results-li1">Azure AD scénario 1 (hybride) : tenant opérationnel, ajout/suppression d'utilisateurs et groupes fonctionnel</li>
@@ -196,11 +162,9 @@
             <li data-i18n="azure-results-li4">Test ICMP inter-VMs jugé redondant : le DNS automatique Azure garantit déjà la connectivité entre machines du même réseau</li>
             <li data-i18n="azure-results-li5">Les deux scénarios : coût total 0 CHF grâce aux quotas Azure for Students (750h de VM, disques, réseau virtuel et Bastion (moins de 5 Go) inclus). Crédits $100 intacts après le TPI</li>
           </ul>
-        </section>
-
-        <!-- ── Stack technique ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="azure-stack-title">Stack technique</h2>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="azure-stack-title">Stack technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
               <strong>Azure Active Directory</strong>
@@ -227,21 +191,12 @@
               <span data-i18n="azure-stack-automate">Flux LCDP, backup journalier automatique vers OneDrive + Google Drive (nommage par date)</span>
             </div>
           </div>
-        </section>
-
-        <!-- ── Bilan personnel ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="azure-retro-title">Bilan personnel</h2>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="azure-retro-title">Bilan personnel</h2>
           <p data-i18n="azure-retro-text">Premier vrai contact avec le cloud computing avant même de le voir en cours, après en avoir aperçu l'utilité pendant mon stage chez Nestlé. Le scénario hybride s'est mis en place sans accroc ; le scénario RBAC a été le plus formateur à cause des blocages Azure Bastion / NLA. Seul vrai regret : la différence de visibilité des coûts entre compte de test et compte étudiant, qui a rendu l'analyse financière moins précise que prévu. Sur les deux scénarios réunis : <strong>0 CHF dépensé</strong>, crédits intacts en fin de projet.</p>
-        </section>
-
-      </article>
-    </div>
-  </main>
-
-  <div id="site-footer"></div>
-  </div>
-
-  <script defer src="/js/i18n.js?v=7"></script>
+</div></section>
+</main>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

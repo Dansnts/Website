@@ -4,73 +4,62 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SDN P2V Automation - Dani Faria dos Santos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
+  
   <link rel="icon" href="/favicon.ico">
-  <script defer src="/js/main.js?v=30"></script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=4">
+  <script src="/js/theme.js?v=2"></script>
+  <noscript><style>.outils,.modes{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-      <a href="/#projects" class="back-link">&larr; <span data-i18n="back-projects">Retour aux projets</span></a>
-
-      <article class="project-detail">
-        <header class="project-hero">
-          <h1>SDN P2V Automation</h1>
+<body>
+<main class="pj">
+<header class="tete f"><div class="in"><nav aria-label="Navigation du projet"><a href="/#projects"><span data-i18n="back-projects">Retour aux projets</span></a><a href="/" data-i18n="nav-home">Accueil</a><a href="/#contact" data-i18n="nav-contact">Contact</a><a href="/blog/" data-i18n="nav-blog">Blog</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div></nav>
+<div class="entete"><div class="project-hero">
+<h1>SDN P2V Automation</h1>
           <p class="project-subtitle" data-i18n="sdn-subtitle">Physical to Virtual : automatisation de la migration réseau Aruba AOS-CX et Arista EOS vers EVE-NG. Projet SDN HEIG-VD, encadré par Fabien Bruchez.</p>
-        </header>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-problem-title">Problématique</h2>
+</div></div></div></header>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="sdn-problem-title">Problématique</h2>
           <p data-i18n="sdn-problem-text">Tester des modifications sur un réseau de production Aruba est risqué et coûteux. Les erreurs de configuration peuvent entraîner des interruptions de service. Comment valider des changements sans impacter l'infrastructure existante ?</p>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-solution-title">Pipeline</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="sdn-solution-title">Pipeline</h2>
           <div class="project-flow">
             <div class="flow-step">
               <div class="flow-number">1</div>
               <h3 data-i18n="sdn-step1-title">Collecte</h3>
               <p data-i18n="sdn-step1-text">Ansible collecte les configs running et les tables LLDP de chaque switch Aruba AOS-CX.</p>
             </div>
-            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-number">2</div>
               <h3 data-i18n="sdn-step2-title">Nettoyage</h3>
               <p data-i18n="sdn-step2-text">ArubaConfigCleaner supprime les commandes non supportées en virtuel (VSF, UBT, DHCP) et remappe les ports uplink.</p>
             </div>
-            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-number">3</div>
               <h3 data-i18n="sdn-step3-title">Topologie</h3>
               <p data-i18n="sdn-step3-text">LLDPToUNL parse les tables LLDP, déduplique les liens, et génère le fichier UNL avec les configs en base64.</p>
             </div>
-            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-number">4</div>
               <h3 data-i18n="sdn-step4-title">Import EVE-NG</h3>
               <p data-i18n="sdn-step4-text">Le ZIP généré s'importe directement dans EVE-NG, topologie et configs ready-to-boot.</p>
             </div>
           </div>
-        </section>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="sdn-input-title">Input : Table LLDP Aruba AOS-CX</h2>
+          <p data-i18n="sdn-input-text">Format brut collecté par Ansible via <code>show lldp neighbor-info detail</code>. Chaque bloc décrit un voisin découvert sur un port local, rien de plus.</p>
 
-        <!-- ── Input LLDP ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-input-title">Input : Table LLDP Aruba AOS-CX</h2>
-          <p data-i18n="sdn-input-text">Format brut collecté par Ansible via <code style="font-family:var(--mono);font-size:0.8em;color:var(--accent)">show lldp neighbor-info detail</code>. Chaque bloc décrit un voisin découvert sur un port local, rien de plus.</p>
-
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>lldp-SWB-CHE-LAB-1.conf</span>
-              <span class="code-lang">LLDP output</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code>--------------------------------------------------------------------------------
+          <pre data-t="lldp-SWB-CHE-LAB-1.conf, LLDP output">--------------------------------------------------------------------------------
 Port                           : 1/1/47
 Neighbor System-Name           : SWC-CHE-LAB-1
 Neighbor Chassis-ID            : ec:67:94:53:56:80
@@ -92,299 +81,204 @@ Neighbor System-Name           : SWE-CHE-LAB-1
 Neighbor Chassis-ID            : ec:67:94:54:01:40
 Neighbor Port-ID               : mgmt
 Neighbor Port-Desc             : mgmt
-TTL                            : 120</code></pre>
-          </div>
-        </section>
-
-        <!-- ── ArubaConfigCleaner ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-cleaner-title">ArubaConfigCleaner.py : Pipeline de nettoyage</h2>
+TTL                            : 120</pre>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="sdn-cleaner-title">ArubaConfigCleaner.py : Pipeline de nettoyage</h2>
           <p data-i18n="sdn-cleaner-text">Les switches physiques Aruba tournent des fonctionnalités que les images virtuelles ne connaissent pas : VSF (stacking), UBT, PoE, plus des ports uplink numérotés 1/1/47-49 qui n'existent nulle part en virtuel. Le cleaner réécrit chaque config automatiquement, sans y toucher à la main.</p>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>ArubaConfigCleaner.py</span>
-              <span class="code-lang">Python</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-comment"># Remapping ports physiques uplink → virtuels (limite 9 ports max)</span>
-<span class="tok-variable">PORT_MAPPING</span> <span class="tok-operator">=</span> {
-    <span class="tok-string">"1/1/47"</span><span class="tok-operator">:</span> <span class="tok-string">"1/1/8"</span>,
-    <span class="tok-string">"1/1/48"</span><span class="tok-operator">:</span> <span class="tok-string">"1/1/9"</span>,
-    <span class="tok-string">"1/1/49"</span><span class="tok-operator">:</span> <span class="tok-string">"1/1/7"</span>
+          <pre data-t="ArubaConfigCleaner.py, Python"># Remapping ports physiques uplink → virtuels (limite 9 ports max)
+PORT_MAPPING = {
+    "1/1/47": "1/1/8",
+    "1/1/48": "1/1/9",
+    "1/1/49": "1/1/7"
 }
 
-<span class="tok-comment"># Patterns de lignes supprimées (non supportées en virtuel)</span>
-<span class="tok-variable">SKIP_PATTERNS</span> <span class="tok-operator">=</span> [
-    <span class="tok-string">r"user\s+admin\s+group\s+administrators\s+password\s+ciphertext"</span>,
-    <span class="tok-string">r"active-gateway l3-src-mac"</span>,
-    <span class="tok-string">r"client track ip"</span>,
-    <span class="tok-string">r"ip source-interface ubt"</span>,
-    <span class="tok-string">r"replication-mode"</span>,
-    <span class="tok-string">r"^ip dhcp$"</span>,
-    <span class="tok-string">r"^no ipv6 dhcp$"</span>
+# Patterns de lignes supprimées (non supportées en virtuel)
+SKIP_PATTERNS = [
+    r"user\s+admin\s+group\s+administrators\s+password\s+ciphertext",
+    r"active-gateway l3-src-mac",
+    r"client track ip",
+    r"ip source-interface ubt",
+    r"replication-mode",
+    r"^ip dhcp$",
+    r"^no ipv6 dhcp$"
 ]
 
-<span class="tok-keyword">def</span> <span class="tok-fn">modifier_contenu</span>(texte, vxlan_config<span class="tok-operator">=</span><span class="tok-variable">None</span>):
-    <span class="tok-string">"""Pipeline complet : extraction → VSF → lignes → ports → VXLANs."""</span>
-    version <span class="tok-operator">=</span> <span class="tok-fn">extraire_version</span>(texte)
-    config  <span class="tok-operator">=</span> <span class="tok-fn">extraire_config</span>(texte)       <span class="tok-comment"># strip Ansible wrapper</span>
-    config  <span class="tok-operator">=</span> <span class="tok-fn">supprimer_vsf</span>(config)         <span class="tok-comment"># remove VSF member blocks</span>
-    config  <span class="tok-operator">=</span> <span class="tok-fn">filtrer_lignes</span>(config)        <span class="tok-comment"># remove SKIP_PATTERNS lines</span>
-    config  <span class="tok-operator">=</span> <span class="tok-fn">remapper_interfaces</span>(config)   <span class="tok-comment"># 1/1/47→1/1/8, etc.</span>
-    config  <span class="tok-operator">=</span> <span class="tok-fn">filtrer_vxlans</span>(config, vxlan_config)  <span class="tok-comment"># limit to 32 VXLANs</span>
+def modifier_contenu(texte, vxlan_config=None):
+    """Pipeline complet : extraction → VSF → lignes → ports → VXLANs."""
+    version = extraire_version(texte)
+    config  = extraire_config(texte)       # strip Ansible wrapper
+    config  = supprimer_vsf(config)         # remove VSF member blocks
+    config  = filtrer_lignes(config)        # remove SKIP_PATTERNS lines
+    config  = remapper_interfaces(config)   # 1/1/47→1/1/8, etc.
+    config  = filtrer_vxlans(config, vxlan_config)  # limit to 32 VXLANs
 
-    <span class="tok-keyword">return</span> <span class="tok-string">f"!Version AOS-CX {version}\nauto-confirm\nconfigure terminal\n\n{config}\n"</span></code></pre>
-          </div>
+    return f"!Version AOS-CX {version}\nauto-confirm\nconfigure terminal\n\n{config}\n"</pre>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>vxlan_config.yaml</span>
-              <span class="code-lang">YAML</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-comment"># VXLANs à conserver (limite hardware virtuelle : 32 max)</span>
-<span class="tok-keyword">vxlans_to_keep</span><span class="tok-operator">:</span>
-  <span class="tok-operator">-</span> <span class="tok-number">1951</span>
-  <span class="tok-operator">-</span> <span class="tok-number">3544</span>
-  <span class="tok-operator">-</span> <span class="tok-number">3577</span>
-  <span class="tok-operator">-</span> <span class="tok-number">3800</span>
-  <span class="tok-operator">-</span> <span class="tok-number">3900</span>
+          <pre data-t="vxlan_config.yaml"># VXLANs à conserver (limite hardware virtuelle : 32 max)
+vxlans_to_keep:
+  - 1951
+  - 3544
+  - 3577
+  - 3800
+  - 3900
 
-<span class="tok-keyword">vlans_to_keep</span><span class="tok-operator">:</span>
-  <span class="tok-operator">-</span> <span class="tok-number">1951</span>
-  <span class="tok-operator">-</span> <span class="tok-number">3544</span>
-  <span class="tok-operator">-</span> <span class="tok-number">3577</span>
-  <span class="tok-operator">-</span> <span class="tok-number">3800</span>
-  <span class="tok-operator">-</span> <span class="tok-number">3900</span></code></pre>
-          </div>
-        </section>
-
-        <!-- ── LLDPToUNL ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-parsing-title">LLDPToUNL.py : Parsing topologique</h2>
+vlans_to_keep:
+  - 1951
+  - 3544
+  - 3577
+  - 3800
+  - 3900</pre>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="sdn-parsing-title">LLDPToUNL.py : Parsing topologique</h2>
           <p data-i18n="sdn-parsing-text">Le script reconstruit la topologie complète depuis les fichiers LLDP collectés : déduplique les liens bidirectionnels, génère un fichier XML/UNL avec les configs encodées en base64, directement embarquées dedans.</p>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>LLDPToUNL.py</span>
-              <span class="code-lang">Python</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-keyword">def</span> <span class="tok-fn">remap_port</span>(self, sw, port):
-    <span class="tok-string">"""Remappe les ports physiques hors plage vers virtuels (max 1/1/9)."""</span>
-    m <span class="tok-operator">=</span> re.<span class="tok-fn">match</span>(<span class="tok-string">r'(\d+/\d+/)(\d+)'</span>, port)
-    <span class="tok-keyword">if</span> m:
-        <span class="tok-keyword">if</span> <span class="tok-fn">int</span>(m.<span class="tok-fn">group</span>(<span class="tok-number">2</span>)) <span class="tok-operator">&lt;=</span> <span class="tok-number">9</span><span class="tok-operator">:</span>
-            <span class="tok-keyword">return</span> port  <span class="tok-comment"># déjà dans la plage virtuelle</span>
-        <span class="tok-keyword">if</span> port <span class="tok-keyword">in</span> PORT_MAP:
-            self.remapped[(sw, port)] <span class="tok-operator">=</span> PORT_MAP[port]
-            <span class="tok-keyword">return</span> PORT_MAP[port]
-    <span class="tok-keyword">return</span> port
+          <pre data-t="LLDPToUNL.py, Python">def remap_port(self, sw, port):
+    """Remappe les ports physiques hors plage vers virtuels (max 1/1/9)."""
+    m = re.match(r'(\d+/\d+/)(\d+)', port)
+    if m:
+        if int(m.group(2)) &lt;= 9:
+            return port  # déjà dans la plage virtuelle
+        if port in PORT_MAP:
+            self.remapped[(sw, port)] = PORT_MAP[port]
+            return PORT_MAP[port]
+    return port
 
-<span class="tok-keyword">def</span> <span class="tok-fn">parse_file</span>(self, filepath):
-    <span class="tok-string">"""Parse un fichier LLDP et extrait les connexions switch↔switch."""</span>
-    <span class="tok-keyword">with</span> <span class="tok-fn">open</span>(filepath, <span class="tok-string">'r'</span>, encoding<span class="tok-operator">=</span><span class="tok-string">'utf-8'</span>) <span class="tok-keyword">as</span> f:
-        content <span class="tok-operator">=</span> f.<span class="tok-fn">read</span>()
+def parse_file(self, filepath):
+    """Parse un fichier LLDP et extrait les connexions switch↔switch."""
+    with open(filepath, 'r', encoding='utf-8') as f:
+        content = f.read()
 
-    <span class="tok-comment"># Nom du switch local depuis le nom de fichier : lldp-SWB-CHE-LAB-1.conf</span>
-    m <span class="tok-operator">=</span> re.<span class="tok-fn">search</span>(<span class="tok-string">r'lldp-(.+)\.conf'</span>, os.path.<span class="tok-fn">basename</span>(filepath))
-    local_sw <span class="tok-operator">=</span> self.<span class="tok-fn">add_switch</span>(m.<span class="tok-fn">group</span>(<span class="tok-number">1</span>))
+    # Nom du switch local depuis le nom de fichier : lldp-SWB-CHE-LAB-1.conf
+    m = re.search(r'lldp-(.+)\.conf', os.path.basename(filepath))
+    local_sw = self.add_switch(m.group(1))
 
-    <span class="tok-keyword">for</span> block <span class="tok-keyword">in</span> re.<span class="tok-fn">split</span>(<span class="tok-string">r'-{20,}'</span>, content):
-        port_m  <span class="tok-operator">=</span> re.<span class="tok-fn">search</span>(<span class="tok-string">r'^Port\s+:\s+(\S+)'</span>, block, re.MULTILINE)
-        name_m  <span class="tok-operator">=</span> re.<span class="tok-fn">search</span>(<span class="tok-string">r'Neighbor System-Name\s+:\s+(.+)'</span>, block)
-        nport_m <span class="tok-operator">=</span> re.<span class="tok-fn">search</span>(<span class="tok-string">r'Neighbor Port-ID\s+:\s+(\S+)'</span>, block)
+    for block in re.split(r'-{20,}', content):
+        port_m  = re.search(r'^Port\s+:\s+(\S+)', block, re.MULTILINE)
+        name_m  = re.search(r'Neighbor System-Name\s+:\s+(.+)', block)
+        nport_m = re.search(r'Neighbor Port-ID\s+:\s+(\S+)', block)
 
-        <span class="tok-keyword">if not</span> (port_m <span class="tok-keyword">and</span> name_m <span class="tok-keyword">and</span> nport_m):
-            <span class="tok-keyword">continue</span>
+        if not (port_m and name_m and nport_m):
+            continue
 
-        local_port   <span class="tok-operator">=</span> port_m.<span class="tok-fn">group</span>(<span class="tok-number">1</span>)
-        neighbor     <span class="tok-operator">=</span> name_m.<span class="tok-fn">group</span>(<span class="tok-number">1</span>).<span class="tok-fn">strip</span>()
-        neighbor_port <span class="tok-operator">=</span> nport_m.<span class="tok-fn">group</span>(<span class="tok-number">1</span>).<span class="tok-fn">strip</span>()
+        local_port   = port_m.group(1)
+        neighbor     = name_m.group(1).strip()
+        neighbor_port = nport_m.group(1).strip()
 
-        <span class="tok-keyword">if</span> local_port <span class="tok-operator">==</span> <span class="tok-string">'mgmt'</span> <span class="tok-keyword">or</span> neighbor <span class="tok-keyword">in</span> [<span class="tok-string">'6300'</span>, <span class="tok-string">'GS1350'</span>]:
-            <span class="tok-keyword">continue</span>  <span class="tok-comment"># ignorer ports mgmt et équipements non-Aruba</span>
+        if local_port == 'mgmt' or neighbor in ['6300', 'GS1350']:
+            continue  # ignorer ports mgmt et équipements non-Aruba
 
-        lp <span class="tok-operator">=</span> self.<span class="tok-fn">remap_port</span>(local_sw, local_port)
-        np <span class="tok-operator">=</span> self.<span class="tok-fn">remap_port</span>(neighbor, neighbor_port)
-        self.connections.<span class="tok-fn">append</span>((local_sw, lp, neighbor, np))
+        lp = self.remap_port(local_sw, local_port)
+        np = self.remap_port(neighbor, neighbor_port)
+        self.connections.append((local_sw, lp, neighbor, np))
 
-<span class="tok-keyword">def</span> <span class="tok-fn">normalize_connections</span>(self):
-    <span class="tok-string">"""Déduplique les liens bidirectionnels (A→B == B→A)."""</span>
-    unique <span class="tok-operator">=</span> <span class="tok-fn">set</span>()
-    <span class="tok-keyword">for</span> s1, p1, s2, p2 <span class="tok-keyword">in</span> self.connections:
-        key <span class="tok-operator">=</span> (s1, p1, s2, p2) <span class="tok-keyword">if</span> (s1, p1) <span class="tok-operator">&lt;</span> (s2, p2) <span class="tok-keyword">else</span> (s2, p2, s1, p1)
-        unique.<span class="tok-fn">add</span>(key)
-    <span class="tok-keyword">return</span> <span class="tok-fn">sorted</span>(unique)</code></pre>
-          </div>
-        </section>
-
-        <!-- ── P2V orchestration ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-orchestration-title">P2V.py : Orchestration du workflow</h2>
+def normalize_connections(self):
+    """Déduplique les liens bidirectionnels (A→B == B→A)."""
+    unique = set()
+    for s1, p1, s2, p2 in self.connections:
+        key = (s1, p1, s2, p2) if (s1, p1) &lt; (s2, p2) else (s2, p2, s1, p1)
+        unique.add(key)
+    return sorted(unique)</pre>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="sdn-orchestration-title">P2V.py : Orchestration du workflow</h2>
           <p data-i18n="sdn-orchestration-text">Script principal. Il enchaîne les 4 étapes, gère les dossiers temporaires, et sort un ZIP prêt à l'import EVE-NG. Rien d'exotique, juste un chef d'orchestre.</p>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>P2V.py</span>
-              <span class="code-lang">Python</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-keyword">def</span> <span class="tok-fn">run</span>(self):
-    <span class="tok-string">"""Workflow complet : validation → nettoyage → UNL → ZIP."""</span>
-    <span class="tok-keyword">try</span>:
-        <span class="tok-keyword">if not</span> self.<span class="tok-fn">validate_input</span>():
-            sys.<span class="tok-fn">exit</span>(<span class="tok-number">1</span>)
+          <pre data-t="P2V.py, Python">def run(self):
+    """Workflow complet : validation → nettoyage → UNL → ZIP."""
+    try:
+        if not self.validate_input():
+            sys.exit(1)
 
-        converted <span class="tok-operator">=</span> self.<span class="tok-fn">convert_configs</span>()   <span class="tok-comment"># → ArubaConfigCleaner</span>
-        self.<span class="tok-fn">generate_unl</span>(converted)          <span class="tok-comment"># → LLDPToUNL</span>
-        zip_path  <span class="tok-operator">=</span> self.<span class="tok-fn">create_zip</span>()          <span class="tok-comment"># → .zip pour EVE-NG</span>
+        converted = self.convert_configs()   # → ArubaConfigCleaner
+        self.generate_unl(converted)          # → LLDPToUNL
+        zip_path  = self.create_zip()          # → .zip pour EVE-NG
 
-        <span class="tok-fn">print</span>(<span class="tok-string">f"UNL : {os.path.abspath(self.output_unl)}"</span>)
-        <span class="tok-fn">print</span>(<span class="tok-string">f"ZIP : {os.path.abspath(zip_path)}"</span>)
-        <span class="tok-fn">print</span>(<span class="tok-string">"Import EVE-NG : File → Import → Browse → .zip"</span>)
+        print(f"UNL : {os.path.abspath(self.output_unl)}")
+        print(f"ZIP : {os.path.abspath(zip_path)}")
+        print("Import EVE-NG : File → Import → Browse → .zip")
 
-    <span class="tok-keyword">except</span> Exception <span class="tok-keyword">as</span> e:
-        <span class="tok-fn">print</span>(<span class="tok-string">f"ERREUR: {e}"</span>)
-        sys.<span class="tok-fn">exit</span>(<span class="tok-number">1</span>)
+    except Exception as e:
+        print(f"ERREUR: {e}")
+        sys.exit(1)
 
-    <span class="tok-keyword">finally</span>:
-        self.<span class="tok-fn">cleanup</span>()  <span class="tok-comment"># supprime les fichiers temporaires</span>
+    finally:
+        self.cleanup()  # supprime les fichiers temporaires
 
 
-<span class="tok-comment"># Usage</span>
-<span class="tok-comment"># python3 P2V.py ./data/ output.unl</span></code></pre>
-          </div>
-        </section>
+# Usage
+# python3 P2V.py ./data/ output.unl</pre>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="sdn-arista-title">AristaConfigCleaner.py : Nettoyage Arista EOS</h2>
+          <p data-i18n="sdn-arista-text">Même logique que pour Aruba, adaptée à vEOS : suppression des blocs AAA/RADIUS/TACACS et des mots de passe, injection de <code>zerotouch disable</code> pour éviter un reset de la config au boot, et remapping des interfaces physiques vers les 8 ports Ethernet disponibles en virtuel.</p>
 
-        <!-- ── AristaConfigCleaner ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-arista-title">AristaConfigCleaner.py : Nettoyage Arista EOS</h2>
-          <p data-i18n="sdn-arista-text">Même logique que pour Aruba, adaptée à vEOS : suppression des blocs AAA/RADIUS/TACACS et des mots de passe, injection de <code style="font-family:var(--mono);font-size:0.85em;color:var(--accent)">zerotouch disable</code> pour éviter un reset de la config au boot, et remapping des interfaces physiques vers les 8 ports Ethernet disponibles en virtuel.</p>
-
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>AristaConfigCleaner.py</span>
-              <span class="code-lang">Python</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-comment"># Remapping ports physiques → virtuels</span>
-<span class="tok-variable">DEFAULT_PORT_MAPPING</span> <span class="tok-operator">=</span> {
-    <span class="tok-string">'Ethernet31/1'</span><span class="tok-operator">:</span> <span class="tok-string">'Ethernet7'</span>,
-    <span class="tok-string">'Ethernet32/1'</span><span class="tok-operator">:</span> <span class="tok-string">'Ethernet8'</span>,
-    <span class="tok-string">'Ethernet33'</span><span class="tok-operator">:</span> <span class="tok-string">'Ethernet7'</span>,
-    <span class="tok-string">'Ethernet34'</span><span class="tok-operator">:</span> <span class="tok-string">'Ethernet8'</span>
+          <pre data-t="AristaConfigCleaner.py, Python"># Remapping ports physiques → virtuels
+DEFAULT_PORT_MAPPING = {
+    'Ethernet31/1': 'Ethernet7',
+    'Ethernet32/1': 'Ethernet8',
+    'Ethernet33': 'Ethernet7',
+    'Ethernet34': 'Ethernet8'
 }
 
-<span class="tok-comment"># Blocs entiers à supprimer (non supportés vEOS)</span>
-<span class="tok-variable">SKIP_BLOCS</span> <span class="tok-operator">=</span> [
-    <span class="tok-string">'aaa group server'</span>,
-    <span class="tok-string">'aaa authentication'</span>,
-    <span class="tok-string">'aaa authorization'</span>,
-    <span class="tok-string">'radius-server host'</span>,
-    <span class="tok-string">'tacacs-server host'</span>,
-    <span class="tok-string">'system l1'</span>
+# Blocs entiers à supprimer (non supportés vEOS)
+SKIP_BLOCS = [
+    'aaa group server',
+    'aaa authentication',
+    'aaa authorization',
+    'radius-server host',
+    'tacacs-server host',
+    'system l1'
 ]
 
-<span class="tok-comment"># Lignes à toujours préserver</span>
-<span class="tok-variable">PRESERVE</span> <span class="tok-operator">=</span> [
-    <span class="tok-string">'hostname '</span>,
-    <span class="tok-string">'boot system'</span>,
-    <span class="tok-string">'banner motd'</span>,
-    <span class="tok-string">'banner login'</span>
-]</code></pre>
-          </div>
-        </section>
-
-        <!-- ── Client API EVE-NG ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-api-title">Client API EVE-NG</h2>
+# Lignes à toujours préserver
+PRESERVE = [
+    'hostname ',
+    'boot system',
+    'banner motd',
+    'banner login'
+]</pre>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="sdn-api-title">Client API EVE-NG</h2>
           <p data-i18n="sdn-api-text">En parallèle du pipeline P2V, un petit client REST pour l'API d'EVE-NG : lister les labs, démarrer/arrêter des nodes, exporter la configuration d'un lab en YAML. Authentification par session, identifiants chiffrés avec SOPS/age plutôt que stockés en clair.</p>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>eve_ng_api.py</span>
-              <span class="code-lang">Python</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-keyword">class</span> <span class="tok-fn">EveNgAPI</span>:
-    <span class="tok-keyword">def</span> <span class="tok-fn">login</span>(self):
-        <span class="tok-string">"""Authenticate user and store session cookies."""</span>
-        url <span class="tok-operator">=</span> <span class="tok-string">f"{self.base_url}/api/auth/login"</span>
-        payload <span class="tok-operator">=</span> {<span class="tok-string">"username"</span>: self.username, <span class="tok-string">"password"</span>: self.password, <span class="tok-string">"html5"</span>: <span class="tok-string">"0"</span>}
-        resp <span class="tok-operator">=</span> self.session.<span class="tok-fn">post</span>(url, json<span class="tok-operator">=</span>payload, verify<span class="tok-operator">=</span>self.verify_ssl)
-        resp.<span class="tok-fn">raise_for_status</span>()
-        self.<span class="tok-fn">_check_response</span>(resp)
-        self.logged_in <span class="tok-operator">=</span> <span class="tok-variable">True</span>
+          <pre data-t="eve_ng_api.py, Python">class EveNgAPI:
+    def login(self):
+        """Authenticate user and store session cookies."""
+        url = f"{self.base_url}/api/auth/login"
+        payload = {"username": self.username, "password": self.password, "html5": "0"}
+        resp = self.session.post(url, json=payload, verify=self.verify_ssl)
+        resp.raise_for_status()
+        self._check_response(resp)
+        self.logged_in = True
 
-    <span class="tok-keyword">def</span> <span class="tok-fn">export_config</span>(self, lab_path, output_file<span class="tok-operator">=</span><span class="tok-string">"config.yaml"</span>):
-        <span class="tok-string">"""Export lab configuration (nodes + links) to a YAML file."""</span>
-        lab_data <span class="tok-operator">=</span> self.<span class="tok-fn">get_lab</span>(lab_path)
-        nodes <span class="tok-operator">=</span> self.<span class="tok-fn">get_lab_nodes</span>(lab_path)
-        config <span class="tok-operator">=</span> {<span class="tok-string">"lab"</span>: lab_data, <span class="tok-string">"nodes"</span>: nodes}
-        <span class="tok-keyword">with</span> <span class="tok-fn">open</span>(output_file, <span class="tok-string">"w"</span>, encoding<span class="tok-operator">=</span><span class="tok-string">"utf-8"</span>) <span class="tok-keyword">as</span> f:
-            yaml.<span class="tok-fn">dump</span>(config, f, sort_keys<span class="tok-operator">=</span><span class="tok-variable">False</span>, allow_unicode<span class="tok-operator">=</span><span class="tok-variable">True</span>)</code></pre>
-          </div>
-        </section>
-
-        <!-- ── P2V topology migration diagram ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-topo-title">Topologie : Physique vers Virtuel</h2>
+    def export_config(self, lab_path, output_file="config.yaml"):
+        """Export lab configuration (nodes + links) to a YAML file."""
+        lab_data = self.get_lab(lab_path)
+        nodes = self.get_lab_nodes(lab_path)
+        config = {"lab": lab_data, "nodes": nodes}
+        with open(output_file, "w", encoding="utf-8") as f:
+            yaml.dump(config, f, sort_keys=False, allow_unicode=True)</pre>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="sdn-topo-title">Topologie : Physique vers Virtuel</h2>
           <p data-i18n="sdn-topo-text">Le pipeline reconstruit fidelement la topologie physique Aruba dans EVE-NG. Les ports uplink sont remappes (1/1/47-49 vers 1/1/7-9) pour respecter la limite des images virtuelles. La topologie decouverte via LLDP est automatiquement reproduite dans le fichier UNL.</p>
-          <div class="mermaid">
-graph TD
-    subgraph Physical["Infrastructure physique Aruba AOS-CX"]
-        SWA["SWA-CHE-LAB-1\n172.18.0.47\nCore L3"]
-        SWB["SWB-CHE-LAB-1\n172.18.0.48\nDistribution"]
-        SWC1["SWC-CHE-LAB-1\n172.18.0.49\nAccess"]
-        SWC2["SWC-CHE-LAB-2\n172.18.0.50\nAccess"]
-        SWE["SWE-CHE-LAB-1\nMgmt switch"]
-
-        SWA -->|"1/1/47 to 1/1/48"| SWB
-        SWB -->|"1/1/47 to 1/1/1"| SWC1
-        SWB -->|"1/1/48 to 1/1/1"| SWC2
-        SWE -.->|mgmt| SWA
-        SWE -.->|mgmt| SWB
-    end
-
-    subgraph Pipeline["Pipeline P2V"]
-        direction TB
-        ANS["Ansible\ncollecte configs et LLDP"]
-        CLEAN["ArubaConfigCleaner.py\nsupprime VSF/UBT/PoE\nremappe ports"]
-        TOPO["LLDPToUNL.py\nparse LLDP\ndeduplique liens\ngenere XML/UNL"]
-        ZIP["P2V.py\narchive .zip"]
-        ANS --> CLEAN --> TOPO --> ZIP
-    end
-
-    subgraph Virtual["EVE-NG : Topologie virtuelle"]
-        VSWA["vSWA-CHE-LAB-1\nAOS-CX virt"]
-        VSWB["vSWB-CHE-LAB-1\nAOS-CX virt"]
-        VSWC1["vSWC-CHE-LAB-1\nAOS-CX virt"]
-        VSWC2["vSWC-CHE-LAB-2\nAOS-CX virt"]
-
-        VSWA -->|"e0/7 to e0/8"| VSWB
-        VSWB -->|"e0/8 to e0/1"| VSWC1
-        VSWB -->|"e0/9 to e0/1"| VSWC2
-    end
-
-    Physical -->|"show run\nshow lldp neighbor-info"| ANS
-    ZIP -->|Import EVE-NG\nFile Import| Virtual
-          </div>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-benefits-title">Bénéfices</h2>
+          <div class="schema" tabindex="0"><svg id="schema4" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width: 436.609375px;" viewBox="-7.5 -8 436.609375 1719" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#schema4{font-family:Archivo,Arial,sans-serif;font-size:16px;fill:#000000;}#schema4 .error-icon{fill:#552222;}#schema4 .error-text{fill:#552222;stroke:#552222;}#schema4 .edge-thickness-normal{stroke-width:2px;}#schema4 .edge-thickness-thick{stroke-width:3.5px;}#schema4 .edge-pattern-solid{stroke-dasharray:0;}#schema4 .edge-pattern-dashed{stroke-dasharray:3;}#schema4 .edge-pattern-dotted{stroke-dasharray:2;}#schema4 .marker{fill:#666;stroke:#666;}#schema4 .marker.cross{stroke:#666;}#schema4 svg{font-family:Archivo,Arial,sans-serif;font-size:16px;}#schema4 .label{font-family:Archivo,Arial,sans-serif;color:#000000;}#schema4 .cluster-label text{fill:#333;}#schema4 .cluster-label span,#schema4 p{color:#333;}#schema4 .label text,#schema4 span,#schema4 p{fill:#000000;color:#000000;}#schema4 .node rect,#schema4 .node circle,#schema4 .node ellipse,#schema4 .node polygon,#schema4 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#schema4 .flowchart-label text{text-anchor:middle;}#schema4 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#schema4 .node .label{text-align:center;}#schema4 .node.clickable{cursor:pointer;}#schema4 .arrowheadPath{fill:#333333;}#schema4 .edgePath .path{stroke:#666;stroke-width:2.0px;}#schema4 .flowchart-link{stroke:#666;fill:none;}#schema4 .edgeLabel{background-color:white;text-align:center;}#schema4 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#schema4 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#schema4 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#schema4 .cluster text{fill:#333;}#schema4 .cluster span,#schema4 p{color:#333;}#schema4 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Archivo,Arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#schema4 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#schema4 :root{--mermaid-font-family:Archivo,Arial,sans-serif;}</style><g><marker id="schema4_flowchart-pointEnd" class="marker flowchart" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="schema4_flowchart-pointStart" class="marker flowchart" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="schema4_flowchart-circleEnd" class="marker flowchart" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="schema4_flowchart-circleStart" class="marker flowchart" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="schema4_flowchart-crossEnd" class="marker cross flowchart" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="schema4_flowchart-crossStart" class="marker cross flowchart" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster default flowchart-label" id="Pipeline"><rect style="" rx="0" ry="0" x="81.4375" y="694" width="257.734375" height="524"></rect><g class="cluster-label" transform="translate(165.0625, 694)"><foreignObject width="90.484375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Pipeline P2V</span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M210.305,782L210.305,786.167C210.305,790.333,210.305,798.667,210.305,806.117C210.305,813.567,210.305,820.133,210.305,823.417L210.305,826.7" id="L-ANS-CLEAN-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-ANS LE-CLEAN" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path><path d="M210.305,919L210.305,923.167C210.305,927.333,210.305,935.667,210.305,943.117C210.305,950.567,210.305,957.133,210.305,960.417L210.305,963.7" id="L-CLEAN-TOPO-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-CLEAN LE-TOPO" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path><path d="M210.305,1080L210.305,1084.167C210.305,1088.333,210.305,1096.667,210.305,1104.117C210.305,1111.567,210.305,1118.133,210.305,1121.417L210.305,1124.7" id="L-TOPO-ZIP-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-TOPO LE-ZIP" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path><path d="M210.305,596L210.305,604.167C210.305,612.333,210.305,628.667,210.305,645C210.305,661.333,210.305,677.667,210.305,689.117C210.305,700.567,210.305,707.133,210.305,710.417L210.305,713.7" id="L-Physical-ANS-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-Physical LE-ANS" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path><path d="M210.305,1193L210.305,1197.167C210.305,1201.333,210.305,1209.667,210.305,1222C210.305,1234.333,210.305,1250.667,210.305,1266.117C210.305,1281.567,210.305,1296.133,210.305,1303.417L210.305,1310.7" id="L-ZIP-Virtual-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-ZIP LE-Virtual" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(210.3046875, 645)"><g class="label" transform="translate(-82.0234375, -24)"><foreignObject width="164.046875" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">show run<br>show lldp neighbor-info</span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(210.3046875, 1267)"><g class="label" transform="translate(-55.734375, -24)"><foreignObject width="111.46875" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">Import EVE-NG<br>File Import</span></div></foreignObject></g></g></g><g class="nodes"><g class="root" transform="translate(-7.5, 1308)"><g class="clusters"><g class="cluster default flowchart-label" id="Virtual"><rect style="" rx="0" ry="0" x="8" y="8" width="420.609375" height="387"></rect><g class="cluster-label" transform="translate(117.4140625, 8)"><foreignObject width="201.78125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">EVE-NG : Topologie virtuelle</span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M218.121,96L218.121,102.167C218.121,108.333,218.121,120.667,218.121,132.117C218.121,143.567,218.121,154.133,218.121,159.417L218.121,164.7" id="L-VSWA-VSWB-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-VSWA LE-VSWB" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path><path d="M172.066,233L163.049,239.167C154.033,245.333,136.001,257.667,126.985,269.117C117.969,280.567,117.969,291.133,117.969,296.417L117.969,301.7" id="L-VSWB-VSWC1-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-VSWB LE-VSWC1" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path><path d="M264.177,233L273.193,239.167C282.209,245.333,300.241,257.667,309.257,269.117C318.273,280.567,318.273,291.133,318.273,296.417L318.273,301.7" id="L-VSWB-VSWC2-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-VSWB LE-VSWC2" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(218.12109375, 133)"><g class="label" transform="translate(-41.921875, -12)"><foreignObject width="83.84375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">e0/7 to e0/8</span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(117.96875, 270)"><g class="label" transform="translate(-41.671875, -12)"><foreignObject width="83.34375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">e0/8 to e0/1</span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(318.2734375, 270)"><g class="label" transform="translate(-41.6640625, -12)"><foreignObject width="83.328125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">e0/9 to e0/1</span></div></foreignObject></g></g></g><g class="nodes"><g class="node default default flowchart-label" id="flowchart-VSWA-129" data-node="true" data-id="VSWA" transform="translate(218.12109375, 64.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-74.4765625" y="-31.5" width="148.953125" height="63"></rect><g class="label" style="" transform="translate(-66.9765625, -24)"><rect></rect><foreignObject width="133.953125" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">vSWA-CHE-LAB-1<br>AOS-CX virt</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-VSWB-130" data-node="true" data-id="VSWB" transform="translate(218.12109375, 201.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-74.828125" y="-31.5" width="149.65625" height="63"></rect><g class="label" style="" transform="translate(-67.328125, -24)"><rect></rect><foreignObject width="134.65625" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">vSWB-CHE-LAB-1<br>AOS-CX virt</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-VSWC1-131" data-node="true" data-id="VSWC1" transform="translate(117.96875, 338.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-74.96875" y="-31.5" width="149.9375" height="63"></rect><g class="label" style="" transform="translate(-67.46875, -24)"><rect></rect><foreignObject width="134.9375" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">vSWC-CHE-LAB-1<br>AOS-CX virt</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-VSWC2-132" data-node="true" data-id="VSWC2" transform="translate(318.2734375, 338.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-75.3359375" y="-31.5" width="150.671875" height="63"></rect><g class="label" style="" transform="translate(-67.8359375, -24)"><rect></rect><foreignObject width="135.671875" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">vSWC-CHE-LAB-2<br>AOS-CX virt</span></div></foreignObject></g></g></g></g><g class="node default default flowchart-label" id="flowchart-ANS-121" data-node="true" data-id="ANS" transform="translate(210.3046875, 750.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-92.421875" y="-31.5" width="184.84375" height="63"></rect><g class="label" style="" transform="translate(-84.921875, -24)"><rect></rect><foreignObject width="169.84375" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Ansible<br>collecte configs et LLDP</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-CLEAN-122" data-node="true" data-id="CLEAN" transform="translate(210.3046875, 875.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-93.8671875" y="-43.5" width="187.734375" height="87"></rect><g class="label" style="" transform="translate(-86.3671875, -36)"><rect></rect><foreignObject width="172.734375" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">ArubaConfigCleaner.py<br>supprime VSF/UBT/PoE<br>remappe ports</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-TOPO-123" data-node="true" data-id="TOPO" transform="translate(210.3046875, 1024.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-68.96875" y="-55.5" width="137.9375" height="111"></rect><g class="label" style="" transform="translate(-61.46875, -48)"><rect></rect><foreignObject width="122.9375" height="96"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">LLDPToUNL.py<br>parse LLDP<br>deduplique liens<br>genere XML/UNL</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-ZIP-124" data-node="true" data-id="ZIP" transform="translate(210.3046875, 1161.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-47.46875" y="-31.5" width="94.9375" height="63"></rect><g class="label" style="" transform="translate(-39.96875, -24)"><rect></rect><foreignObject width="79.9375" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">P2V.py<br>archive .zip</span></div></foreignObject></g></g><g class="root" transform="translate(0.5625, -8)"><g class="clusters"><g class="cluster default flowchart-label" id="Physical"><rect style="" rx="0" ry="0" x="8" y="8" width="404.484375" height="596"></rect><g class="cluster-label" transform="translate(73.03125, 8)"><foreignObject width="274.421875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">Infrastructure physique Aruba AOS-CX</span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M113.688,257L113.688,263.167C113.688,269.333,113.688,281.667,120.392,293.434C127.097,305.201,140.506,316.402,147.21,322.002L153.915,327.602" id="L-SWA-SWB-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-SWA LE-SWB" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path><path d="M158.117,418L150.754,424.167C143.391,430.333,128.664,442.667,121.301,454.117C113.938,465.567,113.938,476.133,113.938,481.417L113.938,486.7" id="L-SWB-SWC1-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-SWB LE-SWC1" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path><path d="M262,418L269.363,424.167C276.726,430.333,291.453,442.667,298.816,454.117C306.18,465.567,306.18,476.133,306.18,481.417L306.18,486.7" id="L-SWB-SWC2-0" class=" edge-thickness-normal edge-pattern-solid flowchart-link LS-SWB LE-SWC2" style="fill:none;" marker-end="url(#schema4_flowchart-pointEnd)"></path><path d="M165.742,96L157.066,102.167C148.39,108.333,131.039,120.667,122.363,132.117C113.688,143.567,113.688,154.133,113.688,159.417L113.688,164.7" id="L-SWE-SWA-0" class=" edge-thickness-normal edge-pattern-dotted flowchart-link LS-SWE LE-SWA" style="fill:none;stroke-width:2px;stroke-dasharray:3;" marker-end="url(#schema4_flowchart-pointEnd)"></path><path d="M269.371,96L280.982,102.167C292.594,108.333,315.816,120.667,327.428,140.25C339.039,159.833,339.039,186.667,339.039,213.5C339.039,240.333,339.039,267.167,329.908,286.282C320.777,305.398,302.515,316.796,293.383,322.495L284.252,328.194" id="L-SWE-SWB-0" class=" edge-thickness-normal edge-pattern-dotted flowchart-link LS-SWE LE-SWB" style="fill:none;stroke-width:2px;stroke-dasharray:3;" marker-end="url(#schema4_flowchart-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(113.6875, 294)"><g class="label" transform="translate(-54.265625, -12)"><foreignObject width="108.53125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">1/1/47 to 1/1/48</span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(113.9375, 455)"><g class="label" transform="translate(-49.40625, -12)"><foreignObject width="98.8125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">1/1/47 to 1/1/1</span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(306.1796875, 455)"><g class="label" transform="translate(-49.5703125, -12)"><foreignObject width="99.140625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">1/1/48 to 1/1/1</span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(113.6875, 133)"><g class="label" transform="translate(-20.5859375, -12)"><foreignObject width="41.171875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">mgmt</span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(339.0390625, 213.5)"><g class="label" transform="translate(-20.5859375, -12)"><foreignObject width="41.171875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">mgmt</span></div></foreignObject></g></g></g><g class="nodes"><g class="node default default flowchart-label" id="flowchart-SWA-106" data-node="true" data-id="SWA" transform="translate(113.6875, 213.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-70.4375" y="-43.5" width="140.875" height="87"></rect><g class="label" style="" transform="translate(-62.9375, -36)"><rect></rect><foreignObject width="125.875" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">SWA-CHE-LAB-1<br>172.18.0.47<br>Core L3</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-SWB-107" data-node="true" data-id="SWB" transform="translate(210.05859375, 374.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-70.796875" y="-43.5" width="141.59375" height="87"></rect><g class="label" style="" transform="translate(-63.296875, -36)"><rect></rect><foreignObject width="126.59375" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">SWB-CHE-LAB-1<br>172.18.0.48<br>Distribution</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-SWC1-108" data-node="true" data-id="SWC1" transform="translate(113.9375, 535.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-70.9375" y="-43.5" width="141.875" height="87"></rect><g class="label" style="" transform="translate(-63.4375, -36)"><rect></rect><foreignObject width="126.875" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">SWC-CHE-LAB-1<br>172.18.0.49<br>Access</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-SWC2-109" data-node="true" data-id="SWC2" transform="translate(306.1796875, 535.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-71.3046875" y="-43.5" width="142.609375" height="87"></rect><g class="label" style="" transform="translate(-63.8046875, -36)"><rect></rect><foreignObject width="127.609375" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">SWC-CHE-LAB-2<br>172.18.0.50<br>Access</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-SWE-110" data-node="true" data-id="SWE" transform="translate(210.05859375, 64.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-70.625" y="-31.5" width="141.25" height="63"></rect><g class="label" style="" transform="translate(-63.125, -24)"><rect></rect><foreignObject width="126.25" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">SWE-CHE-LAB-1<br>Mgmt switch</span></div></foreignObject></g></g></g></g></g></g></g></svg></div>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="sdn-benefits-title">Bénéfices</h2>
           <ul class="benefits-list">
             <li data-i18n="sdn-benefit1">Réduction des risques : tester avant de déployer en production</li>
             <li data-i18n="sdn-benefit2">Gains financiers : pas besoin d'équipements de test physiques</li>
             <li data-i18n="sdn-benefit3">Formation : environnement de lab pour les équipes réseau</li>
             <li data-i18n="sdn-benefit4">Supporte Aruba AOS-CX et Arista EOS, plus un client API pour piloter les labs EVE-NG directement (start/stop des nodes, export de config)</li>
           </ul>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-stack-title">Stack technique</h2>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="sdn-stack-title">Stack technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
               <strong>Python 3</strong>
@@ -411,26 +305,16 @@ graph TD
               <span data-i18n="sdn-tech-sops">Chiffrement des identifiants de l'API EVE-NG</span>
             </div>
           </div>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="sdn-repo-title">Dépôt</h2>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="sdn-repo-title">Dépôt</h2>
           <a href="https://github.com/Dansnts/NetMirror" target="_blank" rel="noopener" class="project-repo-link">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
             <span>github.com/Dansnts/NetMirror</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
           </a>
-        </section>
-
-      </article>
-    </div>
-  </main>
-
-  <div id="site-footer"></div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <script>const _mt=document.documentElement.getAttribute('data-theme')==='light'?'default':'dark';mermaid.initialize({startOnLoad:true,theme:_mt});</script>
-  <script defer src="/js/i18n.js?v=7"></script>
+</div></section>
+</main>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

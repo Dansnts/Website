@@ -25,8 +25,8 @@
     document.querySelectorAll('.copier').forEach(b => {
       b.addEventListener('click', async () => {
         const avant = b.textContent;
-        try { await navigator.clipboard.writeText(b.dataset.copie); b.textContent = en ? 'Copied' : 'Copié'; }
-        catch { b.textContent = en ? 'Copy blocked' : 'Copie bloquée'; }
+        try { await navigator.clipboard.writeText(b.dataset.copie); b.textContent = en() ? 'Copied' : 'Copié'; }
+        catch { b.textContent = en() ? 'Copy blocked' : 'Copie bloquée'; }
         setTimeout(() => { b.textContent = avant; }, 2500);
       });
     });

@@ -1,6 +1,4 @@
-// Project pages with figures only (.project-figure) - not every project
-// page has one, so this only gets included where it's actually used.
-// See main.js for everything shared site-wide.
+// Agrandissement des figures des pages projet (.project-figure)
 
 // ─── Lightbox (project figures) ──────────────
 function initLightbox() {
@@ -10,7 +8,7 @@ function initLightbox() {
   const overlay = document.createElement('div');
   overlay.className = 'lightbox-overlay';
   overlay.innerHTML = `
-    <button class="lightbox-close" aria-label="Fermer" data-tooltip="Fermer">
+    <button class="lightbox-close" aria-label="Fermer">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
     </button>
     <figure class="lightbox-figure">
@@ -29,6 +27,7 @@ function initLightbox() {
     captionEl.textContent = caption || '';
     captionEl.style.display = caption ? '' : 'none';
     overlay.classList.add('is-open');
+    closeBtn.focus();
     document.body.style.overflow = 'hidden';
   }
   function closeLightbox() {
@@ -37,6 +36,8 @@ function initLightbox() {
   }
 
   images.forEach(img => {
+    img.tabIndex = 0;
+    img.addEventListener('keydown', (e) => { if (e.key === 'Enter') img.click(); });
     img.addEventListener('click', () => {
       const caption = img.closest('figure')?.querySelector('figcaption');
       openLightbox(img.src, img.alt, caption ? caption.textContent.trim() : '');

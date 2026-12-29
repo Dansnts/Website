@@ -4,34 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PiCamera - Dani Faria dos Santos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
+  
   <link rel="icon" href="/favicon.ico">
-  <script defer src="/js/main.js?v=30"></script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=4">
+  <script src="/js/theme.js?v=2"></script>
+  <noscript><style>.outils,.modes{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-      <a href="/projects.html" class="back-link">&larr; <span data-i18n="back-projects">Retour aux projets</span></a>
-
-      <article class="project-detail">
-        <header class="project-hero">
-          <h1 data-i18n="picamera-title">PiCamera</h1>
+<body>
+<main class="pj">
+<header class="tete f"><div class="in"><nav aria-label="Navigation du projet"><a href="/projects.html"><span data-i18n="back-projects">Retour aux projets</span></a><a href="/" data-i18n="nav-home">Accueil</a><a href="/#contact" data-i18n="nav-contact">Contact</a><a href="/blog/" data-i18n="nav-blog">Blog</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div></nav>
+<div class="entete"><div class="project-hero">
+<h1 data-i18n="picamera-title">PiCamera</h1>
           <p class="project-subtitle" data-i18n="picamera-subtitle">Appareil photo DIY avec Raspberry Pi - Projet de pré-apprentissage ETML (2015)</p>
-        </header>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="picamera-context-title">Contexte</h2>
+</div></div></div></header>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="picamera-context-title">Contexte</h2>
           <p data-i18n="picamera-context-text">Projet réalisé lors de mon pré-apprentissage à l'ETML en 2015. L'objectif était de concevoir un appareil photo autonome à partir d'un Raspberry Pi 3B, capable de prendre des photos via un écran tactile et de les stocker puis les synchroniser vers Dropbox.</p>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="picamera-hardware-title">Architecture matérielle</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="picamera-hardware-title">Architecture matérielle</h2>
           <div class="tech-grid">
             <div class="tech-item">
               <strong>Raspberry Pi 3B</strong>
@@ -50,19 +47,11 @@
               <span data-i18n="picamera-hardware-sd">Stockage local des photos avant upload</span>
             </div>
           </div>
-        </section>
-
-        <!-- ── Python code block ── -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="picamera-code-title">Extrait du code Python</h2>
-          <p data-i18n="picamera-code-text">Logique principale de capture et d'upload. La bibliotheque <code style="font-family:var(--mono);font-size:0.8em;color:var(--accent)">picamera</code> controle le module camera, <code style="font-family:var(--mono);font-size:0.8em;color:var(--accent)">pygame</code> gere l'interface sur l'ecran TFT Adafruit.</p>
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>picamera_app.py</span>
-              <span class="code-lang">Python</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code>import picamera
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="picamera-code-title">Extrait du code Python</h2>
+          <p data-i18n="picamera-code-text">Logique principale de capture et d'upload. La bibliotheque <code>picamera</code> controle le module camera, <code>pygame</code> gere l'interface sur l'ecran TFT Adafruit.</p>
+          <pre data-t="picamera_app.py, Python">import picamera
 import pygame
 import dropbox
 import os
@@ -132,31 +121,27 @@ def main():
                     time.sleep(1)
 
 if __name__ == '__main__':
-    main()</code></pre>
-          </div>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="picamera-software-title">Logiciel</h2>
+    main()</pre>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="picamera-software-title">Logiciel</h2>
           <ul class="benefits-list">
             <li data-i18n="picamera-software-li1">Programme en Python pour le contrôle de la caméra et l'interface tactile</li>
             <li data-i18n="picamera-software-li2">Stockage des photos sur la carte SD</li>
             <li data-i18n="picamera-software-li3">Upload automatique vers Dropbox via connexion Ethernet (pas de WiFi sur la Pi 3B de 2015)</li>
             <li data-i18n="picamera-software-li4">Interface utilisateur sur l'écran tactile Adafruit</li>
           </ul>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="picamera-fabrication-title">Fabrication</h2>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="picamera-fabrication-title">Fabrication</h2>
           <ul class="benefits-list">
             <li data-i18n="picamera-fabrication-li1">Conception d'une coque sur mesure en 3D</li>
             <li data-i18n="picamera-fabrication-li2">Impression 3D du boîtier</li>
             <li data-i18n="picamera-fabrication-li3">Assemblage de tous les composants (Pi, caméra, écran, PCB)</li>
           </ul>
-        </section>
-
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="picamera-stack-title">Stack technique</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="picamera-stack-title">Stack technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
               <strong>Langage</strong>
@@ -175,14 +160,8 @@ if __name__ == '__main__':
               <span data-i18n="picamera-stack-fab">Modélisation et impression 3D</span>
             </div>
           </div>
-        </section>
-      </article>
-    </div>
-  </main>
-
-  <div id="site-footer"></div>
-  </div>
-
-  <script defer src="/js/i18n.js?v=7"></script>
+</div></section>
+</main>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>

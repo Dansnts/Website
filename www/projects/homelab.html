@@ -4,38 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Homelab Infrastructure - Dani Faria dos Santos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@300;400;500;600;700&family=Cascadia+Code:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=131">
+  
   <link rel="icon" href="/favicon.ico">
-  <script defer src="/js/main.js?v=30"></script>
-  <script defer src="/js/lightbox.js?v=1"></script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/theme.css?v=1">
+  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/pages.css?v=4">
+  <script src="/js/theme.js?v=2"></script>
+  <noscript><style>.outils,.modes{display:none}</style></noscript>
+  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/lang.js?v=1"></script>
+  <script defer src="/js/terminal.js?v=2"></script>
 </head>
-<body class="framed">
-  <div id="site-header"></div>
-
-  <div class="frame">
-  <main>
-    <div class="wrapper">
-      <a href="/#projects" class="back-link">&larr; <span data-i18n="back-projects">Retour aux projets</span></a>
-
-      <article class="project-detail">
-        <header class="project-hero">
-          <h1 data-i18n="homelab-title">Homelab Infrastructure</h1>
+<body>
+<main class="pj">
+<header class="tete f"><div class="in"><nav aria-label="Navigation du projet"><a href="/#projects"><span data-i18n="back-projects">Retour aux projets</span></a><a href="/" data-i18n="nav-home">Accueil</a><a href="/#contact" data-i18n="nav-contact">Contact</a><a href="/blog/" data-i18n="nav-blog">Blog</a><div class="outils"><button class="langue" type="button" aria-label="Changer de langue" data-i18n-aria="tooltip-lang"><span data-l="fr">FR</span><span data-l="en">EN</span></button><button class="mode" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg><span>Mode nuit</span></button></div></nav>
+<div class="entete illustre"><div class="project-hero">
+<h1 data-i18n="homelab-title">Homelab Infrastructure</h1>
           <p class="project-subtitle" data-i18n="homelab-subtitle">Infrastructure Kubernetes sur Proxmox, GitOps, IaC, monitoring, media, VPN, backups</p>
-        </header>
+</div><svg class="vignette" aria-hidden="true" class="vif" viewBox="0 0 300 340" role="img" aria-label="Maison abritant deux nœuds reliés"><rect width="300" height="340" fill="var(--accent)"></rect><path d="M30 164L150 56L270 164V340H30Z" fill="var(--encre)"></path><path d="M14 172L150 48L286 172" fill="none" stroke="var(--papier)" stroke-width="16"></path><g fill="var(--fond)"><rect x="66" y="184" width="168" height="44"></rect><rect x="66" y="268" width="168" height="44"></rect></g><path d="M150 228V268" stroke="var(--papier)" stroke-width="8"></path><g fill="var(--papier)"><circle cx="210" cy="206" r="7"></circle><circle cx="188" cy="206" r="7"></circle><circle cx="210" cy="290" r="7"></circle><circle cx="188" cy="290" r="7"></circle></g><path d="M82 206h68M82 290h68" stroke="var(--encre)" stroke-width="7"></path></svg></div></div></header>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="homelab-arch-title">Architecture réseau</h2>
 
-        <!-- Architecture -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="homelab-arch-title">Architecture réseau</h2>
-
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>topology</span>
-              <span class="code-lang">ASCII</span>
-            </div>
-            <pre><code>Internet
+          <pre data-t="topology">Internet
    │
 Box maison (192.168.1.1)
    │
@@ -44,10 +35,9 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
    ├── Proxmox         10.0.0.10   (hyperviseur)
    ├── TrueNAS Scale   10.0.0.11   (stockage ZFS + SMB)
    ├── K3s node        10.0.0.20   (Ubuntu 24.04)
-   └── MetalLB pool    10.0.0.100–110</code></pre>
-          </div>
+   └── MetalLB pool    10.0.0.100–110</pre>
 
-          <table class="project-table" style="margin-top:1.5rem">
+          <table class="project-table">
             <thead><tr><th data-i18n="homelab-arch-th-component">Composant</th><th data-i18n="homelab-arch-th-ip">IP</th><th data-i18n="homelab-arch-th-role">Rôle</th></tr></thead>
             <tbody>
               <tr><td>MikroTik RB750Gr3</td><td><code>10.0.0.1</code></td><td data-i18n="homelab-arch-role-router">Routeur réseau isolé homelab</td></tr>
@@ -62,19 +52,17 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
             </tbody>
           </table>
 
-          <figure class="project-figure" style="margin-top:1.5rem">
-            <!-- ↓ Remplacer par : <img src="/img/projects/homelab/rack.png" alt="Setup physique du homelab"> -->
+          <figure class="project-figure">
+            <!-- ↓ Remplacer par : <img data-x src="/img/projects/homelab/rack.png" alt="Setup physique du homelab"> -->
             <div class="fig-placeholder">
-              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
               <span data-i18n="fig-placeholder-label">Image à venir</span>
             </div>
             <figcaption data-i18n="homelab-fig-rack-caption">Le setup physique : MikroTik, Proxmox, TrueNAS et le node K3s dans la baie.</figcaption>
           </figure>
-        </section>
-
-        <!-- Services -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="homelab-services-title">Services hébergés</h2>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="homelab-services-title">Services hébergés</h2>
 
           <table class="project-table">
             <thead><tr><th data-i18n="homelab-services-th-service">Service</th><th data-i18n="homelab-services-th-url">URL</th><th data-i18n="homelab-services-th-port">Port interne</th></tr></thead>
@@ -94,11 +82,9 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
               <tr><td>Syslog</td><td><code>10.0.0.20:30514</code> UDP / <code>:30515</code> TCP</td><td>N/A</td></tr>
             </tbody>
           </table>
-        </section>
-
-        <!-- Stack technique -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="homelab-stack-title">Stack technique</h2>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="homelab-stack-title">Stack technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
               <strong>K3s</strong>
@@ -118,11 +104,11 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
             </div>
             <div class="tech-item">
               <strong>cert-manager + Infomaniak</strong>
-              <span data-i18n="homelab-stack-certmanager">Wildcard <code style="font-size:0.8em">*.&lt;domain&gt;</code> via Let's Encrypt DNS-01</span>
+              <span data-i18n="homelab-stack-certmanager">Wildcard <code>*.&lt;domain&gt;</code> via Let's Encrypt DNS-01</span>
             </div>
             <div class="tech-item">
               <strong>MetalLB</strong>
-              <span data-i18n="homelab-stack-metallb">LoadBalancer bare-metal, pool <code style="font-size:0.8em">10.0.0.100–110</code></span>
+              <span data-i18n="homelab-stack-metallb">LoadBalancer bare-metal, pool <code>10.0.0.100–110</code></span>
             </div>
             <div class="tech-item">
               <strong>SMB CSI driver</strong>
@@ -137,17 +123,10 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
               <span data-i18n="homelab-stack-rclone">Backup quotidien 2h, NAS → Google Drive</span>
             </div>
           </div>
-        </section>
-
-        <!-- Structure -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="homelab-structure-title">Structure du dépôt</h2>
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>tree</span>
-              <span class="code-lang">Shell</span>
-            </div>
-            <pre><code>.
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="homelab-structure-title">Structure du dépôt</h2>
+          <pre data-t="tree, Shell">.
 ├── mikrotik/               # Config MikroTik RB750Gr3 (réseau 10.0.0.x)
 ├── terraform/proxmox/      # Provisioning VMs (K3s + TrueNAS)
 │   ├── main.tf             # Définition des VMs
@@ -171,93 +150,72 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
     ├── wireguard/           # wg-easy
     ├── grafana/
     ├── prometheus/
-    └── backup/              # CronJob rclone → Google Drive</code></pre>
-          </div>
-        </section>
-
-        <!-- Déploiement -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="homelab-deploy-title">Déploiement</h2>
+    └── backup/              # CronJob rclone → Google Drive</pre>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="homelab-deploy-title">Déploiement</h2>
           <p data-i18n="homelab-deploy-text">Un script installe tout dans l'ordre correct : CSI driver SMB, cert-manager + webhook Infomaniak, namespace, certificat wildcard (attend Ready), MetalLB, puis tous les services.</p>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>k8s/deploy.sh</span>
-              <span class="code-lang">Bash</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-comment">#!/bin/bash</span>
-<span class="tok-keyword">set</span> -euo pipefail
+          <pre data-t="k8s/deploy.sh, Bash">#!/bin/bash
+set -euo pipefail
 
-<span class="tok-comment"># 1. CSI driver SMB</span>
+# 1. CSI driver SMB
 curl -skSL https://raw.githubusercontent.com/kubernetes-csi/csi-driver-smb/v1.16.0/deploy/install-driver.sh \
-  | <span class="tok-fn">bash</span> -s v1.16.0 --
+  | bash -s v1.16.0 --
 
-<span class="tok-comment"># 2. cert-manager + webhook Infomaniak</span>
-<span class="tok-fn">kubectl</span> apply -f domain-name/
+# 2. cert-manager + webhook Infomaniak
+kubectl apply -f domain-name/
 
-<span class="tok-comment"># 3. Namespace + secrets</span>
-<span class="tok-fn">kubectl</span> apply -f namespace.yaml
-<span class="tok-fn">kubectl</span> apply -f smb-secret.yaml
+# 3. Namespace + secrets
+kubectl apply -f namespace.yaml
+kubectl apply -f smb-secret.yaml
 
-<span class="tok-comment"># 4. Certificat wildcard (attend Ready)</span>
-<span class="tok-fn">kubectl</span> wait certificate fariadossantos-wildcard \
+# 4. Certificat wildcard (attend Ready)
+kubectl wait certificate fariadossantos-wildcard \
   -n homelab --for=condition=Ready --timeout=300s
 
-<span class="tok-comment"># 5. MetalLB</span>
-<span class="tok-fn">kubectl</span> apply -f metallb.yaml
+# 5. MetalLB
+kubectl apply -f metallb.yaml
 
-<span class="tok-comment"># 6. Services</span>
-<span class="tok-keyword">for</span> svc in elk immich jellyfin backup teamspeak root pihole wireguard grafana prometheus; <span class="tok-keyword">do</span>
-  <span class="tok-fn">kubectl</span> apply -f <span class="tok-variable">$svc</span>/
-<span class="tok-keyword">done</span>
+# 6. Services
+for svc in elk immich jellyfin backup teamspeak root pihole wireguard grafana prometheus; do
+  kubectl apply -f $svc/
+done
 
-<span class="tok-comment"># 7. Ingress</span>
-<span class="tok-fn">kubectl</span> apply -f ingress.yaml
+# 7. Ingress
+kubectl apply -f ingress.yaml
 
-<span class="tok-fn">kubectl</span> get pods -n homelab</code></pre>
-          </div>
-        </section>
+kubectl get pods -n homelab</pre>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="homelab-network-title">Réseau</h2>
 
-        <!-- Réseau -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="homelab-network-title">Réseau</h2>
-
-          <h3 style="font-size:1rem;font-weight:600;margin:1.5rem 0 0.5rem" data-i18n="homelab-dns-title">DNS (Pi-hole v6)</h3>
+          <h3 data-i18n="homelab-dns-title">DNS (Pi-hole v6)</h3>
           <p data-i18n="homelab-dns-text">Pi-hole tourne sur <code>10.0.0.101</code>. Depuis le réseau maison (192.168.1.x), MikroTik forwarde le port 53 vers Pi-hole. Le node K3s utilise <code>1.1.1.1</code> directement (pas Pi-hole : chicken-and-egg au boot).</p>
 
-          <h3 style="font-size:1rem;font-weight:600;margin:1.5rem 0 0.5rem" data-i18n="homelab-tls-title">Certificats TLS</h3>
+          <h3 data-i18n="homelab-tls-title">Certificats TLS</h3>
           <p data-i18n="homelab-tls-text">Wildcard <code>*.&lt;domain&gt;</code> via cert-manager (Let's Encrypt DNS-01, webhook Infomaniak). Renouvellement automatique tous les ~60 jours. TrueNAS et Proxmox utilisent le wildcard importé manuellement (~90 jours).</p>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>export cert → TrueNAS / Proxmox</span>
-              <span class="code-lang">Bash</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-comment"># Exporter depuis K8s</span>
-<span class="tok-fn">kubectl</span> get secret fariadossantos-wildcard-tls -n homelab \
-  -o jsonpath=<span class="tok-string">'{.data.tls\.crt}'</span> | base64 -d > tls.crt
+          <pre data-t="export cert → TrueNAS / Proxmox, Bash"># Exporter depuis K8s
+kubectl get secret fariadossantos-wildcard-tls -n homelab \
+  -o jsonpath='{.data.tls\.crt}' | base64 -d &gt; tls.crt
 
-<span class="tok-fn">kubectl</span> get secret fariadossantos-wildcard-tls -n homelab \
-  -o jsonpath=<span class="tok-string">'{.data.tls\.key}'</span> | base64 -d > tls.key
+kubectl get secret fariadossantos-wildcard-tls -n homelab \
+  -o jsonpath='{.data.tls\.key}' | base64 -d &gt; tls.key
 
-<span class="tok-comment"># TrueNAS : Credentials → Certificates → Import Certificate</span>
-<span class="tok-comment"># Proxmox : Node → System → Certificates → Upload Custom Certificate</span></code></pre>
-          </div>
+# TrueNAS : Credentials → Certificates → Import Certificate
+# Proxmox : Node → System → Certificates → Upload Custom Certificate</pre>
 
-          <h3 style="font-size:1rem;font-weight:600;margin:1.5rem 0 0.5rem" data-i18n="homelab-vpn-title">WireGuard VPN</h3>
+          <h3 data-i18n="homelab-vpn-title">WireGuard VPN</h3>
           <ul class="benefits-list">
             <li data-i18n="homelab-vpn-1">Endpoint public : <code>vpn.&lt;domain&gt;:51820</code> (UDP)</li>
             <li data-i18n="homelab-vpn-2">UI : <code>wg.&lt;domain&gt;</code></li>
             <li data-i18n="homelab-vpn-3">Réseau clients VPN : <code>10.8.0.0/24</code>, DNS : <code>10.0.0.101</code> (Pi-hole)</li>
             <li data-i18n="homelab-vpn-4">Port forward : box → MikroTik <code>192.168.1.2</code> → WireGuard <code>10.0.0.102:51820</code></li>
           </ul>
-        </section>
-
-        <!-- Stockage -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="homelab-storage-title">Stockage (TrueNAS Scale)</h2>
+</div></section>
+<section class="bande f"><div class="in txt ">
+<h2 data-i18n="homelab-storage-title">Stockage (TrueNAS Scale)</h2>
 
           <table class="project-table">
             <thead><tr><th data-i18n="homelab-storage-th-pool">Pool</th><th data-i18n="homelab-storage-th-disk">Disque</th><th data-i18n="homelab-storage-th-share">Partage SMB</th><th data-i18n="homelab-storage-th-user">Utilisateur K8s</th></tr></thead>
@@ -267,14 +225,12 @@ curl -skSL https://raw.githubusercontent.com/kubernetes-csi/csi-driver-smb/v1.16
               <tr><td>logs</td><td>HDD 1 TB</td><td>Logs</td><td><code>k8s-logs</code></td></tr>
             </tbody>
           </table>
-        </section>
-
-        <!-- Backup -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="homelab-backup-title">Backup NAS → Infomaniak Swiss Backup (Restic)</h2>
+</div></section>
+<section class="bande a"><div class="in txt ">
+<h2 data-i18n="homelab-backup-title">Backup NAS → Infomaniak Swiss Backup (Restic)</h2>
           <p data-i18n="homelab-backup-text">Restic est un outil de backup incrémental avec déduplication et chiffrement <strong>zero-knowledge côté client</strong> (AES-256). Le stockage S3 est hébergé en Suisse chez Infomaniak. Les blobs uploadés sont entièrement opaques, la clé ne quitte jamais le cluster.</p>
 
-          <div class="tech-grid" style="margin:1.25rem 0">
+          <div class="tech-grid">
             <div class="tech-item">
               <strong data-i18n="homelab-backup-label-encryption">Chiffrement</strong>
               <span data-i18n="homelab-backup-val-encryption">AES-256 côté client avant envoi, Infomaniak ne voit que des blobs opaques</span>
@@ -293,39 +249,33 @@ curl -skSL https://raw.githubusercontent.com/kubernetes-csi/csi-driver-smb/v1.16
             </div>
           </div>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>k8s/backup/restic-cronjob.yaml</span>
-              <span class="code-lang">YAML</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-keyword">apiVersion</span><span class="tok-operator">:</span> <span class="tok-string">batch/v1</span>
-<span class="tok-keyword">kind</span><span class="tok-operator">:</span> <span class="tok-string">CronJob</span>
-<span class="tok-keyword">metadata</span><span class="tok-operator">:</span>
-  <span class="tok-keyword">name</span><span class="tok-operator">:</span> <span class="tok-string">restic-backup</span>
-  <span class="tok-keyword">namespace</span><span class="tok-operator">:</span> <span class="tok-string">homelab</span>
-<span class="tok-keyword">spec</span><span class="tok-operator">:</span>
-  <span class="tok-keyword">schedule</span><span class="tok-operator">:</span> <span class="tok-string">"0 2 * * *"</span>
-  <span class="tok-keyword">concurrencyPolicy</span><span class="tok-operator">:</span> <span class="tok-string">Forbid</span>
-  <span class="tok-keyword">jobTemplate</span><span class="tok-operator">:</span>
-    <span class="tok-keyword">spec</span><span class="tok-operator">:</span>
-      <span class="tok-keyword">backoffLimit</span><span class="tok-operator">:</span> <span class="tok-number">1</span>
-      <span class="tok-keyword">template</span><span class="tok-operator">:</span>
-        <span class="tok-keyword">spec</span><span class="tok-operator">:</span>
-          <span class="tok-keyword">restartPolicy</span><span class="tok-operator">:</span> <span class="tok-string">OnFailure</span>
-          <span class="tok-keyword">containers</span><span class="tok-operator">:</span>
-            - <span class="tok-keyword">name</span><span class="tok-operator">:</span> <span class="tok-string">restic</span>
-              <span class="tok-keyword">image</span><span class="tok-operator">:</span> <span class="tok-string">restic/restic:latest</span>
-              <span class="tok-keyword">command</span><span class="tok-operator">:</span> [<span class="tok-string">"/bin/sh"</span>, <span class="tok-string">"-c"</span>]
-              <span class="tok-keyword">args</span><span class="tok-operator">:</span>
+          <pre data-t="k8s/backup/restic-cronjob.yaml">apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: restic-backup
+  namespace: homelab
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: restic
+              image: restic/restic:latest
+              command: ["/bin/sh", "-c"]
+              args:
                 - |
-                  <span class="tok-comment"># Init repo S3 si inexistant</span>
+                  # Init repo S3 si inexistant
                   restic snapshots &gt; /dev/null 2&gt;&amp;1 || restic init
 
                   restic backup /mnt/data/Backup \
                     --tag auto --ignore-inode \
-                    --exclude <span class="tok-string">'/mnt/data/Backup/Games/Pok*'</span>
-                  <span class="tok-comment"># --ignore-inode : évite les faux positifs sur SMB (inodes non stables)</span>
+                    --exclude '/mnt/data/Backup/Games/Pok*'
+                  # --ignore-inode : évite les faux positifs sur SMB (inodes non stables)
 
                   restic forget \
                     --keep-daily 7 --keep-weekly 4 \
@@ -333,182 +283,128 @@ curl -skSL https://raw.githubusercontent.com/kubernetes-csi/csi-driver-smb/v1.16
                     --prune --tag auto
 
                   restic check
-              <span class="tok-keyword">envFrom</span><span class="tok-operator">:</span>
-                - <span class="tok-keyword">secretRef</span><span class="tok-operator">:</span>
-                    <span class="tok-keyword">name</span><span class="tok-operator">:</span> <span class="tok-string">restic-credentials</span>  <span class="tok-comment"># gitignored</span>
-              <span class="tok-keyword">volumeMounts</span><span class="tok-operator">:</span>
-                - <span class="tok-keyword">name</span><span class="tok-operator">:</span> <span class="tok-string">data</span>
-                  <span class="tok-keyword">mountPath</span><span class="tok-operator">:</span> <span class="tok-string">/mnt/data</span>
-                  <span class="tok-keyword">readOnly</span><span class="tok-operator">:</span> <span class="tok-string">true</span>
-          <span class="tok-keyword">volumes</span><span class="tok-operator">:</span>
-            - <span class="tok-keyword">name</span><span class="tok-operator">:</span> <span class="tok-string">data</span>
-              <span class="tok-keyword">persistentVolumeClaim</span><span class="tok-operator">:</span>
-                <span class="tok-keyword">claimName</span><span class="tok-operator">:</span> <span class="tok-string">backup-source</span></code></pre>
-          </div>
+              envFrom:
+                - secretRef:
+                    name: restic-credentials  # gitignored
+              volumeMounts:
+                - name: data
+                  mountPath: /mnt/data
+                  readOnly: true
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: backup-source</pre>
 
-          <div class="code-block" style="margin-top:1rem">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>backup manuel</span>
-              <span class="code-lang">Bash</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-comment"># Lancer un backup manuel</span>
-<span class="tok-fn">kubectl</span> create job --from=cronjob/restic-backup restic-manual -n homelab
-<span class="tok-fn">kubectl</span> logs -n homelab job/restic-manual -f
+          <pre data-t="backup manuel, Bash"># Lancer un backup manuel
+kubectl create job --from=cronjob/restic-backup restic-manual -n homelab
+kubectl logs -n homelab job/restic-manual -f
 
-<span class="tok-comment"># Lister les snapshots depuis le cluster</span>
-<span class="tok-fn">kubectl</span> run restic-shell --rm -it --image=restic/restic:latest \
-  --env-from=secret/restic-credentials -- snapshots</code></pre>
-          </div>
-        </section>
-
-        <!-- GitOps / ArgoCD -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="homelab-gitops-title">GitOps avec ArgoCD</h2>
+# Lister les snapshots depuis le cluster
+kubectl run restic-shell --rm -it --image=restic/restic:latest \
+  --env-from=secret/restic-credentials -- snapshots</pre>
+</div></section>
+<section class="bande p"><div class="in txt ">
+<h2 data-i18n="homelab-gitops-title">GitOps avec ArgoCD</h2>
           <p data-i18n="homelab-gitops-text">Tout changement infra passe par Git. ArgoCD synchronise automatiquement l'état du cluster sur l'état déclaré dans le repo, pas de <code>kubectl apply</code> manuel en production.</p>
 
           <figure class="project-figure">
-            <!-- ↓ Remplacer par : <img src="/img/projects/homelab/grafana.png" alt="Dashboard Grafana du cluster"> -->
+            <!-- ↓ Remplacer par : <img data-x src="/img/projects/homelab/grafana.png" alt="Dashboard Grafana du cluster"> -->
             <div class="fig-placeholder">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
               <span data-i18n="fig-placeholder-label">Image à venir</span>
             </div>
             <figcaption data-i18n="homelab-fig-grafana-caption">Dashboard Grafana : vue d'ensemble des ressources du cluster.</figcaption>
           </figure>
           <figure class="project-figure">
-            <!-- ↓ Remplacer par : <img src="/img/projects/homelab/argocd.png" alt="Interface ArgoCD"> -->
+            <!-- ↓ Remplacer par : <img data-x src="/img/projects/homelab/argocd.png" alt="Interface ArgoCD"> -->
             <div class="fig-placeholder">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
               <span data-i18n="fig-placeholder-label">Image à venir</span>
             </div>
             <figcaption data-i18n="homelab-fig-argocd-caption">Interface ArgoCD : état de synchronisation des applications déployées.</figcaption>
           </figure>
 
-          <h3 style="font-size:1rem;font-weight:600;margin:1.5rem 0 0.5rem" data-i18n="homelab-gitops-sc-title">1. Résolution du conflit de sync sur StorageClass</h3>
+          <h3 data-i18n="homelab-gitops-sc-title">1. Résolution du conflit de sync sur StorageClass</h3>
           <p data-i18n="homelab-gitops-sc-text1">ArgoCD utilisait la stratégie <code>Apply</code> par défaut. Les StorageClass ont des champs immuables : ArgoCD retournait une erreur de réconciliation en tentant de patcher des paramètres qu'il ne peut pas modifier.</p>
-          <p style="margin-top:0.75rem" data-i18n="homelab-gitops-sc-text2"><strong>Fix :</strong> annotation <code>Replace=true</code>. ArgoCD supprime et recrée la ressource au lieu de patcher, ce qui contourne la contrainte d'immutabilité de l'API Kubernetes.</p>
+          <p data-i18n="homelab-gitops-sc-text2"><strong>Fix :</strong> annotation <code>Replace=true</code>. ArgoCD supprime et recrée la ressource au lieu de patcher, ce qui contourne la contrainte d'immutabilité de l'API Kubernetes.</p>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>k8s/storageclass-smb.yaml</span>
-              <span class="code-lang">YAML</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-keyword">apiVersion</span><span class="tok-operator">:</span> <span class="tok-string">storage.k8s.io/v1</span>
-<span class="tok-keyword">kind</span><span class="tok-operator">:</span> <span class="tok-string">StorageClass</span>
-<span class="tok-keyword">metadata</span><span class="tok-operator">:</span>
-  <span class="tok-keyword">name</span><span class="tok-operator">:</span> <span class="tok-string">smb-nas</span>
-  <span class="tok-keyword">annotations</span><span class="tok-operator">:</span>
-    <span class="tok-property">argocd.argoproj.io/sync-options</span><span class="tok-operator">:</span> <span class="tok-string">Replace=true</span>  <span class="tok-comment"># delete + recreate (champs immuables)</span>
-<span class="tok-keyword">provisioner</span><span class="tok-operator">:</span> <span class="tok-string">smb.csi.k8s.io</span>
-<span class="tok-keyword">parameters</span><span class="tok-operator">:</span>
-  <span class="tok-keyword">source</span><span class="tok-operator">:</span> <span class="tok-string">"//10.0.0.11/NAS"</span>
-  <span class="tok-keyword">csi.storage.k8s.io/node-stage-secret-name</span><span class="tok-operator">:</span> <span class="tok-string">smb-secret</span>
-  <span class="tok-keyword">csi.storage.k8s.io/node-stage-secret-namespace</span><span class="tok-operator">:</span> <span class="tok-string">homelab</span>
-<span class="tok-keyword">reclaimPolicy</span><span class="tok-operator">:</span> <span class="tok-string">Retain</span>
-<span class="tok-keyword">volumeBindingMode</span><span class="tok-operator">:</span> <span class="tok-string">Immediate</span></code></pre>
-          </div>
+          <pre data-t="k8s/storageclass-smb.yaml">apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: smb-nas
+  annotations:
+    argocd.argoproj.io/sync-options: Replace=true  # delete + recreate (champs immuables)
+provisioner: smb.csi.k8s.io
+parameters:
+  source: "//10.0.0.11/NAS"
+  csi.storage.k8s.io/node-stage-secret-name: smb-secret
+  csi.storage.k8s.io/node-stage-secret-namespace: homelab
+reclaimPolicy: Retain
+volumeBindingMode: Immediate</pre>
 
-          <h3 style="font-size:1rem;font-weight:600;margin:1.5rem 0 0.5rem" data-i18n="homelab-gitops-ingress-title">2. Exposition de l'UI ArgoCD via Ingress Traefik + TLS</h3>
+          <h3 data-i18n="homelab-gitops-ingress-title">2. Exposition de l'UI ArgoCD via Ingress Traefik + TLS</h3>
           <p data-i18n="homelab-gitops-ingress-text">ArgoCD server exposé en HTTPS sur <code>argocd.&lt;domain&gt;</code> via Traefik (entrypoint <code>websecure</code>, port 443). TLS assuré par le wildcard <code>*.&lt;domain&gt;</code> géré par cert-manager. DNS résolu localement par Pi-hole (enregistrement A → <code>10.0.0.100</code>).</p>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>k8s/argocd/ingress.yaml</span>
-              <span class="code-lang">YAML</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-keyword">apiVersion</span><span class="tok-operator">:</span> <span class="tok-string">networking.k8s.io/v1</span>
-<span class="tok-keyword">kind</span><span class="tok-operator">:</span> <span class="tok-string">Ingress</span>
-<span class="tok-keyword">metadata</span><span class="tok-operator">:</span>
-  <span class="tok-keyword">name</span><span class="tok-operator">:</span> <span class="tok-string">argocd-ingress</span>
-  <span class="tok-keyword">namespace</span><span class="tok-operator">:</span> <span class="tok-string">argocd</span>
-  <span class="tok-keyword">annotations</span><span class="tok-operator">:</span>
-    <span class="tok-property">traefik.ingress.kubernetes.io/router.entrypoints</span><span class="tok-operator">:</span> <span class="tok-string">websecure</span>
-    <span class="tok-property">traefik.ingress.kubernetes.io/router.tls</span><span class="tok-operator">:</span> <span class="tok-string">"true"</span>
-    <span class="tok-property">traefik.ingress.kubernetes.io/router.middlewares</span><span class="tok-operator">:</span> <span class="tok-string">homelab-argocd-headers@kubernetescrd</span>
-<span class="tok-keyword">spec</span><span class="tok-operator">:</span>
-  <span class="tok-keyword">tls</span><span class="tok-operator">:</span>
-    - <span class="tok-keyword">hosts</span><span class="tok-operator">:</span> [<span class="tok-string">argocd.&lt;domain&gt;</span>]
-      <span class="tok-keyword">secretName</span><span class="tok-operator">:</span> <span class="tok-string">fariadossantos-wildcard-tls</span>
-  <span class="tok-keyword">rules</span><span class="tok-operator">:</span>
-    - <span class="tok-keyword">host</span><span class="tok-operator">:</span> <span class="tok-string">argocd.&lt;domain&gt;</span>
-      <span class="tok-keyword">http</span><span class="tok-operator">:</span>
-        <span class="tok-keyword">paths</span><span class="tok-operator">:</span>
-          - <span class="tok-keyword">path</span><span class="tok-operator">:</span> <span class="tok-string">/</span>
-            <span class="tok-keyword">pathType</span><span class="tok-operator">:</span> <span class="tok-string">Prefix</span>
-            <span class="tok-keyword">backend</span><span class="tok-operator">:</span>
-              <span class="tok-keyword">service</span><span class="tok-operator">:</span>
-                <span class="tok-keyword">name</span><span class="tok-operator">:</span> <span class="tok-string">argocd-server</span>
-                <span class="tok-keyword">port</span><span class="tok-operator">:</span> { <span class="tok-keyword">number</span><span class="tok-operator">:</span> <span class="tok-number">80</span> }</code></pre>
-          </div>
+          <pre data-t="k8s/argocd/ingress.yaml">apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd-ingress
+  namespace: argocd
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+    traefik.ingress.kubernetes.io/router.middlewares: homelab-argocd-headers@kubernetescrd
+spec:
+  tls:
+    - hosts: [argocd.&lt;domain&gt;]
+      secretName: fariadossantos-wildcard-tls
+  rules:
+    - host: argocd.&lt;domain&gt;
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-server
+                port: { number: 80 }</pre>
 
-          <h3 style="font-size:1rem;font-weight:600;margin:1.5rem 0 0.5rem" data-i18n="homelab-gitops-cleanup-title">3. Nettoyage : suppression de l'Ingress obsolète</h3>
+          <h3 data-i18n="homelab-gitops-cleanup-title">3. Nettoyage : suppression de l'Ingress obsolète</h3>
           <p data-i18n="homelab-gitops-cleanup-text">Suppression de <code>k8s/dashboard-ingress.yaml</code> : ancienne configuration Ingress nginx pour <code>kubernetes-dashboard</code>, incompatible avec Traefik et plus utilisée.</p>
-        </section>
+</div></section>
+<section class="bande e"><div class="in txt ">
+<h2 data-i18n="homelab-notes-title">Notes opérationnelles</h2>
 
-        <!-- Notes -->
-        <section class="project-section" data-anim="up">
-          <h2 data-i18n="homelab-notes-title">Notes opérationnelles</h2>
+          <h3 data-i18n="homelab-notes-mgmt-title">Gestion des services</h3>
+          <pre data-t="kubectl, Bash"># Arrêter / relancer un service (PVC conservés)
+kubectl scale deployment &lt;nom&gt; -n homelab --replicas=0
+kubectl scale deployment &lt;nom&gt; -n homelab --replicas=1
 
-          <h3 style="font-size:1rem;font-weight:600;margin:1.5rem 0 0.5rem" data-i18n="homelab-notes-mgmt-title">Gestion des services</h3>
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>kubectl</span>
-              <span class="code-lang">Bash</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-comment"># Arrêter / relancer un service (PVC conservés)</span>
-<span class="tok-fn">kubectl</span> scale deployment &lt;nom&gt; -n homelab --replicas=0
-<span class="tok-fn">kubectl</span> scale deployment &lt;nom&gt; -n homelab --replicas=1
+# Redémarrer proprement
+kubectl rollout restart deployment/&lt;nom&gt; -n homelab
 
-<span class="tok-comment"># Redémarrer proprement</span>
-<span class="tok-fn">kubectl</span> rollout restart deployment/&lt;nom&gt; -n homelab
+# Elasticsearch (StatefulSet)
+kubectl scale statefulset elasticsearch -n homelab --replicas=0</pre>
 
-<span class="tok-comment"># Elasticsearch (StatefulSet)</span>
-<span class="tok-fn">kubectl</span> scale statefulset elasticsearch -n homelab --replicas=0</code></pre>
-          </div>
+          <h3 data-i18n="homelab-notes-kibana-title">Kibana / Elasticsearch (xpack.security)</h3>
+          <pre data-t="kibana_system password, Bash">kubectl exec -n homelab elasticsearch-0 -- curl -s -u elastic:&lt;PASS&gt; \
+  -X POST "localhost:9200/_security/user/kibana_system/_password" \
+  -H "Content-Type: application/json" \
+  -d '{"password":"&lt;NEW_PASS&gt;"}'</pre>
 
-          <h3 style="font-size:1rem;font-weight:600;margin:1.5rem 0 0.5rem" data-i18n="homelab-notes-kibana-title">Kibana / Elasticsearch (xpack.security)</h3>
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>kibana_system password</span>
-              <span class="code-lang">Bash</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-fn">kubectl</span> exec -n homelab elasticsearch-0 -- curl -s -u elastic:&lt;PASS&gt; \
-  -X POST <span class="tok-string">"localhost:9200/_security/user/kibana_system/_password"</span> \
-  -H <span class="tok-string">"Content-Type: application/json"</span> \
-  -d <span class="tok-string">'{"password":"&lt;NEW_PASS&gt;"}'</span></code></pre>
-          </div>
-
-          <h3 style="font-size:1rem;font-weight:600;margin:1.5rem 0 0.5rem" data-i18n="homelab-notes-iac-title">IaC</h3>
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-filename"><span class="code-dots"><span></span><span></span><span></span></span>terraform + ansible</span>
-              <span class="code-lang">Bash</span>
-              <button class="code-copy" onclick="copyCode(this)">Copier</button>
-            </div>
-            <pre><code><span class="tok-comment"># Terraform : provisionner les VMs</span>
+          <h3 data-i18n="homelab-notes-iac-title">IaC</h3>
+          <pre data-t="terraform + ansible, Bash"># Terraform : provisionner les VMs
 cd terraform/proxmox/
-<span class="tok-fn">terraform</span> init
-<span class="tok-fn">terraform</span> apply -var-file=../../.secrets.tfvars
+terraform init
+terraform apply -var-file=../../.secrets.tfvars
 
-<span class="tok-comment"># Ansible : configurer Proxmox</span>
-<span class="tok-fn">ansible-playbook</span> -i ansible/inventory.yml ansible/proxmox.yml
+# Ansible : configurer Proxmox
+ansible-playbook -i ansible/inventory.yml ansible/proxmox.yml
 
-<span class="tok-comment"># Ansible : configurer K3s node</span>
-<span class="tok-fn">ansible-playbook</span> -i ansible/inventory.yml ansible/k3s.yml</code></pre>
-          </div>
-        </section>
-
-      </article>
-    </div>
-  </main>
-
-  <div id="site-footer"></div>
-  </div>
-
-  <script defer src="/js/i18n.js?v=7"></script>
+# Ansible : configurer K3s node
+ansible-playbook -i ansible/inventory.yml ansible/k3s.yml</pre>
+</div></section>
+</main>
+<footer class="pied e"><div class="in"><p>© 2026 Dani Faria dos Santos</p></div></footer>
 </body>
 </html>
