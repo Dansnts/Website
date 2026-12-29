@@ -9,7 +9,7 @@
     const mode = choix || (systeme.matches ? 'nuit' : 'jour');
     racine.dataset.mode = mode;
     const texte = mode === 'nuit' ? (en() ? 'Light mode' : 'Mode jour') : (en() ? 'Dark mode' : 'Mode nuit');
-    document.querySelectorAll('.mode span').forEach(e => { e.textContent = texte; });
+    document.querySelectorAll('.mode').forEach(e => { e.setAttribute('aria-label', texte); e.title = texte; });
   };
   regler();
   systeme.addEventListener('change', regler);
@@ -17,9 +17,14 @@
   document.addEventListener('DOMContentLoaded', () => {
     regler();
     document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => {
-      choix = racine.dataset.mode === 'nuit' ? 'jour' : 'nuit';
-      try { localStorage.setItem(CLE, choix); } catch {}
-      regler();
+      const basculer = () => {
+        choix = racine.dataset.mode === 'nuit' ? 'jour' : 'nuit';
+        try { localStorage.setItem(CLE, choix); } catch {}
+        regler();
+      };
+      // Fondu entre les deux modes, comme sur l'ancien site
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(basculer);
+      else basculer();
     }));
     // <button class="copier" data-copie="texte à copier">
     document.querySelectorAll('.copier').forEach(b => {

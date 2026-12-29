@@ -147,3 +147,16 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 .maison .dates{margin-top:10px;font-weight:700}
 .maison li+li{margin-top:10px}
 @media(max-width:700px){.maison{grid-template-columns:minmax(0,1fr)}}
+
+/* Bouton jour/nuit d'origine : rond, fixe, le soleil devient croissant */
+.outils button.mode.theme-toggle,.accueil .outils button.mode.theme-toggle{position:fixed;right:3.875rem;bottom:3.875rem;top:auto;left:auto;z-index:200;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:var(--papier);color:var(--accent);cursor:pointer;transition:transform .2s ease}
+.outils button.theme-toggle:hover{transform:scale(1.1)}
+.theme-toggle .icon-theme{position:absolute;top:50%;left:50%;width:22px;height:22px;transform:translate(-50%,-50%)}
+.theme-toggle .body{fill:var(--accent)}
+.theme-toggle .mask{fill:var(--papier);cx:30px;cy:6px;transition:cx .5s cubic-bezier(.4,0,.2,1),cy .5s cubic-bezier(.4,0,.2,1)}
+[data-mode=nuit] .theme-toggle .mask{cx:15.4px;cy:8.6px}
+[data-mode=nuit] .theme-toggle .icon-theme{transform:translate(-50%,-50%) scale(1.5)}
+.theme-toggle .rays line{stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;transition:opacity .35s ease}
+[data-mode=nuit] .theme-toggle .rays line{opacity:0}
+@media(max-width:700px){.outils button.mode.theme-toggle,.accueil .outils button.mode.theme-toggle{right:1rem;bottom:1rem}}
+@media print{.theme-toggle{display:none!important}}
