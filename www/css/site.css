@@ -24,11 +24,6 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .mots span+span::before{content:", "}
 .projets h3.suite{margin-top:clamp(44px,6vw,76px)}
 .phares p{font-size:16px}
-.comp.quatre,.comp.resume{grid-template-columns:repeat(2,minmax(0,1fr))}
-.comp.quatre>div>div{margin-top:11px}
-.comp.quatre strong{display:block}
-.comp.resume{margin-top:56px}
-.comp.resume h3{font-size:21px;border-top-width:3px}
 .forma article .faits{margin-top:8px}
 .forma .faits li+li{margin-top:6px}
 .forma aside>div+div{margin-top:30px}
@@ -46,24 +41,11 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .pied p{max-width:62ch}
 .pied p+p{margin-top:8px}
 .a a{color:var(--sur-accent)}
-@media(max-width:560px){.comp.quatre,.comp.resume{grid-template-columns:minmax(0,1fr)}}
 /* Chiffres clés : trois colonnes égales, calées sur la même marge que le reste de la page */
 @media(min-width:761px){.cles{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cles div:first-child{padding-left:max(var(--g),calc((100vw - 1240px)/2))}}
 .logo{object-position:left center}
 .poste.p .logo{padding-left:0}
-
-/* Compétences en fenêtres de terminal (style .term du thème) */
-.comp.quatre,.comp.resume{gap:28px 2.4vw;align-items:stretch}
-.comp.resume{grid-template-columns:minmax(0,1fr);margin-top:28px}
-.comp>.console{margin:0}
-.comp .console h3,.comp.resume .console h3{flex:1;margin:0;padding:12px 0;border:0;font:700 16px Archivo,Arial,sans-serif;letter-spacing:0}
-.console>div span{padding:12px 0}
-.console ul{list-style:none;padding:16px;font:500 15px/1.7 "JetBrains Mono",Consolas,monospace}
-.console li+li{margin-top:12px}
-.console li strong{display:block;padding:0;background:none;color:inherit;font-weight:700}
-.console li strong::before,.console li h3::before{content:"$ " / "";color:var(--invite)}
-.comp.resume .console li h3{padding:0;font:700 15px/1.7 "JetBrains Mono",Consolas,monospace}
 
 /* Parcours : proportions resserrées */
 .poste{padding-top:36px;padding-bottom:36px}
@@ -75,7 +57,7 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .poste .faits ul li+li{margin-top:6px}
 .poste .mots{margin-top:14px;font-size:14px}
 .logo{width:104px;height:48px;padding:7px 9px;margin-top:14px}
-.titre h2,.forma h2,#competences h2{font-size:clamp(30px,3.2vw,44px);line-height:1.05}
+.titre h2,.forma h2{font-size:clamp(30px,3.2vw,44px);line-height:1.05}
 .intertitre{padding-top:40px;padding-bottom:12px}
 @media(max-width:900px){.poste .in{grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:10px 24px}}
 @media(max-width:560px){.poste .in{grid-template-columns:minmax(0,1fr)}}
@@ -120,12 +102,11 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 .cles div:last-child{padding-right:var(--m)}
 .cles .n{font-size:clamp(36px,3.8vw,56px);margin-bottom:10px}
 .cles p{font-size:15px}
-.titre h2,.forma h2,#competences h2{font-size:clamp(28px,2.8vw,40px)}
+.titre h2,.forma h2{font-size:clamp(28px,2.8vw,40px)}
 .contact h2{font-size:clamp(36px,4.4vw,62px)}
 .mail{font-size:21px}
 .phares{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}
 .phares p{font-size:15px}
-.comp.quatre{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .bl .haut .in{min-height:clamp(340px,46svh,440px)}
 .bl h1{font-size:clamp(80px,11vw,150px)}
 .une h2{font-size:clamp(28px,3vw,40px)}
@@ -136,7 +117,7 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 .txt{font-size:17px}
 .corps .in{grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:0 40px}
 }
-@media(min-width:901px) and (max-width:1199px){:root{--g:9vw}.comp.console,.phares{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px) and (max-width:1199px){:root{--g:9vw}.phares{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fil .poste,.forma .fil article{--x:calc(max(var(--g),(100% - var(--large,1240px))/2) - var(--retrait))}
 .forma .fil article{--x:-22px}
 /* Logos sans cadre, posés sur la bande */

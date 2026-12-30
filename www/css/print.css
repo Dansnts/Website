@@ -11,7 +11,7 @@
 
   @page { size: A4; margin: 0.45cm 0.9cm 0.4cm; }
 
-  .hero, .cles, #projects, #blog, #contact, .pied, .titre:not(.intertitre), .comp.resume, .apropos .bouton, .apropos .in > p, nav { display: none !important; }
+  .hero, .cles, #projects, #blog, #contact, .pied, .titre:not(.intertitre), .apropos .bouton, .apropos .in > p, nav { display: none !important; }
 
   #cv { display: block !important; border: none !important; }
   [data-anim] { opacity: 1 !important; transform: none !important; }
@@ -58,7 +58,7 @@
   .bande { padding: 0.1cm 0 !important; break-inside: avoid; border: none !important; background: transparent !important; }
   .competences + .formation { border-top: 0.5pt solid #e0e0e0 !important; }
 
-  .intertitre h2, #competences h2, .comp.quatre h3, .forma h2 { font-family: 'Geomini', sans-serif !important; font-size: 7pt !important; font-weight: 600 !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: #2563eb !important; margin-bottom: 0.15cm !important; padding-bottom: 0; border: none !important; background: transparent !important; display: block !important; }
+  .intertitre h2, #competences h2, .t2 h3, .forma h2 { font-family: 'Geomini', sans-serif !important; font-size: 7pt !important; font-weight: 600 !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: #2563eb !important; margin-bottom: 0.15cm !important; padding-bottom: 0; border: none !important; background: transparent !important; display: block !important; }
   
   .timeline { position: static !important; }
   .timeline-rail, .poste .in::before { display: none !important; }
@@ -111,10 +111,6 @@ main.accueil { display: block; }
 .forma { display: block !important; }
 .forma aside { display: none !important; }
 .forma article + article { margin-top: 0.15cm; }
-.comp.quatre { display: block !important; margin: 0 !important; }
-.comp.quatre h3 { border: 0 !important; }
-.comp.quatre > div > div { margin: 0; font-size: 8pt; line-height: 1.35; }
-.comp.quatre strong { display: inline; }
 .tldr p { font-size: 9pt !important; max-width: none !important; }
 .intertitre { display: block !important; }
 .forma article { display: grid; grid-template-columns: 72px 1fr; column-gap: 0.4cm; }
@@ -125,14 +121,20 @@ main.accueil { display: block; }
 /* Fil et fenêtres de terminal : à plat sur papier */
 .fil .poste::before, .fil .poste::after, .fil article::before, .fil article::after, .fil .an::before, .fil h3::before { display: none !important; }
 .forma .fil { padding-left: 0 !important; }
-.console, .console > div { background: none !important; color: #111 !important; border: 0 !important; margin: 0 !important; padding: 0 !important; display: block !important; }
-.console ul { padding: 0 !important; font: 8pt/1.35 Archivo, Arial, sans-serif !important; }
-.console li + li { margin: 0 !important; }
-.console li strong { display: inline !important; }
-.console li strong::before { content: none !important; }
 /* Section Homelab sur papier */
 .perso { padding: 0 !important; background: white !important; color: #111 !important; }
 .maison { display: block !important; }
 .maison h2 { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: #2563eb; margin: 0.3cm 0 0.1cm; }
 .maison .dates { font-size: 7pt; color: #888; margin: 0 0 0.1cm; }
 .marque { display: none !important; } .poste { overflow: visible !important; }
+
+/* Compétences : les terminaux s'impriment en texte simple, sans dessins */
+.salle { display: block !important; margin: 0 !important; }
+.t2 { display: block !important; margin: 0 0 4pt !important; }
+.t2 svg, .ecran2 p, .ecran2 u { display: none !important; }
+.t2 h3 { margin: 0 !important; }
+.t2 .corps2, .t2 .ecran2 { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; color: #111 !important; }
+.ecran2 dl div { margin: 0 !important; }
+.ecran2 dt { color: #111 !important; }
+.ecran2 dt::after { content: " : " !important; }
+.ecran2 dl { font: 8pt/1.35 Archivo, Arial, sans-serif; }
