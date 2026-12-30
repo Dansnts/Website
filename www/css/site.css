@@ -220,6 +220,7 @@ html{scroll-behavior:smooth}
 @media screen and (max-width:700px){.bande,.perso,.titre.debut{padding-top:56px}.bande,.perso{padding-bottom:64px}}
 .apropos .bouton{background:var(--btn);color:var(--sur-btn)}
 
-/* Fiche réseau de l'accueil */
-.prise{position:absolute;right:0;bottom:0;height:88%;width:auto;max-width:44%}
-@media(max-width:700px){.prise{position:static;display:block;width:100%;max-width:none;height:340px;margin-top:22px}}
+/* Script et conteneurs de l’accueil */
+.pile{position:absolute;right:0;bottom:0;height:88%;width:auto;max-width:44%}
+@media(max-width:700px){.pile{position:static;display:block;width:100%;max-width:none;height:400px;margin-top:22px}}
+.pile text{font:700 24px "JetBrains Mono",Consolas,monospace}
