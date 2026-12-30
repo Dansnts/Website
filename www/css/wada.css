@@ -1,0 +1,50 @@
+/* Couleurs du site, d'après Sanzo Wada. Chargé en dernier : c'est ici que tout se règle.
+   Jour, combinaison 135 : Salvia Blue #97acc8, Sulpher Yellow #f5ecc2, Cossack Green #437742.
+   Nuit, combinaison 348 sans Cotinga Purple : Deep Slate Olive #253122, Olive Buff #c1c494, Cossack Green #437742.
+   Deux emprunts, pour lire : le jour prend l'encre #253122 à la 348, la nuit prend le jaune #f5ecc2 à la 135 (texte sur vert). */
+@media screen{
+/* Bandes : .f fond, .p papier (texte long), .a et .e vert (texte court) */
+:root{--btn:var(--accent);--sur-btn:var(--sur-accent)}
+:root[data-mode=nuit]{--btn:var(--papier);--sur-btn:var(--encre)}
+.e{background:var(--accent);color:var(--sur-accent);--btn:var(--papier);--sur-btn:var(--encre);font-weight:500}
+.e .copier{background:var(--btn);color:var(--sur-btn)}
+.contact .liens a:first-child,.suivre a:first-child{color:inherit}
+
+/* Pied de page : couleur du fond, pour ne pas prolonger la bande verte */
+.pied.e{background:var(--fond);color:var(--texte);font-weight:400;border-top-color:currentColor}
+
+/* Panneau du panorama et simulateur ACL : tout le texte sur vert en jaune clair */
+.modes button,.e .regles li,.e .verdict{border-color:var(--sur-accent)}
+.modes button{color:var(--sur-accent)}
+.modes button[aria-pressed=true],.sim button[aria-pressed=true],.regles .oui,.verdict.non{background:var(--papier);color:var(--encre);border-color:var(--papier)}
+.sim .verdict b{font-size:clamp(30px,2.7vw,42px)}
+.verdict.ok{background:var(--encre);color:var(--sur-accent)}
+.topo{--btn:var(--encre);--sur-btn:var(--papier)}
+[data-mode=nuit] .topo{--btn:var(--papier);--sur-btn:var(--encre)}
+
+/* Blog en clair la nuit : la troisième couleur a aussi sa bande */
+[data-mode=nuit] #blog{background:var(--papier);color:var(--encre);--btn:var(--encre);--sur-btn:var(--papier)}
+
+/* Nuit : les textes longs restent sur le fond foncé */
+[data-mode=nuit] :is(.titre.p,.apropos.p,#postes,.poste.p,.bande.p){background:var(--fond);color:var(--texte)}
+[data-mode=nuit] .poste.p,[data-mode=nuit] .formation{--fond-point:var(--fond)}
+}
+
+/* ── Corrections de mise en page ── */
+@media screen{
+/* Fil du parcours : il s'arrêtait avant la dernière étape */
+#postes .poste+.poste{--point:59px}
+/* La FAQ a sa propre bande */
+.contact+.questions .faq{margin-top:0}
+/* Libellé FR/EN inactif assez contrasté */
+.langue span{opacity:.75}
+}
+@media screen and (min-width:701px){
+/* Logos des employeurs : ne touchent plus les dates */
+.marque{height:min(190px,calc(100% - 168px));min-height:58px}
+}
+@media screen and (min-width:1200px){
+/* Terminaux plus larges que la colonne de texte, pour ne plus couper chaque ligne */
+#competences .in{--deborde:min(110px,calc(var(--g) - 40px));max-width:calc(var(--large) + 2*var(--deborde));margin-left:max(calc(-1*var(--deborde)),calc((100% - var(--large))/2 - var(--deborde)));margin-right:max(calc(-1*var(--deborde)),calc((100% - var(--large))/2 - var(--deborde)))}
+.t2 h3{white-space:nowrap}
+}

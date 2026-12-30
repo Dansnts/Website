@@ -165,8 +165,7 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 
 
 /* ── Mise en page des sections ──
-   Le texte long ne se lit que sur trois fonds : clair, bleu (ou prune la nuit) et foncé.
-   Le vert reste une couleur d'accent : boutons, filets, illustrations. */
+   Le texte long se lit sur le clair, le bleu et le foncé. Le vert porte les textes courts. */
 @media screen{
 .bande,.perso{padding-top:96px;padding-bottom:96px}
 .titre.debut{padding-top:96px}
@@ -190,13 +189,7 @@ html{scroll-behavior:smooth}
 @media screen and (min-width:901px){.forma .fil{margin-left:-28px}}
 @media screen and (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* La nuit : foncé par défaut, prune (4e couleur de la combinaison 348 de Wada) en alternance */
-:root[data-mode=nuit]{--prune:#501345}
-@media screen{
-[data-mode=nuit] :is(.titre.p,.apropos.p,#postes,.poste.p){background:var(--fond);color:var(--texte)}
-[data-mode=nuit] :is(.pj .bande.p,#homelab,#competences,#blog,.bl .bande.e,.art .bande.f,.art .sim,.cles .e){background:var(--prune);color:var(--sur-accent)}
-[data-mode=nuit] .poste.p{--fond-point:var(--fond)}
-}
+/* Couleurs des bandes, de jour et de nuit : voir wada.css */
 @media screen and (min-width:701px){body .txt table{display:table;width:100%}}
 @media screen and (max-width:700px){.bande,.perso,.titre.debut{padding-top:56px}.bande,.perso{padding-bottom:64px}}
 .apropos .bouton{background:var(--btn);color:var(--sur-btn)}
