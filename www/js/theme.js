@@ -76,11 +76,11 @@
       addEventListener('keydown', e => {
         if (e.key === 'Escape' && nav.classList.contains('ouvert')) { ouvrir(false); burger.focus(); }
       });
-      nav.append(burger, menu);
+      nav.prepend(burger, menu);
       nav.classList.add('a-menu');
       nommer.push(() => burger.setAttribute('aria-label', 'Menu'));
     }
-    const haut = bouton('haut', icone('<path d="M12 19V5M5 12l7-7 7 7"/>'));
+    const haut = bouton('retour-haut', icone('<path d="M12 19V5M5 12l7-7 7 7"/>'));
     nommer.push(() => { haut.title = en() ? 'Back to top' : 'Retour en haut'; haut.setAttribute('aria-label', haut.title); });
     haut.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
     document.body.append(haut);
