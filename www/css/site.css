@@ -176,3 +176,5 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 @media(max-width:700px){.marque{top:16px;bottom:auto;height:72px;right:14px;width:42vw}}
 /* Filigrane : même hauteur partout, calé à droite pour laisser le texte respirer */
 @media(min-width:701px){.marque{top:50%;bottom:auto;height:min(230px,calc(100% - 56px));width:min(34vw,480px);right:2vw;transform:translateY(-50%)}}
+/* Filigrane à gauche, en bas de la bande, là où il y a peu de texte */
+@media(min-width:701px){.marque{top:auto;bottom:24px;left:3vw;right:auto;transform:none;height:min(230px,calc(100% - 134px));width:min(36vw,500px);-webkit-mask-position:left bottom;mask-position:left bottom}}
