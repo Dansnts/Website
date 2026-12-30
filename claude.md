@@ -17,6 +17,7 @@ Le thème de référence est `theme-fariadossantos/CONSIGNES.md` (hors dépôt).
 
 ### Couleurs
 - Combinaisons 135 (jour) et 348 (nuit) de Sanzo Wada. Utiliser les variables `--fond --papier --accent --encre --texte --sur-accent`, sans nuance ajoutée.
+- La nuit, la 348 au complet : la 4e couleur, Cotinga Purple `#501345` (`--prune`), sert de fond de section.
 - Pas de dégradés, d'ombres portées ni de rayons décoratifs.
 - Mode jour/nuit : `www/js/theme.js`, attribut `data-mode`, clé `localStorage` `cv-mode`.
 

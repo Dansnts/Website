@@ -207,3 +207,6 @@ html{scroll-behavior:smooth}
 @media screen{.contact .faq{margin-top:112px;border-top:6px solid currentColor;padding-top:56px}
 .faq h2{font-size:clamp(34px,4.2vw,62px);line-height:1;letter-spacing:-.04em;margin-bottom:28px}}
 .bande.a .bouton{background:var(--papier);color:var(--encre)}
+/* 4e couleur de la combinaison 348 de Wada (Cotinga Purple), la nuit */
+:root[data-mode=nuit]{--prune:#501345}
+@media screen{[data-mode=nuit] :is(.bande.p,.perso.e,.contact.e){background:var(--prune);color:var(--sur-accent)}}
