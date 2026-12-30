@@ -33,13 +33,19 @@
 /* Nuit : Dusky Green de Wada (combinaisons 332 et 278) pour séparer les sections */
 [data-mode=nuit] :is(.titre.debut,.apropos.p,#competences,#faq,.pj .bande.p,.art .bande.f){background:var(--alterne);color:var(--texte);--code:var(--fond)}
 [data-mode=nuit] :is(.cles,.cles>*){background:var(--accent);color:var(--sur-accent)}
-[data-mode=nuit] .titre.intertitre{padding-top:88px}
 /* Sans filets entre les sections, les terminaux gardent leur cadre */
 [data-mode=nuit] .term{border-color:var(--cadre)}
 }
 
 /* ── Corrections de mise en page ── */
 @media screen{
+/* Jour et nuit : mêmes hauteurs partout, rien ne bouge quand on change de mode */
+:root .bande,:root .titre,:root .modes{border-top:0}
+.titre.intertitre{padding-top:64px}
+/* Conteneurs de l'accueil : jointifs, avec le même contour dans les deux modes, posés sur la bande des chiffres */
+.pile{--trait:var(--encre);--cable:var(--encre);bottom:-1px}
+[data-mode=nuit] .pile{--trait:var(--papier);--cable:var(--accent)}
+.cles{background:var(--accent)}
 /* Fil du parcours : il s'arrêtait avant la dernière étape */
 #postes .poste+.poste{--point:59px}
 /* La FAQ a sa propre bande */
@@ -56,6 +62,8 @@
 #competences .in{--deborde:min(110px,calc(var(--g) - 40px));max-width:calc(var(--large) + 2*var(--deborde));margin-left:max(calc(-1*var(--deborde)),calc((100% - var(--large))/2 - var(--deborde)));margin-right:max(calc(-1*var(--deborde)),calc((100% - var(--large))/2 - var(--deborde)))}
 .t2 h3{white-space:nowrap}
 }
+
+@media screen and (min-width:901px){.hero .in{min-height:round(clamp(480px,68svh,600px),1px)}}
 
 /* Fin d'article : une simple barre de liens */
 @media screen{.art .bande.fin{padding-top:22px;padding-bottom:22px}.bande.fin .suivre{margin-top:0;margin-bottom:0}}
