@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="/css/theme.css?v=2">
   <link rel="stylesheet" href="/css/site.css?v=40">
   <link rel="stylesheet" href="/css/pages.css?v=5">
-<link rel="stylesheet" href="/css/wada.css?v=15">
+<link rel="stylesheet" href="/css/wada.css?v=25">
 <link rel="stylesheet" href="/css/polices.css?v=8">
-  <script src="/js/theme.js?v=4"></script>
+  <script src="/js/theme.js?v=5"></script>
   <noscript><style>.outils,.modes{display:none}</style></noscript>
-  <script defer src="/js/i18n.js?v=8"></script>
+  <script defer src="/js/i18n.js?v=9"></script>
   <script defer src="/js/lang.js?v=1"></script>
   <script defer src="/js/terminal.js?v=2"></script>
 </head>
@@ -123,8 +123,8 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
               <span data-i18n="homelab-stack-elk">Elasticsearch StatefulSet + Logstash + Kibana + Filebeat DaemonSet</span>
             </div>
             <div class="tech-item">
-              <strong>rclone CronJob</strong>
-              <span data-i18n="homelab-stack-rclone">Backup quotidien 2h, NAS → Google Drive</span>
+              <strong>Restic CronJob</strong>
+              <span data-i18n="homelab-stack-rclone">Backup quotidien 2h, NAS → Infomaniak S3</span>
             </div>
           </div>
 </div></section>
@@ -154,7 +154,7 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
     ├── wireguard/           # wg-easy
     ├── grafana/
     ├── prometheus/
-    └── backup/              # CronJob rclone → Google Drive</pre>
+    └── backup/              # CronJob Restic → Infomaniak S3</pre>
 </div></section>
 <section class="bande p"><div class="in txt ">
 <h2 data-i18n="homelab-deploy-title">Déploiement</h2>

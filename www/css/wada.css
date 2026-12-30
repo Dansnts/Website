@@ -62,13 +62,26 @@
 /* Fin d'article : une simple barre de liens */
 @media screen{.art .bande.fin{padding-top:22px;padding-bottom:22px}.bande.fin .suivre{margin-top:0;margin-bottom:0}}
 
+/* Formation : même mise en page que l'expérience */
+@media screen{
+.formation{--fond-point:var(--fond);--marque:var(--papier)}
+[data-mode=nuit] .formation{--fond-point:var(--alterne)}
+.forma{grid-template-columns:minmax(0,1fr)}
+.forma aside{display:flex;flex-wrap:wrap;gap:30px 80px}
+.forma aside>div+div{margin-top:0}
+}
+/* Un trait entre les formations, comme entre les expériences */
+@media screen{
+.forma .fil article{padding-bottom:36px}
+.forma .fil article+article{padding-top:36px;border-top:1px solid currentColor;--point:52px}
+}
 /* Logos des employeurs : même largeur, même place, sous les dates. --r : largeur / hauteur du dessin */
 @media screen{
 .marque{--l:170px;top:128px;bottom:auto;right:auto;left:max(var(--g),(100% - var(--large,1240px))/2);width:var(--l);height:calc(var(--l) / var(--r));min-height:0;transform:none;-webkit-mask-position:left top;mask-position:left top}
 .fil .poste{min-height:calc(128px + 170px / .891 + 36px)}
 }
 @media screen and (max-width:900px){.marque{--l:136px}.fil .poste{min-height:calc(128px + 136px / .891 + 36px)}}
-@media screen and (max-width:700px){.marque{--l:72px;top:20px;left:auto;right:14px}.fil .poste{min-height:0}}
+@media screen and (max-width:700px){.fil .poste{min-height:0}}
 
 /* Formation : même mise en page que l'expérience, le logo de l'école à gauche */
 @media screen{
@@ -90,9 +103,7 @@
 @media screen and (max-width:900px){.forma .fil article{--col:136px;--gap:24px}}
 @media screen and (max-width:700px){
 .forma .fil article{padding-left:0}
-.forma .fil article h3,.forma .fil article h3+p{padding-right:88px}
 .forma .fil article h3::before{left:-27.5px}
-.forma .fil article .marque{left:auto;right:0;width:72px;height:calc(72px / var(--r))}
 }
 
 /* À l'ouverture, l'accueil et les chiffres clés remplissent l'écran : rien de la section suivante ne dépasse */
@@ -113,8 +124,20 @@
 .ouverture .hero .pile{flex:1 0 260px;height:auto;min-height:0}
 }
 
+
 /* Expérience : le logo se pose en bas à gauche de son bloc, sous les dates */
 @media screen and (min-width:701px){.poste .marque{top:auto;bottom:36px}}
+
+/* Téléphone : les logos en grand, en haut à droite de leur bloc, derrière le texte */
+@media screen and (max-width:700px){
+.forma .fil article{isolation:isolate}
+.poste .marque{top:0;bottom:auto;left:auto;right:14px;width:42%;height:min(48%,120px);min-height:0;transform:none;-webkit-mask-position:right top;mask-position:right top}
+.poste+.poste .marque{top:36px}
+.forma .fil article .marque{z-index:-1;top:0;bottom:auto;left:auto;right:0;width:50%;height:min(calc(100% - 16px),120px);-webkit-mask-position:right top;mask-position:right top}
+.forma .fil article+article .marque{top:36px;height:min(calc(100% - 52px),120px)}
+[data-mode=nuit] :is(.poste.f,.poste.p){--marque:var(--alterne)}
+[data-mode=nuit] .formation{--marque:var(--fond)}
+}
 
 /* Compétences des expériences et des projets : des étiquettes plutôt qu'une ligne */
 @media screen{
@@ -171,3 +194,50 @@
 #cv-languages p,#cv-languages p:nth-of-type(n){margin:-2px 0;transform:rotate(-.8deg)}
 #cv-languages p:nth-of-type(2){transform:rotate(.9deg)}
 }
+
+/* Câble RJ45 entre « À propos » et l'expérience */
+@media screen{
+.cable{padding:32px var(--g) 8px;--gaine:var(--accent)}
+[data-mode=nuit] .cable{background:var(--fond);--gaine:var(--papier)}
+.cable .in{display:flex;align-items:center}
+.cable svg{flex:none;width:150px;height:64px}
+.cable svg:last-child{transform:scaleX(-1)}
+.cable i{flex:1;height:16px;margin:0 -1px;background:var(--gaine)}
+.cable .fiche{fill:none;stroke:var(--gaine);stroke-width:3}
+.cable .broches{stroke:var(--gaine);stroke-width:2}
+.cable .clip,.cable .gaine{fill:var(--gaine)}
+}
+@media screen and (max-width:700px){.cable svg{width:105px;height:45px}.cable i{height:11px}}
+
+/* Retour en haut : même rond que le bouton jour/nuit, posé au-dessus */
+@media screen{
+.burger,.menu{display:contents}
+.burger{display:none}
+.haut{position:fixed;right:3.875rem;bottom:calc(3.875rem + 56px);z-index:200;display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid var(--accent);border-radius:50%;background:var(--papier);color:var(--accent);cursor:pointer;visibility:hidden;opacity:0;transition:opacity .2s ease,visibility .2s,transform .2s ease}
+[data-mode=nuit] .haut{color:var(--encre)}
+.haut.visible{visibility:visible;opacity:1}
+.haut:hover{transform:scale(1.1)}
+.haut svg{width:22px;height:22px}
+}
+/* Téléphone : hamburger à gauche, langue à droite, les liens dans un panneau */
+@media screen and (max-width:700px){
+.haut{right:1rem;bottom:calc(1rem + 54px)}
+header nav.a-menu,.accueil header nav.a-menu{position:relative;z-index:20;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow:visible}
+nav.a-menu .outils,.accueil nav.a-menu .outils{position:static;order:0;flex-direction:row;margin:0 0 0 auto}
+nav.a-menu .burger{display:grid;place-items:center;order:-1;width:44px;height:44px;padding:0;border:3px solid currentColor;background:none;color:inherit;cursor:pointer}
+.burger svg{width:24px;height:24px}
+.burger .fermer,.ouvert .burger .ouvrir{display:none}
+.ouvert .burger .fermer{display:inline}
+/* Panneau : deux post-it empilés et inclinés, qui poussent la page vers le bas */
+header nav.a-menu,.accueil header nav.a-menu{flex-wrap:wrap}
+nav.a-menu .menu{order:2;flex:0 0 calc(100% - 16px);position:relative;isolation:isolate;display:none;flex-direction:column;margin:18px 8px 22px;padding:14px 0 10px;color:var(--encre)}
+nav.a-menu.ouvert .menu{display:flex;animation:poser .25s ease-out}
+.menu::before,.menu::after{content:"";position:absolute;inset:0;z-index:-1}
+.menu::before{background:var(--accent);transform:rotate(-3.5deg)}
+.menu::after{background:var(--papier);transform:rotate(1.4deg)}
+nav.a-menu .menu a{min-height:52px;margin:0 22px;font-size:20px;transform:rotate(1.4deg)}
+nav.a-menu .menu a+a{border-top:2px solid var(--encre)}
+}
+@keyframes poser{from{opacity:0;transform:translateY(-10px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){nav.a-menu.ouvert .menu{animation:none!important}}
+@media print{.haut,.burger{display:none}}

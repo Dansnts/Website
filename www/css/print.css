@@ -11,7 +11,7 @@
 
   @page { size: A4; margin: 0.45cm 0.9cm 0.4cm; }
 
-  .hero, .cles, #projects, #blog, #contact, #faq, .pied, .titre:not(.intertitre), .apropos .bouton, .apropos .in > p, nav { display: none !important; }
+  .hero, .cles, .cable, #projects, #blog, #contact, #faq, .pied, .titre:not(.intertitre), .apropos .bouton, .apropos .in > p, nav { display: none !important; }
 
   #cv { display: block !important; border: none !important; }
   [data-anim] { opacity: 1 !important; transform: none !important; }

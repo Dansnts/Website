@@ -49,4 +49,46 @@
       });
     });
   });
+  // Téléphone : menu hamburger. Partout : bouton de retour en haut.
+  document.addEventListener('DOMContentLoaded', () => {
+    const icone = d => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const bouton = (classe, contenu) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = classe; b.innerHTML = contenu;
+      return b;
+    };
+    const nommer = [];
+    const nav = document.querySelector('header nav');
+    if (nav) {
+      const menu = document.createElement('div');
+      menu.className = 'menu'; menu.id = 'menu';
+      menu.append(...nav.querySelectorAll(':scope > a'));
+      const burger = bouton('burger', icone('<path class="ouvrir" d="M4 6h16M4 12h16M4 18h16"/><path class="fermer" d="M6 6l12 12M18 6L6 18"/>'));
+      burger.setAttribute('aria-controls', 'menu');
+      const ouvrir = oui => {
+        nav.classList.toggle('ouvert', oui);
+        burger.setAttribute('aria-expanded', oui);
+      };
+      ouvrir(false);
+      burger.addEventListener('click', () => ouvrir(!nav.classList.contains('ouvert')));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) ouvrir(false); });
+      document.addEventListener('click', e => { if (!nav.contains(e.target)) ouvrir(false); });
+      addEventListener('keydown', e => {
+        if (e.key === 'Escape' && nav.classList.contains('ouvert')) { ouvrir(false); burger.focus(); }
+      });
+      nav.append(burger, menu);
+      nav.classList.add('a-menu');
+      nommer.push(() => burger.setAttribute('aria-label', 'Menu'));
+    }
+    const haut = bouton('haut', icone('<path d="M12 19V5M5 12l7-7 7 7"/>'));
+    nommer.push(() => { haut.title = en() ? 'Back to top' : 'Retour en haut'; haut.setAttribute('aria-label', haut.title); });
+    haut.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
+    document.body.append(haut);
+    const montrer = () => haut.classList.toggle('visible', scrollY > innerHeight * .8);
+    addEventListener('scroll', montrer, { passive: true });
+    montrer();
+    const renommer = () => nommer.forEach(f => f());
+    addEventListener('langChange', renommer);
+    renommer();
+  });
 })();
