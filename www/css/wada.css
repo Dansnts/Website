@@ -56,3 +56,6 @@
 #competences .in{--deborde:min(110px,calc(var(--g) - 40px));max-width:calc(var(--large) + 2*var(--deborde));margin-left:max(calc(-1*var(--deborde)),calc((100% - var(--large))/2 - var(--deborde)));margin-right:max(calc(-1*var(--deborde)),calc((100% - var(--large))/2 - var(--deborde)))}
 .t2 h3{white-space:nowrap}
 }
+
+/* Fin d'article : une simple barre de liens */
+@media screen{.art .bande.fin{padding-top:22px;padding-bottom:22px}.bande.fin .suivre{margin-top:0;margin-bottom:0}}
