@@ -1,11 +1,12 @@
 /* Couleurs du site, d'après Sanzo Wada. Chargé en dernier : c'est ici que tout se règle.
    Jour, combinaison 135 : Salvia Blue #97acc8, Sulpher Yellow #f5ecc2, Cossack Green #437742.
    Nuit, combinaison 348 sans Cotinga Purple : Deep Slate Olive #253122, Olive Buff #c1c494, Cossack Green #437742.
+   Entre les sections la nuit : Dusky Green (--alterne).
    Deux emprunts, pour lire : le jour prend l'encre #253122 à la 348, la nuit prend le jaune #f5ecc2 à la 135 (texte sur vert). */
 @media screen{
 /* Bandes : .f fond, .p papier (texte long), .a et .e vert (texte court) */
 :root{--btn:var(--accent);--sur-btn:var(--sur-accent)}
-:root[data-mode=nuit]{--btn:var(--papier);--sur-btn:var(--encre)}
+:root[data-mode=nuit]{--btn:var(--papier);--sur-btn:var(--encre);--alterne:#004f46;--filet:transparent}
 .e{background:var(--accent);color:var(--sur-accent);--btn:var(--papier);--sur-btn:var(--encre);font-weight:500}
 .e .copier{background:var(--btn);color:var(--sur-btn)}
 .contact .liens a:first-child,.suivre a:first-child{color:inherit}
@@ -28,6 +29,13 @@
 /* Nuit : les textes longs restent sur le fond foncé */
 [data-mode=nuit] :is(.titre.p,.apropos.p,#postes,.poste.p,.bande.p){background:var(--fond);color:var(--texte)}
 [data-mode=nuit] .poste.p,[data-mode=nuit] .formation{--fond-point:var(--fond)}
+
+/* Nuit : Dusky Green de Wada (combinaisons 332 et 278) pour séparer les sections */
+[data-mode=nuit] :is(.titre.debut,.apropos.p,#competences,#faq,.pj .bande.p,.art .bande.f){background:var(--alterne);color:var(--texte);--code:var(--fond)}
+[data-mode=nuit] :is(.cles,.cles>*){background:var(--accent);color:var(--sur-accent)}
+[data-mode=nuit] .titre.intertitre{padding-top:88px}
+/* Sans filets entre les sections, les terminaux gardent leur cadre */
+[data-mode=nuit] .term{border-color:var(--cadre)}
 }
 
 /* ── Corrections de mise en page ── */

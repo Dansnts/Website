@@ -17,7 +17,7 @@ Le thème de référence est `theme-fariadossantos/CONSIGNES.md` (hors dépôt).
 
 ### Couleurs
 - Combinaisons 135 (jour) et 348 (nuit) de Sanzo Wada. Utiliser les variables `--fond --papier --accent --encre --texte --sur-accent`, sans nuance ajoutée.
-- Couleurs des bandes : un seul fichier, `www/css/wada.css` (chargé en dernier). La 348 sans le violet ; le vert porte les textes courts. Pas de bords arrondis entre les sections.
+- Couleurs des bandes : un seul fichier, `www/css/wada.css` (chargé en dernier). La 348 sans le violet ; le vert porte les textes courts ; la nuit, `--alterne` (Dusky Green) sépare les sections. Pas de bords arrondis entre les sections.
 - Pas de dégradés, d'ombres portées ni de rayons décoratifs.
 - Mode jour/nuit : `www/js/theme.js`, attribut `data-mode`, clé `localStorage` `cv-mode`.
 
