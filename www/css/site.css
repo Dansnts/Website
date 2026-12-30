@@ -180,3 +180,30 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 @media(min-width:701px){.marque{top:auto;bottom:24px;left:3vw;right:auto;transform:none;height:min(230px,calc(100% - 134px));width:min(36vw,500px);-webkit-mask-position:left bottom;mask-position:left bottom}}
 @media(min-width:701px){.marque{left:max(var(--g),(100% - var(--large,1240px))/2)}}
 @media(min-width:701px){.marque{width:min(32vw,420px)}}
+
+/* ── Une section = une couleur, avec un grand titre et de l'air autour ── */
+@media screen{
+.bande,.perso,.pied,.titre.intertitre,.titre.e,.titre.debut{position:relative;border-radius:40px 40px 0 0;margin-top:-40px}
+.bande,.perso{padding-top:104px;padding-bottom:128px}
+.titre.debut{padding-top:104px}
+.titre.intertitre{padding-bottom:36px}
+.apropos{padding-bottom:128px}
+.pied{padding-top:40px}
+.bande>.in>h2,.titre h2,.maison h2,#competences h2,.forma>.fil>h2,.pj .bande .txt>h2{font-size:clamp(34px,4.2vw,62px);line-height:1;letter-spacing:-.04em;margin-bottom:28px}
+.titre.debut h2{margin-bottom:0}
+.pj .bande{padding-top:80px;padding-bottom:112px}
+#postes{padding-bottom:88px}
+#postes .poste+.poste .in{border-top:1px solid currentColor;padding-top:36px}
+#postes .poste+.poste{padding-top:0}
+#postes .poste+.poste .an::before{top:17px}
+html{scroll-behavior:smooth}
+/* Dans un article, chaque partie commence par un trait */
+.art .txt h2{border-top:6px solid currentColor;padding-top:24px;margin-top:88px}
+}
+@media screen and (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.apropos.a .bouton{background:var(--papier);color:var(--encre)}
+.fil .poste:first-of-type{--haut:var(--point)}
+#postes .poste+.poste{--point:23px}
+@media screen{.contact .faq{margin-top:112px;border-top:6px solid currentColor;padding-top:56px}
+.faq h2{font-size:clamp(34px,4.2vw,62px);line-height:1;letter-spacing:-.04em;margin-bottom:28px}}
+.bande.a .bouton{background:var(--papier);color:var(--encre)}

@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/theme.css?v=1">
-  <link rel="stylesheet" href="/css/site.css?v=11">
+  <link rel="stylesheet" href="/css/site.css?v=22">
   <link rel="stylesheet" href="/css/pages.css?v=4">
   <script src="/js/theme.js?v=3"></script>
   <noscript><style>.outils,.modes{display:none}</style></noscript>
@@ -41,7 +41,7 @@
 <div class="modes e"><div role="group" aria-label="Étape affichée"><button type="button" id="m-source">Source</button><button type="button" id="m-tuiles">Tuiles</button><button type="button" id="m-annotations">Annotations</button></div>
 <p id="m-texte" aria-live="polite">Chaque objet trouvé devient un polygone, prêt à être relu dans Label Studio. Illustration, pas une capture.</p>
 </div>
-<section class="bande p"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="tb-context-title">Contexte</h2>
           <p data-i18n="tb-context-text">L'Institut IICT de la HEIG-VD conduit le projet <strong>NearAI</strong>, dont l'objectif est de construire une base de données géospatiale d'éléments routiers à partir d'acquisitions mobiles. Les images sont capturées par des véhicules équipés d'un Trimble MX50 ou d'une GoPro Max et produisent des panoramas équirectangulaires allant jusqu'à 8'192 × 4'096 pixels, accompagnés de coordonnées GPS enregistrées dans l'EXIF. Le corpus cible dépasse <strong>300'000 images</strong>. Annoter manuellement ce volume représenterait plus de 2'500 heures de travail : l'annotation automatisée est la seule voie viable.</p>
 
@@ -54,7 +54,7 @@
             <figcaption data-i18n="tb-fig-annotated-caption">Le même panorama après passage dans la pipeline : panneaux, marquages et plaques d'égout détectés et importés dans Label Studio.</figcaption>
           </figure>
 </div></section>
-<section class="bande e"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="tb-problem-title">Problème</h2>
           <p data-i18n="tb-problem-text">Plusieurs classes d'objets sont ciblées : <strong>panneaux de signalisation</strong>, <strong>marquages au sol</strong> et <strong>plaques d'égout</strong>, avec une granularité configurable de 2 à 6 labels selon le run. Chaque image à 8'192 × 4'096 pixels dépasse la fenêtre d'entrée de tout modèle de segmentation courant. Il faut découper en tuiles avant l'inférence. Traiter des dizaines de milliers d'images en un délai raisonnable impose de distribuer le calcul sur plusieurs GPUs en parallèle.</p>
 
@@ -63,7 +63,7 @@
             <figcaption data-i18n="tb-fig-tiling-caption">Découpage en tuiles avant inférence : chaque worker traite une tuile de 1008 px avec un recouvrement de 240 px entre tuiles adjacentes.</figcaption>
           </figure>
 </div></section>
-<section class="bande f"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="tb-pipeline-title">Pipeline en 5 étapes</h2>
           <ul class="benefits-list">
             <li data-i18n="tb-pipeline-1"><strong>Lecture</strong> : le driver liste les objets du préfixe S3 d'entrée et distribue les clés d'image aux workers Ray.</li>
@@ -73,7 +73,7 @@
             <li data-i18n="tb-pipeline-5"><strong>Écriture</strong> : les polygones sont sérialisés dans un fichier Parquet (compression Snappy) et envoyés sur MinIO.</li>
           </ul>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande f"><div class="in txt ">
 <h2 data-i18n="tb-arch-title">Architecture technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
@@ -127,7 +127,7 @@
             <figcaption data-i18n="tb-fig-arch-caption">Vue d'ensemble : calcul distribué GPU, observabilité et stockage.</figcaption>
           </figure>
 </div></section>
-<section class="bande p"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="tb-done-title">Réalisations</h2>
           <ul class="benefits-list">
             <li data-i18n="tb-done-1">Image Docker publiée sur GHCR (<code>ghcr.io/nearai-interreg/ray-sam3:latest</code>) basée sur <code>nvidia/cuda:12.6.3</code></li>
@@ -150,7 +150,7 @@
             <figcaption data-i18n="tb-fig-k9s-caption">Le cluster en conditions réelles : RayCluster, service SAM3, jobs batch et solo dans k9s.</figcaption>
           </figure>
 </div></section>
-<section class="bande e"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="tb-results-title">Résultats</h2>
           <ul class="benefits-list">
             <li data-i18n="tb-results-1"><strong>Scalabilité :</strong> le passage de 1 à 3 workers GPU multiplie le débit par ≈ 2,5× (778 → 1'920 images/heure à tuile 1008 px)</li>
@@ -168,7 +168,7 @@
             <figcaption data-i18n="tb-fig-precision-caption">Comparaison masque SAM3 (gauche) et annotation humaine (droite) sur une plaque d'égout.</figcaption>
           </figure>
 </div></section>
-<section class="bande f"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="tb-skills-title">Compétences développées</h2>
           <div class="bento-tags">
             <span class="tag" data-i18n="tb-skill-1">Calcul distribué GPU (Ray / KubeRay)</span>

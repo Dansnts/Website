@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/theme.css?v=1">
-  <link rel="stylesheet" href="/css/site.css?v=11">
+  <link rel="stylesheet" href="/css/site.css?v=22">
   <link rel="stylesheet" href="/css/pages.css?v=4">
   <script src="/js/theme.js?v=3"></script>
   <noscript><style>.outils,.modes{display:none}</style></noscript>
@@ -23,11 +23,11 @@
 <h1 data-i18n="azure-title">Infrastructure Azure AD</h1>
           <p class="project-subtitle" data-i18n="azure-subtitle">TPI ETML 2021 : Évaluation et comparaison de deux architectures Azure AD (hybride vs cloud) pour l'enseignement. 5 semaines, 90 heures.</p>
 </div></div></div></header>
-<section class="bande p"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="azure-context-title">Contexte</h2>
           <p data-i18n="azure-context-text">Travail Pratique Individuel (TPI) réalisé à l'ETML en mai–juin 2021 (classe CIN4A). L'objectif est d'évaluer la migration d'une infrastructure de labo scolaire vers Microsoft Azure Active Directory, et d'en comparer deux scénarios types : une solution <strong>hybride</strong> (VMs locales + Azure AD) et une solution <strong>100% cloud</strong> (Azure VMs + Azure AD via RBAC). Chaque scénario fait l'objet d'une analyse financière détaillée. Le tout est documenté pour servir de base de cours cloud à l'école.</p>
 </div></section>
-<section class="bande e"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="azure-concepts-title">AD · Azure AD · Azure ADDS</h2>
           <p data-i18n="azure-concepts-text">Une partie analyse du rapport est consacrée à la différenciation entre les trois services Microsoft, souvent confondus :</p>
           <div class="tech-grid">
@@ -49,7 +49,7 @@
             </div>
           </div>
 </div></section>
-<section class="bande f"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="azure-scenarios-title">Les deux scénarios</h2>
 
           <div class="project-flow">
@@ -66,7 +66,7 @@
             </div>
           </div>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande f"><div class="in txt ">
 <h2 data-i18n="azure-challenges-title">Problèmes rencontrés &amp; solutions</h2>
 
           <p data-i18n="azure-challenges-intro">Quatre obstacles techniques majeurs ont nécessité des adaptations en cours de projet :</p>
@@ -98,7 +98,7 @@ enablecredsspsupport:i:0       # désactive NLA côté client
 username:s:AzureAD\Eleve_C@jesuisunetudiantoutlook.onmicrosoft.com
 domain:s:AzureAD</pre>
 </div></section>
-<section class="bande p"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="azure-infra-title">Infrastructure déployée</h2>
 
           <div class="tech-grid">
@@ -128,7 +128,7 @@ domain:s:AzureAD</pre>
             </div>
           </div>
 </div></section>
-<section class="bande e"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="azure-costs-title">Analyse des coûts</h2>
           <p data-i18n="azure-costs-text">Un des livrables clés du TPI est la projection financière des deux scénarios pour une école qui voudrait implémenter l'un ou l'autre :</p>
 
@@ -152,7 +152,7 @@ TOTAL mensuel                    0.00 CHF
 
 # 100 $ crédits étudiant intacts après le TPI</pre>
 </div></section>
-<section class="bande f"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="azure-results-title">Résultats</h2>
           <p data-i18n="azure-results-text">Tous les tests du dossier de tests ont été concluants sur les deux scénarios :</p>
           <ul class="benefits-list">
@@ -163,7 +163,7 @@ TOTAL mensuel                    0.00 CHF
             <li data-i18n="azure-results-li5">Les deux scénarios : coût total 0 CHF grâce aux quotas Azure for Students (750h de VM, disques, réseau virtuel et Bastion (moins de 5 Go) inclus). Crédits $100 intacts après le TPI</li>
           </ul>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande f"><div class="in txt ">
 <h2 data-i18n="azure-stack-title">Stack technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
@@ -192,7 +192,7 @@ TOTAL mensuel                    0.00 CHF
             </div>
           </div>
 </div></section>
-<section class="bande p"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="azure-retro-title">Bilan personnel</h2>
           <p data-i18n="azure-retro-text">Premier vrai contact avec le cloud computing avant même de le voir en cours, après en avoir aperçu l'utilité pendant mon stage chez Nestlé. Le scénario hybride s'est mis en place sans accroc ; le scénario RBAC a été le plus formateur à cause des blocages Azure Bastion / NLA. Seul vrai regret : la différence de visibilité des coûts entre compte de test et compte étudiant, qui a rendu l'analyse financière moins précise que prévu. Sur les deux scénarios réunis : <strong>0 CHF dépensé</strong>, crédits intacts en fin de projet.</p>
 </div></section>

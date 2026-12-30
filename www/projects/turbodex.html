@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/theme.css?v=1">
-  <link rel="stylesheet" href="/css/site.css?v=11">
+  <link rel="stylesheet" href="/css/site.css?v=22">
   <link rel="stylesheet" href="/css/pages.css?v=4">
   <script src="/js/theme.js?v=3"></script>
   <noscript><style>.outils,.modes{display:none}</style></noscript>
@@ -24,11 +24,11 @@
 <h1 data-i18n="turbodex-title">TurboDex</h1>
           <p class="project-subtitle" data-i18n="turbodex-subtitle">Pokédex pour voitures. App mobile Flutter, infra Azure IaC (Terraform/Ansible/K8s). PDG 2025 HEIG-VD</p>
 </div></div></div></header>
-<section class="bande p"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="turbodex-context-title">Contexte</h2>
           <p data-i18n="turbodex-context-text">Projet de groupe (4 personnes) réalisé en 2025 à la HEIG-VD. TurboDex est un Pokédex pour passionnés d'automobiles : photographier un véhicule, l'IA identifie la marque/modèle, et la voiture rejoint ta collection. Mon rôle : <strong>DevOps</strong>, infrastructure Azure complète en IaC, CI/CD, et déploiement des microservices IA sur AKS.</p>
 </div></section>
-<section class="bande e"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="turbodex-app-title">Application</h2>
           <p data-i18n="turbodex-app-text">Interface Flutter cross-platform (iOS/Android) et feature de floutage automatique des visages et plaques d'immatriculation (privacy-first).</p>
 
@@ -43,7 +43,7 @@
             </figure>
           </div>
 </div></section>
-<section class="bande f"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="turbodex-arch-azure-title">Architecture Azure</h2>
 
           <figure class="project-figure">
@@ -51,7 +51,7 @@
             <figcaption><strong>Fig. 3</strong> : Architecture Azure complète, AKS, ACR, Cosmos DB MongoDB, Blob Storage, Function App, Application Insights</figcaption>
           </figure>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande f"><div class="in txt ">
 <h2 data-i18n="turbodex-terraform-title">Infrastructure as Code : Terraform</h2>
           <p data-i18n="turbodex-terraform-text">L'ensemble de l'infrastructure Azure est déclarée en HCL. Un <code>terraform apply</code> provisionne le Resource Group, l'ACR, l'AKS, la Cosmos DB MongoDB, le Blob Storage et la Function App.</p>
 
@@ -110,7 +110,7 @@ resource "azurerm_service_plan" "func_plan" {
   sku_name = "Y1"   # Consumption plan
 }</pre>
 </div></section>
-<section class="bande p"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="turbodex-k8s-title">Déploiement K8s des microservices IA</h2>
           <p data-i18n="turbodex-k8s-text">Les deux microservices IA (<code>blur</code> et <code>analyse</code>) sont déployés sur AKS via Terraform. Les secrets ACR et Cosmos DB sont injectés depuis un Kubernetes Secret.</p>
 
@@ -171,7 +171,7 @@ resource "kubernetes_deployment" "analyse" {
   }
 }</pre>
 </div></section>
-<section class="bande e"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="turbodex-cicd-title">CI/CD : GitHub Actions</h2>
           <p data-i18n="turbodex-cicd-text">Le pipeline Terraform tourne sur chaque push. L'<code>apply</code> est déclenché manuellement uniquement (<code>workflow_dispatch</code>) pour éviter tout provisioning involontaire. Ansible s'exécute après Terraform en dry-run (<code>--check</code>).</p>
 
@@ -213,7 +213,7 @@ jobs:
       - run: ansible-playbook Azureinfra/ansible/playbooks/site.yml
               -i Azureinfra/ansible/inventory.ini --check  # dry-run</pre>
 </div></section>
-<section class="bande f"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="turbodex-ansible-title">Ansible : Configuration PostgreSQL &amp; App Service</h2>
 
           <pre data-t="Azureinfra/ansible/playbooks/site.yml, YAML">- name: Configure PostgreSQL
@@ -242,7 +242,7 @@ resource_group:  "turbodex-staging-rg"
 acr_login_server: "turbodexacr.azurecr.io"
 backend_port:     8000</pre>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande f"><div class="in txt ">
 <h2 data-i18n="turbodex-devops-title">DevOps : Build, Test &amp; Push</h2>
           <p data-i18n="turbodex-devops-text">Pipeline dédié pour les microservices IA : l'image Docker est buildée, les tests pytest tournent <em>dans le container</em>, et le push vers l'ACR n'a lieu que si les tests passent. Seuls les merges sur <code>main</code> déclenchent le push.</p>
 
@@ -293,7 +293,7 @@ jobs:
           docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
           docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest</pre>
 </div></section>
-<section class="bande p"><div class="in txt ">
+<section class="bande a"><div class="in txt ">
 <h2 data-i18n="turbodex-stack-title">Stack technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
@@ -322,7 +322,7 @@ jobs:
             </div>
           </div>
 </div></section>
-<section class="bande e"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="turbodex-links-title">Dépôts</h2>
           <a href="https://github.com/Turbo-Dex" target="_blank" rel="noopener" class="project-repo-link">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
