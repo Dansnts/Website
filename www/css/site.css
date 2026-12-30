@@ -194,7 +194,7 @@ html{scroll-behavior:smooth}
 :root[data-mode=nuit]{--prune:#501345}
 @media screen{
 [data-mode=nuit] :is(.titre.p,.apropos.p,#postes,.poste.p){background:var(--fond);color:var(--texte)}
-[data-mode=nuit] :is(.pj .bande.p,#homelab,#competences,#contact,.bl .bande.e,.art .bande.f,.art .sim,.cles .e){background:var(--prune);color:var(--sur-accent)}
+[data-mode=nuit] :is(.pj .bande.p,#homelab,#competences,#blog,.bl .bande.e,.art .bande.f,.art .sim,.cles .e){background:var(--prune);color:var(--sur-accent)}
 [data-mode=nuit] .poste.p{--fond-point:var(--fond)}
 }
 @media screen and (min-width:701px){body .txt table{display:table;width:100%}}
@@ -205,3 +205,11 @@ html{scroll-behavior:smooth}
 .pile{position:absolute;right:0;bottom:0;height:88%;width:auto;max-width:44%}
 @media(max-width:700px){.pile{position:static;display:block;width:100%;max-width:none;height:400px;margin-top:22px}}
 .pile text{font:700 24px "JetBrains Mono",Consolas,monospace}
+
+/* Alignements et petits écrans */
+header nav>a{white-space:nowrap}
+@media(max-width:380px){.hero nav{gap:0 9px}.hero nav>a{font-size:14px}}
+@media screen and (max-width:900px){.forma .fil>h2{margin-left:-28px}}
+@media(min-width:1061px) and (max-width:1300px){.salle .ecran2{font-size:14px;padding-left:12px;padding-right:12px}}
+@media(min-width:641px) and (max-width:900px){.hero h1{font-size:clamp(52px,8vw,66px)}}
+@media(min-width:701px) and (max-width:900px){.marque{left:var(--g);right:auto;top:112px;bottom:auto;width:128px;height:84px;transform:none;-webkit-mask-position:left top;mask-position:left top}}

@@ -117,7 +117,7 @@ main.accueil { display: block; }
 .forma article > * { grid-column: 2; }
 .forma article > p:first-of-type { grid-column: 1; grid-row: 1 / span 2; }
 .forma article h3 { margin: 0; }
-#competences { break-before: page; }
+#competences, .t2 { break-inside: avoid; }
 /* Fil et fenêtres de terminal : à plat sur papier */
 .fil .poste::before, .fil .poste::after, .fil article::before, .fil article::after, .fil .an::before, .fil h3::before { display: none !important; }
 .forma .fil { padding-left: 0 !important; }
@@ -138,3 +138,5 @@ main.accueil { display: block; }
 .ecran2 dt { color: #111 !important; }
 .ecran2 dt::after { content: " : " !important; }
 .ecran2 dl { font: 8pt/1.35 Archivo, Arial, sans-serif; }
+.intertitre { padding-top: 8pt !important; }
+.poste .n + span { margin-left: 3pt; }
