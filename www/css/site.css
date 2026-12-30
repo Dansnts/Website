@@ -178,3 +178,5 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 @media(min-width:701px){.marque{top:50%;bottom:auto;height:min(230px,calc(100% - 56px));width:min(34vw,480px);right:2vw;transform:translateY(-50%)}}
 /* Filigrane à gauche, en bas de la bande, là où il y a peu de texte */
 @media(min-width:701px){.marque{top:auto;bottom:24px;left:3vw;right:auto;transform:none;height:min(230px,calc(100% - 134px));width:min(36vw,500px);-webkit-mask-position:left bottom;mask-position:left bottom}}
+@media(min-width:701px){.marque{left:max(var(--g),(100% - var(--large,1240px))/2)}}
+@media(min-width:701px){.marque{width:min(32vw,420px)}}
