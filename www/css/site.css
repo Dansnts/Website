@@ -1,9 +1,13 @@
 /* Ajouts propres au site, au-dessus de theme.css. Couleurs par variables uniquement. */
 .outils{display:flex;gap:8px;margin-left:auto}
 .outils .mode{margin:0}
-.langue{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:3px solid currentColor;border-radius:30px;background:none;color:inherit;font:700 16px Archivo,Arial,sans-serif;cursor:pointer}
-.langue span{opacity:.6}
-html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
+/* Langue : deux touches carrées, celle qui est active est pleine */
+.langue{display:flex;height:44px;padding:0;border:3px solid currentColor;border-radius:0;background:none;color:inherit;font:700 17px/1 var(--console,"JetBrains Mono",monospace);cursor:pointer}
+.langue span{display:grid;place-items:center;width:42px;height:100%;opacity:1}
+.langue span+span{border-left:3px solid var(--texte)}
+html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{background:var(--texte);color:var(--fond);text-decoration:none}
+.langue:hover span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
+html[lang=fr] .langue:hover [data-l=fr],html[lang=en] .langue:hover [data-l=en]{text-decoration:none}
 @media(max-width:640px){.accueil .outils{position:absolute;right:0;top:62px;flex-direction:column;align-items:flex-end;z-index:3}
 .accueil .outils .mode{position:static}}
 
@@ -183,7 +187,7 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 .txt table{width:100%}
 .art .txt h2{border-top:2px solid currentColor;padding-top:28px;margin-top:64px}
 .art .txt hr{display:none}
-code,pre,kbd,samp{font-family:"JetBrains Mono",Consolas,monospace}
+code,pre,kbd,samp{font-family:var(--console)}
 html{scroll-behavior:smooth}
 }
 @media screen and (min-width:901px){.forma .fil{margin-left:-28px}}
@@ -197,7 +201,7 @@ html{scroll-behavior:smooth}
 /* Script et conteneurs de l’accueil */
 .pile{position:absolute;right:0;bottom:0;height:88%;width:auto;max-width:44%}
 @media(max-width:700px){.pile{position:static;display:block;width:100%;max-width:none;height:400px;margin-top:22px}}
-.pile text{font:700 24px "JetBrains Mono",Consolas,monospace}
+.pile text{font:700 24px var(--console)}
 
 /* Alignements et petits écrans */
 header nav>a{white-space:nowrap}
@@ -205,7 +209,6 @@ header nav>a{white-space:nowrap}
 @media screen and (max-width:900px){.forma .fil>h2{margin-left:-28px}}
 @media(min-width:1061px) and (max-width:1300px){.salle .ecran2{font-size:14px;padding-left:12px;padding-right:12px}}
 @media(min-width:641px) and (max-width:900px){.hero h1{font-size:clamp(52px,8vw,66px)}}
-@media(min-width:701px) and (max-width:900px){.marque{left:var(--g);right:auto;top:112px;bottom:auto;width:128px;height:84px;transform:none;-webkit-mask-position:left top;mask-position:left top}}
 
 /* Copier l'adresse : bouton à icône */
 .copier.icone{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;padding:0}

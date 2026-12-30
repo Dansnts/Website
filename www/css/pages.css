@@ -14,14 +14,14 @@ nav .outils{flex-wrap:wrap}
 .txt blockquote{margin-top:20px;padding:2px 0 2px 20px;border-left:6px solid var(--accent)}
 .txt table{display:block;overflow-x:auto}
 /* Blocs de code avant (ou sans) terminal.js */
-.txt>pre,.txt noscript pre{margin:22px 0;padding:16px;overflow-x:auto;background:var(--encre);color:var(--papier);font:500 15px/1.75 "JetBrains Mono",Consolas,monospace}
+.txt>pre,.txt noscript pre{margin:22px 0;padding:16px;overflow-x:auto;background:var(--encre);color:var(--papier);font:500 15px/1.75 var(--console)}
 .txt pre code{padding:0;background:none;white-space:pre;font:inherit}
 .term pre{overflow-x:auto}
 .e .term,.txt .term{max-width:100%}
 .topo{margin-top:24px}
 .une p{overflow-wrap:break-word}
 .som{display:block;padding:0}
-.txt td+td{font-family:Archivo,Arial,sans-serif;font-size:17px}
+.txt td+td{font-family:var(--corps);font-size:17px}
 
 /* ── Pages projet ── */
 .pj .tete .in>div.entete{display:block}
@@ -34,7 +34,7 @@ nav .outils{flex-wrap:wrap}
 @media(max-width:760px){.pj .tete .in>div.entete.illustre{grid-template-columns:minmax(0,1fr)}.vignette{justify-self:start;max-width:220px}}
 .pj .bande .txt>h2{margin:0 0 22px}
 .pj .txt>p,.pj .txt>ul,.pj .txt>ol,.pj .txt>h3+p{max-width:46em}
-.txt code,.txt code[style]{font:600 .87em "JetBrains Mono",Consolas,monospace!important;color:inherit!important;white-space:normal;overflow-wrap:anywhere}
+.txt code,.txt code[style]{font:600 .87em var(--console)!important;color:inherit!important;white-space:normal;overflow-wrap:anywhere}
 .txt .term code,.txt pre code{white-space:pre;overflow-wrap:normal}
 .a a,.a .txt a{color:var(--sur-accent)}
 .e .term,.e .schema{border-color:var(--accent)}
@@ -49,7 +49,7 @@ nav .outils{flex-wrap:wrap}
 /* suite d'étapes */
 .txt .project-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:32px 22px;margin-top:28px}
 .flow-arrow{display:none}
-.flow-number{display:grid;place-items:center;width:58px;height:58px;margin-bottom:16px;border-radius:50%;background:var(--accent);color:var(--sur-accent);font:800 26px Archivo,Arial,sans-serif}
+.flow-number{display:grid;place-items:center;width:58px;height:58px;margin-bottom:16px;border-radius:50%;background:var(--accent);color:var(--sur-accent);font:800 26px var(--corps)}
 .a .flow-number{background:var(--papier);color:var(--encre)}
 .flow-step h3{margin:0 0 6px}
 .txt .flow-step p{margin:0;font-size:16px}
@@ -79,7 +79,7 @@ nav .outils{flex-wrap:wrap}
 .info-item,.metric-card,.team-member{border-top:6px solid currentColor;padding-top:10px}
 .info-label,.metric-label,.arch-ext-type,.arch-pod-type,.schema-node-label{display:block;font-size:15px}
 .info-value,.arch-ext-name,.arch-pod-name,.schema-node-title,.schema-branch-title{display:block;font-weight:800}
-.metric-value{display:block;font:800 clamp(34px,4vw,54px)/1 Archivo,Arial,sans-serif;letter-spacing:-.04em;margin-bottom:8px}
+.metric-value{display:block;font:800 clamp(34px,4vw,54px)/1 var(--corps);letter-spacing:-.04em;margin-bottom:8px}
 .challenge-list{display:grid;gap:20px;margin-top:20px}
 .challenge-item{display:flex;gap:16px;align-items:flex-start}
 .challenge-icon{flex:none;width:28px;height:28px}

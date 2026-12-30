@@ -1,0 +1,58 @@
+/* Polices du site, toutes hébergées ici. Chargé en dernier.
+   Titres et grands chiffres : Dela Gothic One, police d'affiche japonaise, une seule graisse.
+   Texte, menus, sous-titres : Zen Kaku Gothic New.
+   Consoles, code, adresses IP : M PLUS 1 Code, avec Symboles Console pour les filets et les flèches. */
+@font-face{font-family:"Dela Gothic One";src:url(../fonts/dela-gothic.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Dela Gothic One";src:url(../fonts/dela-gothic-ext.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../fonts/zen-kaku-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../fonts/zen-kaku-400-ext.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../fonts/zen-kaku-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../fonts/zen-kaku-500-ext.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../fonts/zen-kaku-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../fonts/zen-kaku-700-ext.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../fonts/zen-kaku-900.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../fonts/zen-kaku-900-ext.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:"M PLUS 1 Code";src:url(../fonts/m-plus-1-code.woff2) format("woff2");font-weight:100 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"M PLUS 1 Code";src:url(../fonts/m-plus-1-code-ext.woff2) format("woff2");font-weight:100 700;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:"Symboles Console";src:url(../fonts/symboles-console.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+2190-2194,U+2248,U+2260,U+2264-2265,U+2500-257F,U+25A0,U+25BC,U+25CF,U+2713,U+2717}
+:root{
+--nom:Archivo,"Helvetica Neue",Arial,sans-serif;
+--chiffres:Archivo,"Helvetica Neue",Arial,sans-serif;
+--titre:"Dela Gothic One","Arial Black",Arial,sans-serif;
+--corps:"Zen Kaku Gothic New","Symboles Console","Hiragino Sans",Arial,sans-serif;
+--console:"M PLUS 1 Code","Symboles Console",Menlo,Consolas,monospace}
+@media screen{
+/* Titres : jamais de faux gras, interlettrage à peine serré */
+h1,h2{font-family:var(--titre)!important;font-weight:400!important;letter-spacing:-.02em!important;font-synthesis:none}
+h1{line-height:.98!important}
+/* Mon nom et les chiffres gardent la police d'origine, plus régulière */
+.hero h1{font-family:var(--nom)!important;font-weight:800!important;letter-spacing:-.045em!important;line-height:.88!important}
+.n,.annee>.n,.poste .n,.cles .n,.pj .n,.flow-number,.metric-value,.sim .verdict b,.etapes i b{font-family:var(--chiffres)!important;font-weight:800!important;letter-spacing:0!important;word-spacing:.08em}
+h2{line-height:1.12!important}
+h3{font-weight:900;letter-spacing:-.005em;line-height:1.25}
+body{line-height:1.6;font-weight:500}
+.pied.e{font-weight:500}
+.fen text{font-family:var(--console)}
+/* Schémas Mermaid : ils gardent Archivo 400, police avec laquelle leurs cases ont été mesurées */
+.schema,.schema :is(foreignObject div,span,p,text){font-family:Archivo,Arial,sans-serif!important;font-weight:400}
+/* M PLUS 1 Code est plus étroite que l'ancienne : on l'agrandit un peu */
+.t2 .ecran2{font-size:16.5px;line-height:1.45}
+.term pre,.txt>pre{font-size:16.5px;line-height:1.65}
+.txt code,.txt code[style]{font-size:.98em!important}
+.txt .term code,.txt pre code{font-size:inherit!important}
+.regles{font-size:clamp(15px,1.4vw,18px)}
+.pile text{font-size:26px}
+}
+/* Dela Gothic One est large : tailles réduites sur petits écrans pour ne couper aucun nom */
+@media screen and (max-width:640px){
+.art h1,.project-hero h1,.pj h1{font-size:clamp(25px,7.6vw,34px)}
+.bande>.in>h2,.titre h2,.maison h2,#competences h2,.forma>.fil>h2,.pj .bande .txt>h2,.faq h2{font-size:clamp(25px,7.2vw,32px)}
+.txt h2{font-size:clamp(23px,6.6vw,29px)}
+h1,h2{overflow-wrap:break-word}
+}
+
+@media screen and (min-width:761px) and (max-width:900px){.cles .n{font-size:clamp(34px,5vw,44px)}}
+@media screen and (max-width:640px){.project-repo-link{overflow-wrap:anywhere;max-width:100%}.txt h2{overflow-wrap:anywhere}}
+@media screen and (max-width:640px){.txt h2 code,.txt h2 code[style]{white-space:normal!important;overflow-wrap:anywhere!important}}
+@media screen and (max-width:340px){.hero h1{font-size:16.8vw}}
+@media screen and (max-width:640px){.txt h2 code,.txt h2 code[style]{padding-left:0;padding-right:0}}

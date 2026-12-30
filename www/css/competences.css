@@ -6,7 +6,7 @@
 .t2 svg{display:block;width:100%;height:auto;overflow:visible}.t2 svg *{vector-effect:non-scaling-stroke}
 .t2 .corps2{flex:1;display:flex;margin:-3px 5%;padding:12px;border:3px solid var(--trait);background:var(--papier);position:relative;z-index:1}
 .t2.vert .corps2{background:var(--accent)}.t2.noir .corps2{background:var(--encre)}
-.t2 .ecran2{flex:1;padding:16px 17px 18px;background:#253122;color:#f5ecc2;border:3px solid var(--trait);font:500 15px/1.5 "JetBrains Mono",Consolas,monospace}
+.t2 .ecran2{flex:1;padding:16px 17px 18px;background:#253122;color:#f5ecc2;border:3px solid var(--trait);font:500 15px/1.5 var(--console)}
 .t2.noir .ecran2{border-color:var(--accent)}.t2.rond .ecran2{border-radius:26px}
 .ecran2 p{margin:0 0 9px;font-weight:700}.ecran2 i{font-style:normal;color:var(--invite)}.ecran2 dl,.ecran2 dd{margin:0}.ecran2 dl div{margin-top:5px}.ecran2 dt{display:inline;font-weight:700;color:var(--invite)}.ecran2 dt::after{content:" "}.ecran2 dd{display:inline}
 .ecran2 u{display:inline-block;width:.6em;height:1.15em;margin-top:8px;background:#f5ecc2;vertical-align:-.2em;animation:led 1.1s steps(2,jump-none) infinite}
