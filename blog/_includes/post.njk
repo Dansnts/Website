@@ -19,7 +19,7 @@ layout: base.njk
 </div></article>
 {%- set suivant = collections.post | precedent(page.url) %}
 {%- if suivant %}
-<section class="bande a"><div class="in"><a class="une" href="/blog{{ suivant.url }}"><p><b>À lire ensuite</b><br>{{ suivant.date | dateStr }}</p><div><h2>{{ suivant.data.title }}</h2><p>{{ suivant.data.description }}</p></div></a></div></section>
+<section class="bande f"><div class="in"><a class="une" href="/blog{{ suivant.url }}"><p><b>À lire ensuite</b><br>{{ suivant.date | dateStr }}</p><div><h2>{{ suivant.data.title }}</h2><p>{{ suivant.data.description }}</p></div></a></div></section>
 {%- endif %}
 <section class="bande e"><div class="in liens suivre"><a href="/blog/">Tous les articles</a><a href="/#contact">Me contacter</a></div></section>
 </main>

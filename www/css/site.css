@@ -54,7 +54,7 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .poste.p .logo{padding-left:0}
 
 /* Compétences en fenêtres de terminal (style .term du thème) */
-.comp.quatre,.comp.resume{gap:28px 2.4vw;align-items:start}
+.comp.quatre,.comp.resume{gap:28px 2.4vw;align-items:stretch}
 .comp.resume{grid-template-columns:minmax(0,1fr);margin-top:28px}
 .comp>.console{margin:0}
 .comp .console h3,.comp.resume .console h3{flex:1;margin:0;padding:12px 0;border:0;font:700 16px Archivo,Arial,sans-serif;letter-spacing:0}
@@ -98,7 +98,8 @@ html[lang=fr] .langue [data-l=fr],html[lang=en] .langue [data-l=en]{opacity:1;te
 .fil .an:not(.etape-vue)::before,.forma .fil h3:not(.etape-vue)::before{background:var(--fond-point)}
 .fil .an.etape-vue::before,.forma .fil h3.etape-vue::before{background:currentColor;transform:scale(1.25)}
 .poste.f{--fond-point:var(--fond)}
-.poste.a,.formation{--fond-point:var(--accent)}
+.poste.a{--fond-point:var(--accent)}
+.formation{--fond-point:var(--papier)}
 .poste.p{--fond-point:var(--papier)}
 .poste.e{--fond-point:var(--encre)}
 @media(prefers-reduced-motion:reduce){.fil .an::before,.forma .fil h3::before{transition:none}}
@@ -172,7 +173,7 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 .poste.p{--marque:var(--fond)}
 .poste.a{--marque:var(--encre)}
 [data-mode=nuit] .poste.f{--marque:var(--accent)}
-[data-mode=nuit] .poste.p{--marque:var(--sur-accent)}
+[data-mode=nuit] .poste.p{--marque:var(--accent)}
 @media(max-width:700px){.marque{top:16px;bottom:auto;height:72px;right:14px;width:42vw}}
 /* Filigrane : même hauteur partout, calé à droite pour laisser le texte respirer */
 @media(min-width:701px){.marque{top:50%;bottom:auto;height:min(230px,calc(100% - 56px));width:min(34vw,480px);right:2vw;transform:translateY(-50%)}}
@@ -181,32 +182,40 @@ h3{font-size:clamp(19px,1.6vw,23px)}
 @media(min-width:701px){.marque{left:max(var(--g),(100% - var(--large,1240px))/2)}}
 @media(min-width:701px){.marque{width:min(32vw,420px)}}
 
-/* ── Une section = une couleur, avec un grand titre et de l'air autour ── */
+
+/* ── Mise en page des sections ──
+   Le texte long ne se lit que sur trois fonds : clair, bleu (ou prune la nuit) et foncé.
+   Le vert reste une couleur d'accent : boutons, filets, illustrations. */
 @media screen{
-.bande,.perso,.pied,.titre.intertitre,.titre.e,.titre.debut{position:relative;border-radius:40px 40px 0 0;margin-top:-40px}
-.bande,.perso{padding-top:104px;padding-bottom:128px}
-.titre.debut{padding-top:104px}
-.titre.intertitre{padding-bottom:36px}
-.apropos{padding-bottom:128px}
+.bande,.perso{padding-top:96px;padding-bottom:96px}
+.titre.debut{padding-top:96px}
+.titre.intertitre{padding-top:24px;padding-bottom:40px}
+.apropos{padding-bottom:64px}
 .pied{padding-top:40px}
-.bande>.in>h2,.titre h2,.maison h2,#competences h2,.forma>.fil>h2,.pj .bande .txt>h2{font-size:clamp(34px,4.2vw,62px);line-height:1;letter-spacing:-.04em;margin-bottom:28px}
+.bande>.in>h2,.titre h2,.maison h2,#competences h2,.forma>.fil>h2,.pj .bande .txt>h2,.faq h2{font-size:clamp(32px,3.6vw,52px);line-height:1.05;letter-spacing:-.035em;margin-top:0;margin-bottom:32px}
 .titre.debut h2{margin-bottom:0}
-.pj .bande{padding-top:80px;padding-bottom:112px}
-#postes{padding-bottom:88px}
+.titre.intertitre h2{margin:0}
+#postes{padding-bottom:56px}
+#postes .poste{padding-top:0;--point:23px}
 #postes .poste+.poste .in{border-top:1px solid currentColor;padding-top:36px}
-#postes .poste+.poste{padding-top:0}
-#postes .poste+.poste .an::before{top:17px}
-html{scroll-behavior:smooth}
-/* Dans un article, chaque partie commence par un trait */
-.art .txt h2{border-top:6px solid currentColor;padding-top:24px;margin-top:88px}
-}
-@media screen and (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.apropos.a .bouton{background:var(--papier);color:var(--encre)}
 .fil .poste:first-of-type{--haut:var(--point)}
-#postes .poste+.poste{--point:23px}
-@media screen{.contact .faq{margin-top:112px;border-top:6px solid currentColor;padding-top:56px}
-.faq h2{font-size:clamp(34px,4.2vw,62px);line-height:1;letter-spacing:-.04em;margin-bottom:28px}}
-.bande.a .bouton{background:var(--papier);color:var(--encre)}
-/* 4e couleur de la combinaison 348 de Wada (Cotinga Purple), la nuit */
+.contact .faq{margin-top:96px}
+.txt table{width:100%}
+.art .txt h2{border-top:2px solid currentColor;padding-top:28px;margin-top:64px}
+.art .txt hr{display:none}
+code,pre,kbd,samp{font-family:"JetBrains Mono",Consolas,monospace}
+html{scroll-behavior:smooth}
+}
+@media screen and (min-width:901px){.forma .fil{margin-left:-28px}}
+@media screen and (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* La nuit : foncé par défaut, prune (4e couleur de la combinaison 348 de Wada) en alternance */
 :root[data-mode=nuit]{--prune:#501345}
-@media screen{[data-mode=nuit] :is(.bande.p,.perso.e,.contact.e){background:var(--prune);color:var(--sur-accent)}}
+@media screen{
+[data-mode=nuit] :is(.titre.p,.apropos.p,#postes,.poste.p){background:var(--fond);color:var(--texte)}
+[data-mode=nuit] :is(.pj .bande.p,#homelab,#competences,#contact,.bl .bande.e,.art .bande.f,.art .sim,.cles .e){background:var(--prune);color:var(--sur-accent)}
+[data-mode=nuit] .poste.p{--fond-point:var(--fond)}
+}
+@media screen and (min-width:701px){body .txt table{display:table;width:100%}}
+@media screen and (max-width:700px){.bande,.perso,.titre.debut{padding-top:56px}.bande,.perso{padding-bottom:64px}}
+.apropos .bouton{background:var(--btn);color:var(--sur-btn)}

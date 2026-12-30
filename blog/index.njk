@@ -8,7 +8,7 @@ title: Blog
 <header class="haut f"><div class="in"><nav aria-label="Navigation du blog"><a href="/">Dani Faria dos Santos</a><a href="/#projects" data-i18n="nav-projects">Projets</a><a href="/#contact" data-i18n="nav-contact">Contact</a>{% include "outils.njk" %}</nav>
 <div class="mot"><h1>Blog</h1><p>Notes techniques, retours d'expérience et explorations.</p></div>
 {% include "fenetres.svg" %}</div></header>
-<section class="bande a"><div class="in"><a class="une" href="/blog{{ dernier.url }}"><p><b>Dernier article</b><br>{{ dernier.date | dateStr }}{% if sujets[dernier.fileSlug] %}, {{ sujets[dernier.fileSlug] | lower }}{% endif %}</p>
+<section class="bande e"><div class="in"><a class="une" href="/blog{{ dernier.url }}"><p><b>Dernier article</b><br>{{ dernier.date | dateStr }}{% if sujets[dernier.fileSlug] %}, {{ sujets[dernier.fileSlug] | lower }}{% endif %}</p>
 <div><h2>{{ dernier.data.title }}</h2><p>{{ dernier.data.description }}</p></div></a></div></section>
 <section class="bande p"><div class="in">
 <div class="filtres"><label for="cherche"><input id="cherche" type="search" placeholder="Chercher un article" aria-label="Chercher un article"></label></div>

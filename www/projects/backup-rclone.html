@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/theme.css?v=1">
-  <link rel="stylesheet" href="/css/site.css?v=23">
+  <link rel="stylesheet" href="/css/site.css?v=26">
   <link rel="stylesheet" href="/css/pages.css?v=4">
   <script src="/js/theme.js?v=3"></script>
   <noscript><style>.outils,.modes{display:none}</style></noscript>
@@ -23,11 +23,11 @@
 <h1 data-i18n="backup-title">Backup Automation</h1>
           <p class="project-subtitle" data-i18n="backup-subtitle">Solution de sauvegarde automatisée avec suivi des erreurs</p>
 </div></div></div></header>
-<section class="bande a"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="backup-overview-title">Vue d'ensemble</h2>
           <p data-i18n="backup-overview-text">Solution de backup automatisée utilisant rclone pour synchroniser les données vers différents backends de stockage cloud. Le système inclut un suivi complet des logs et une gestion intelligente des erreurs.</p>
 </div></section>
-<section class="bande p"><div class="in txt ">
+<section class="bande f"><div class="in txt ">
 <h2 data-i18n="backup-features-title">Fonctionnalités</h2>
           <ul class="benefits-list">
             <li data-i18n="backup-feature-1">Synchronisation incrémentale avec rclone</li>
@@ -38,7 +38,7 @@
             <li data-i18n="backup-feature-6">Rapports de backup par email</li>
           </ul>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="backup-config-title">Configuration rclone</h2>
           <p data-i18n="backup-config-text">Fichier de configuration rclone definissant le remote Google Drive. Le token OAuth est stocke de maniere securisee (secret Kubernetes ou fichier protege).</p>
           <pre data-t="rclone.conf, INI">[gdrive]
@@ -123,7 +123,7 @@ echo "$(date): Backup termine" &gt;&gt; "$LOG"</pre>
             </div>
           </div>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="backup-stack-title">Stack technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
@@ -144,7 +144,7 @@ echo "$(date): Backup termine" &gt;&gt; "$LOG"</pre>
             </div>
           </div>
 </div></section>
-<section class="bande p"><div class="in txt ">
+<section class="bande f"><div class="in txt ">
 <h2 data-i18n="backup-errors-title">Gestion des erreurs</h2>
           <ul class="benefits-list">
             <li data-i18n="backup-error-1">Parsing automatique des logs rclone</li>

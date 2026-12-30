@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/theme.css?v=1">
-  <link rel="stylesheet" href="/css/site.css?v=23">
+  <link rel="stylesheet" href="/css/site.css?v=26">
   <link rel="stylesheet" href="/css/pages.css?v=4">
   <script src="/js/theme.js?v=3"></script>
   <noscript><style>.outils,.modes{display:none}</style></noscript>
@@ -23,7 +23,7 @@
 <h1 data-i18n="homelab-title">Homelab Infrastructure</h1>
           <p class="project-subtitle" data-i18n="homelab-subtitle">Infrastructure Kubernetes sur Proxmox, GitOps, IaC, monitoring, media, VPN, backups</p>
 </div><svg class="vignette" aria-hidden="true" class="vif" viewBox="0 0 300 340" role="img" aria-label="Maison abritant deux nœuds reliés"><rect width="300" height="340" fill="var(--accent)"></rect><path d="M30 164L150 56L270 164V340H30Z" fill="var(--encre)"></path><path d="M14 172L150 48L286 172" fill="none" stroke="var(--papier)" stroke-width="16"></path><g fill="var(--fond)"><rect x="66" y="184" width="168" height="44"></rect><rect x="66" y="268" width="168" height="44"></rect></g><path d="M150 228V268" stroke="var(--papier)" stroke-width="8"></path><g fill="var(--papier)"><circle cx="210" cy="206" r="7"></circle><circle cx="188" cy="206" r="7"></circle><circle cx="210" cy="290" r="7"></circle><circle cx="188" cy="290" r="7"></circle></g><path d="M82 206h68M82 290h68" stroke="var(--encre)" stroke-width="7"></path></svg></div></div></header>
-<section class="bande a"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="homelab-arch-title">Architecture réseau</h2>
 
           <pre data-t="topology">Internet
@@ -61,7 +61,7 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
             <figcaption data-i18n="homelab-fig-rack-caption">Le setup physique : MikroTik, Proxmox, TrueNAS et le node K3s dans la baie.</figcaption>
           </figure>
 </div></section>
-<section class="bande p"><div class="in txt ">
+<section class="bande f"><div class="in txt ">
 <h2 data-i18n="homelab-services-title">Services hébergés</h2>
 
           <table class="project-table">
@@ -83,7 +83,7 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
             </tbody>
           </table>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="homelab-stack-title">Stack technique</h2>
           <div class="tech-grid">
             <div class="tech-item">
@@ -152,7 +152,7 @@ MikroTik RB750Gr3 (WAN: 192.168.1.2 / LAN: 10.0.0.1/24)
     ├── prometheus/
     └── backup/              # CronJob rclone → Google Drive</pre>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="homelab-deploy-title">Déploiement</h2>
           <p data-i18n="homelab-deploy-text">Un script installe tout dans l'ordre correct : CSI driver SMB, cert-manager + webhook Infomaniak, namespace, certificat wildcard (attend Ready), MetalLB, puis tous les services.</p>
 
@@ -187,7 +187,7 @@ kubectl apply -f ingress.yaml
 
 kubectl get pods -n homelab</pre>
 </div></section>
-<section class="bande p"><div class="in txt ">
+<section class="bande f"><div class="in txt ">
 <h2 data-i18n="homelab-network-title">Réseau</h2>
 
           <h3 data-i18n="homelab-dns-title">DNS (Pi-hole v6)</h3>
@@ -214,7 +214,7 @@ kubectl get secret fariadossantos-wildcard-tls -n homelab \
             <li data-i18n="homelab-vpn-4">Port forward : box → MikroTik <code>192.168.1.2</code> → WireGuard <code>10.0.0.102:51820</code></li>
           </ul>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="homelab-storage-title">Stockage (TrueNAS Scale)</h2>
 
           <table class="project-table">
@@ -303,7 +303,7 @@ kubectl logs -n homelab job/restic-manual -f
 kubectl run restic-shell --rm -it --image=restic/restic:latest \
   --env-from=secret/restic-credentials -- snapshots</pre>
 </div></section>
-<section class="bande a"><div class="in txt ">
+<section class="bande p"><div class="in txt ">
 <h2 data-i18n="homelab-gitops-title">GitOps avec ArgoCD</h2>
           <p data-i18n="homelab-gitops-text">Tout changement infra passe par Git. ArgoCD synchronise automatiquement l'état du cluster sur l'état déclaré dans le repo, pas de <code>kubectl apply</code> manuel en production.</p>
 
@@ -372,7 +372,7 @@ spec:
           <h3 data-i18n="homelab-gitops-cleanup-title">3. Nettoyage : suppression de l'Ingress obsolète</h3>
           <p data-i18n="homelab-gitops-cleanup-text">Suppression de <code>k8s/dashboard-ingress.yaml</code> : ancienne configuration Ingress nginx pour <code>kubernetes-dashboard</code>, incompatible avec Traefik et plus utilisée.</p>
 </div></section>
-<section class="bande p"><div class="in txt ">
+<section class="bande f"><div class="in txt ">
 <h2 data-i18n="homelab-notes-title">Notes opérationnelles</h2>
 
           <h3 data-i18n="homelab-notes-mgmt-title">Gestion des services</h3>
