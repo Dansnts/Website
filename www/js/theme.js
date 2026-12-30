@@ -28,6 +28,19 @@
     }));
     // <button class="copier" data-copie="texte à copier">
     document.querySelectorAll('.copier').forEach(b => {
+      // Bouton à icône : la coche remplace l'icône, le texte est annoncé à côté
+      if (b.classList.contains('icone')) {
+        const etat = b.nextElementSibling;
+        const nommer = () => { b.title = b.getAttribute('aria-label'); };
+        addEventListener('langChange', () => setTimeout(nommer));
+        setTimeout(nommer);
+        b.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(b.dataset.copie); b.classList.add('fait'); etat.textContent = en() ? 'Copied' : 'Copié'; }
+          catch { etat.textContent = en() ? 'Copy blocked' : 'Copie bloquée'; }
+          setTimeout(() => { b.classList.remove('fait'); etat.textContent = ''; }, 2500);
+        });
+        return;
+      }
       b.addEventListener('click', async () => {
         const avant = b.textContent;
         try { await navigator.clipboard.writeText(b.dataset.copie); b.textContent = en() ? 'Copied' : 'Copié'; }
