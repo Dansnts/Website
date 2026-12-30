@@ -140,3 +140,4 @@ main.accueil { display: block; }
 .ecran2 dl { font: 8pt/1.35 Archivo, Arial, sans-serif; }
 .intertitre { padding-top: 8pt !important; }
 .poste .n + span { margin-left: 3pt; }
+@media print{#competences{margin-top:9pt!important}}
